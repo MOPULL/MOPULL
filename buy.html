@@ -59,7 +59,7 @@ button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-rad
   <option>No Title</option>
 </select>
 
-<label>Photos (optional - up to 10)</label>
+<label>Photos (optional - up to 5)</label>
 <input id="photos" type="file" accept="image/*" multiple>
 
 <button type="submit" id="btn">GET MY CASH OFFER →</button>
@@ -69,7 +69,7 @@ button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-rad
 </div>
 
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAtZPZLX26pyX07peRlqf0ZRM4mtegKMwcRXJxyD4VOnNYbUPpQyo7ym1dO-ogrj2o/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9bbS2d26J-1IsZBPGbfOP-KURRUJz2vMHhnSaeZVg33vwzA3yVgrjB6k0xjqTknex/exec';
 
 const MAKES = {
   "Toyota":["Camry","Corolla","RAV4","Highlander","Tacoma","Prius","4Runner","Sienna"],
@@ -109,7 +109,42 @@ makeEl.onchange=()=>{
   });
 };
 
-document.getElementById('f').addEventListener('submit', function(e) {
+function compressImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let width = img.width;
+        let height = img.height;
+        const maxDim = 500; // Constrain to 500px to guarantee fast post
+
+        if (width > height && width > maxDim) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else if (height > maxDim) {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.4);
+        resolve({ data: dataUrl.split(',')[1] });
+      };
+      img.onerror = () => resolve(null);
+      img.src = e.target.result;
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('f').addEventListener('submit', async function(e) {
   e.preventDefault();
   
   const phone = document.getElementById('phone').value.trim();
@@ -124,40 +159,46 @@ document.getElementById('f').addEventListener('submit', function(e) {
   btn.textContent = 'Sending...';
   btn.disabled = true;
 
-  const formData = new FormData();
-  formData.append('page', 'BUY_CAR_LEAD');
-  formData.append('name', document.getElementById('name').value);
-  formData.append('phone', phone);
-  formData.append('zip', document.getElementById('zip').value);
-  formData.append('year', yearEl.value);
-  formData.append('make', make);
-  formData.append('model', model);
-  formData.append('condition', document.getElementById('condition').value);
-  formData.append('source', 'mopull.com/buy.html');
-
+  let photoList = [];
   const fileInput = document.getElementById('photos');
   if (fileInput.files && fileInput.files.length > 0) {
-    const files = Array.from(fileInput.files).slice(0, 10);
-    files.forEach((file, idx) => {
-      formData.append('photo_file_' + idx, file);
-    });
+    const files = Array.from(fileInput.files).slice(0, 5);
+    for (const file of files) {
+      const imgObj = await compressImage(file);
+      if (imgObj) photoList.push(imgObj);
+    }
   }
 
-  fetch(SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: formData
-  }).then(() => {
+  const payload = {
+    page: 'BUY_CAR_LEAD',
+    name: document.getElementById('name').value,
+    phone: phone,
+    zip: document.getElementById('zip').value,
+    year: yearEl.value,
+    make: make,
+    model: model,
+    condition: document.getElementById('condition').value,
+    photos: photoList,
+    source: 'mopull.com/buy.html'
+  };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    });
+
     document.getElementById('msg').style.display = 'block';
     document.getElementById('f').reset();
     modelEl.innerHTML = '<option value="">Select Model - choose Make first</option>';
-    btn.textContent = 'GET MY CASH OFFER →';
-    btn.disabled = false;
-  }).catch(err => {
+  } catch (err) {
     alert('Error - please call us directly.');
-    btn.textContent = 'GET MY CASH OFFER →';
-    btn.disabled = false;
-  });
+  }
+
+  btn.textContent = 'GET MY CASH OFFER →';
+  btn.disabled = false;
 });
 </script>
 </body>
