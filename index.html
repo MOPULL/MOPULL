@@ -1,64 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOPULL.COM - WE BUY ANY CAR</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-  body{background:#0a0a0a;color:#fff}
-  a{text-decoration:none}
-  .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 12px;background:#000}
-  .logo{font-weight:900;font-size:22px;letter-spacing:.5px}
-  .logo span{color:#ff2d2d}
-  .top-icons{font-size:19px;display:flex;gap:14px}
-  .hero{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.78)), url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center;padding:22px 16px 20px;text-align:center}
-  .open-badge{display:inline-block;background:#ff2d2d;color:#fff;font-weight:900;padding:7px 16px;border-radius:20px;font-size:13px}
-  .call-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#e11d2e;color:#fff;font-weight:900;font-size:17px;padding:14px 16px;border-radius:30px;max-width:520px;margin:14px auto 18px}
-  .call-btn small{font-weight:700}
-  h1{font-size:46px;line-height:.95;font-weight:900;letter-spacing:-.5px}
-  h1 span{color:#ff2d2d}
-  .sub{margin:12px 0 18px;font-size:15px;color:#eee}
-  .buttons{display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto}
-  .btn{display:block;color:#fff;font-weight:900;font-size:17px;padding:18px 14px;border-radius:12px;text-align:center}
-  .red{background:#e11d2e}.cyan{background:#00c2d1;color:#001111}.yellow{background:#ffc400;color:#111}
-  .features{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding:18px 12px;font-size:11px;font-weight:700;color:#ddd;text-align:center}
-  .bottomnav{display:flex;justify-content:space-around;padding:14px 0;background:#000;border-top:1px solid #222;font-size:12px;color:#aaa}
-  .bottomnav b{color:#fff}
-</style>
-</head>
-<body>
+"use client";
 
-<div class="topbar">
-  <div class="logo">MOPULL<span>.COM</span></div>
-  <div class="top-icons"><span>🔍</span><span>🛒</span><span>☰</span></div>
-</div>
+export default function Home() {
+  return (
+    <main style={{
+      minHeight: "100vh",
+      backgroundImage: "url('/background.jpg')",
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      textAlign: "center",
+      padding: "20px",
+      color: "white",
+    }}>
+      
+      {/* CALL BUTTON - ON TOP - LOCKED PLACEMENT */}
+      <a
+        href="tel:7328743443"
+        style={{
+          backgroundColor: "#E11D2E",
+          color: "white",
+          padding: "16px 32px",
+          borderRadius: "999px",
+          fontWeight: "900",
+          fontSize: "20px",
+          textDecoration: "none",
+          marginBottom: "18px",
+          boxShadow: "0 8px 25px rgba(0,0,0,0.4)",
+        }}
+      >
+        📞 CALL NOW (732) 874-3443
+      </a>
 
-<div class="hero">
-  <div class="open-badge">OPEN 24/7</div>
+      {/* HEADLINE */}
+      <h1 style={{ fontSize: "56px", fontWeight: "900", lineHeight: "1", margin: "0", textShadow: "0 4px 20px rgba(0,0,0,0.6)" }}>
+        WE BUY ANY CAR
+      </h1>
+      <p style={{ fontSize: "20px", fontWeight: "700", margin: "10px 0 28px 0", textShadow: "0 2px 10px rgba(0,0,0,0.6)" }}>
+        ANY CONDITION • ANYWHERE • SAME-DAY PICKUP
+      </p>
 
-  <a class="call-btn" href="tel:+17328743443">📞 CALL NOW &nbsp;<small>(732) 874-3443</small></a>
+      {/* 5 BUTTONS */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "12px", width: "100%", maxWidth: "380px" }}>
+        <a href="/sell-your-car" style={btn}>SELL YOUR CAR →</a>
+        <a href="/quote" style={btn}>GET INSTANT QUOTE →</a>
+        <a href="/junk-car-removal" style={btn}>JUNK CAR REMOVAL →</a>
+        <a href="/auto-transport" style={btn}>AUTO TRANSPORT →</a>
+        <a href="/auto-parts" style={btn}>AUTO PARTS →</a>
+      </div>
 
-  <h1>WE BUY<br><span>ANY CAR</span></h1>
-  <p class="sub">Instant cash offers • 24/7 Pickup • Fast &amp; Fair</p>
+      {/* BOTTOM TEXT */}
+      <p style={{ marginTop: "28px", fontSize: "14px", fontWeight: "600", opacity: "0.95", textShadow: "0 2px 8px rgba(0,0,0,0.6)" }}>
+        TOP CASH PAID ON THE SPOT • FREE TOWING • NO TITLE? NO PROBLEM
+      </p>
+    </main>
+  );
+}
 
-  <div class="buttons">
-    <a class="btn red" href="we-buy-any-car.html">WE BUY ANY CAR</a>
-    <a class="btn cyan" href="auto-parts.html">AUTO PARTS</a>
-    <a class="btn yellow" href="cars-for-sale.html">CARS FOR SALE</a>
-    <a class="btn cyan" href="towing-transport.html">TOWING &amp; TRANSPORT</a>
-    <a class="btn red" href="collision.html">AUTO BODY &amp; COLLISION</a>
-  </div>
-</div>
-
-<div class="features">
-  <span>✓ FREE TOWING INCLUDED</span>
-  <span>✓ WE ACCEPT ANY CONDITION</span>
-  <span>✓ SAME DAY DELIVERY ON MOST PARTS</span>
-  <span>✓ LICENSED &amp; INSURED</span>
-</div>
-
-<div class="bottomnav"><span><b>⌂ Home</b></span><span>◎ Explore</span><span>✉ Contact</span></div>
-
-</body>
-</html>
+const btn = {
+  backgroundColor: "white",
+  color: "#111",
+  padding: "16px",
+  borderRadius: "12px",
+  fontWeight: "800",
+  fontSize: "17px",
+  textDecoration: "none",
+  textAlign: "center" as const,
+  boxShadow: "0 6px 20px rgba(0,0,0,0.3)",
+};
