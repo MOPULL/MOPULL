@@ -26,18 +26,41 @@ let photoFiles = [];
 function showPhotos(input){
   photoFiles = Array.from(input.files).slice(0,3);
   const preview = document.getElementById('preview'); preview.innerHTML='';
-  photoFiles.forEach(file => { const r=new FileReader(); r.onload=e=>{ preview.innerHTML+='<img src="'+e.target.result+'">'; }; r.readAsDataURL(file); });
+  photoFiles.forEach(function(file){ const r=new FileReader(); r.onload=function(e){ preview.innerHTML+='<img src="'+e.target.result+'">'; }; r.readAsDataURL(file); });
 }
-function readFileAsBase64(file){ return new Promise(res=>{ const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); const max=1000; let w=img.width,h=img.height; if(w>max){ h=h*max/w; w=max; } c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); res({data:c.toDataURL('image/jpeg',[STRIPPED] type:'image/jpeg'}); }; img.src=r.result; }; r.readAsDataURL(file); }); }
+function readFileAsBase64(file){
+  return new Promise(function(resolve){
+    const reader = new FileReader();
+    reader.onload = function(){
+      const img = new Image();
+      img.onload = function(){
+        const canvas = document.createElement('canvas');
+        const max = 1000;
+        let w = img.width, h = img.height;
+        if(w > max){ h = h * max / w; w = max; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+        resolve({data: dataUrl.split(',')[1], type: 'image/jpeg'});
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 async function sendLead(){
-  const btn=document.getElementById('submitBtn'); btn.innerText='SENDING PHOTOS...'; btn.disabled=true;
-  const phone=document.getElementById('custPhone').value;
+  const btn = document.getElementById('submitBtn');
+  btn.innerText = 'SENDING...'; btn.disabled = true;
+  const phone = document.getElementById('custPhone').value;
   if(!phone){ alert('Please add your phone number'); btn.innerText='GET MY CASH OFFER'; btn.disabled=false; return; }
-  const photos=[];
-  for(const f of photoFiles){ photos.push(await readFileAsBase64(f)); }
-  const data={page:'BUY_CAR_LEAD', name:document.getElementById('custName').value, phone:phone, vehicle:document.getElementById('custVehicle').value, condition:document.getElementById('custCondition').value, photos:photos, time:new Date().toISOString(), source:'mopull.com/buy.html'};
-  await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(data)});
-  document.getElementById('thanksMsg').style.display='block'; btn.innerText='SENT ✅'; setTimeout(()=>{ btn.innerText='GET MY CASH OFFER'; btn.disabled=false; },3000);
+  try{
+    const photos = [];
+    for(const f of photoFiles){ photos.push(await readFileAsBase64(f)); }
+    const data = {page:'BUY_CAR_LEAD', name:document.getElementById('custName').value, phone:phone, vehicle:document.getElementById('custVehicle').value, condition:document.getElementById('custCondition').value, photos:photos, time:new Date().toISOString(), source:'mopull.com/buy.html'};
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(data)});
+    document.getElementById('thanksMsg').style.display='block';
+    btn.innerText='SENT ✅';
+  }catch(err){ alert('Error sending: ' + err.message); btn.innerText='GET MY CASH OFFER'; btn.disabled=false; }
 }
 </script>
 </body></html>
