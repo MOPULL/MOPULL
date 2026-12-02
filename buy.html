@@ -1,66 +1,95 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>We Buy Any Car - MOPULL.COM</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#000;color:#fff;padding-bottom:70px}.topbar{display:flex;justify-content:space-between;padding:14px 16px;background:rgba(0,0,0,.9);border-bottom:1px solid #00e5ff}.logo{font-family:Impact,sans-serif;font-size:30px;color:#00e5ff;text-shadow:0 0 15px #00e5ff}.wrap{padding:18px 14px}.call-btn{background:#ff2a2a;color:#fff;font-weight:900;border:none;padding:14px 20px;border-radius:10px;font-size:17px;width:100%;cursor:pointer;box-shadow:0 0 20px rgba(255,42,42,.7);margin-bottom:18px}h1{font-family:Impact,sans-serif;font-size:48px;color:#ffd700;line-height:.9;text-shadow:3px 3px 0 #ff2a2a;text-align:center}.sub{color:#00e5ff;font-weight:700;font-size:14px;margin:8px 0 18px;text-align:center}.box{background:rgba(0,20,30,.95);border:1px solid #00e5ff;border-radius:14px;padding:16px;margin-bottom:14px}.box h2{color:#ffd700;font-size:18px;margin-bottom:10px}input{width:100%;padding:14px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;margin:6px 0 12px;font-size:16px}.big{background:#ffd700;color:#000;font-weight:900;border:none;padding:18px;border-radius:12px;font-size:20px;width:100%;cursor:pointer}.photo-btn{background:#111;border:2px dashed #00e5ff;color:#00e5ff;font-weight:900;padding:16px;border-radius:12px;width:100%;cursor:pointer;font-size:16px;margin-bottom:12px}.back{background:transparent;border:1px solid #555;color:#fff;padding:12px;border-radius:10px;width:100%;margin-top:14px;cursor:pointer}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0}.bottom-nav div{text-align:center;font-size:12px;color:#aaa}#preview img{width:80px;height:80px;object-fit:cover;border-radius:8px;margin:4px;border:2px solid #00e5ff}</style></head>
-<body>
-<div class="topbar"><div class="logo">MOPULL.COM</div><div onclick="location.href='index.html'">⌂ HOME</div></div>
-<div class="wrap">
-<button class="call-btn" onclick="window.location.href='tel:+17328743443'">📞 CALL NOW (732) 874-3443</button>
-<h1>WE BUY<br>ANY CAR</h1><div class="sub">Cash Today • Free Tow • Any Condition • Title Or No Title</div>
-<div class="box"><h2>💰 GET YOUR CASH OFFER</h2>
-<input id="custName" placeholder="Your Name">
-<input id="custPhone" placeholder="Your Phone Number">
-<input id="custVehicle" placeholder="Year / Make / Model - e.g. 2015 Honda Accord">
-<input id="custCondition" placeholder="Condition - Runs? Title?">
-<button class="photo-btn" onclick="document.getElementById('photoInput').click()">📷 ADD PHOTOS OF YOUR CAR<br><span style="font-size:12px;font-weight:400">Tap to take photo or choose from gallery</span></button>
-<input type="file" id="photoInput" accept="image/*" capture="environment" multiple style="display:none" onchange="showPhotos(this)">
-<div id="preview"></div>
-<button class="big" id="submitBtn" onclick="sendLead()">GET MY CASH OFFER</button>
-<p id="thanksMsg" style="display:none;text-align:center;color:#00e5ff;font-weight:700;margin-top:12px">✅ GOT IT! Photos sent. Mo will call you with your cash offer.</p>
-<p style="text-align:center;color:#ffd700;font-size:12px;margin-top:10px;font-weight:700">TOP DOLLAR PAID • SAME DAY PICKUP</p></div>
-<button class="back" onclick="location.href='index.html'">← BACK TO HOME</button>
-</div>
-<div class="bottom-nav"><div onclick="location.href='index.html'">⌂<br>Home</div><div>🧭<br>Explore</div><div>💬<br>Contact</div></div>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell Your Car - MOPULL</title>
+<style>
+body{font-family:Arial;background:#0f1115;color:#fff;margin:0;padding:20px}
+.card{max-width:520px;margin:auto;background:#1a1d24;padding:22px;border-radius:14px}
+h1{color:#facc15;font-size:26px;margin:0 0 6px} p{color:#aaa;font-size:14px}
+label{display:block;margin:14px 0 5px;font-weight:bold;font-size:14px}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;font-size:16px;box-sizing:border-box}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-radius:10px;font-weight:900;font-size:17px;margin-top:18px}
+.req{color:#facc15} .note{font-size:12px;color:#888;margin-top:8px;text-align:center}
+#msg{display:none;background:#14532d;padding:12px;border-radius:8px;margin-top:14px;text-align:center}
+</style></head>
+<body><div class="card">
+<h1>Get Cash For Your Car</h1><p>Free tow. Same-day payment. Newark, NJ & surrounding.</p>
+
+<form id="f">
+<label>Your Name</label>
+<input id="name" placeholder="Full name">
+
+<label>Phone Number <span class="req">*</span></label>
+<input id="phone" type="tel" placeholder="(973) 555-0123" required>
+
+<label>ZIP Code</label>
+<input id="zip" placeholder="07105">
+
+<div class="row"><div>
+<label>Year</label>
+<select id="year"><option value="">Year</option></select>
+</div><div>
+<label>Make <span class="req">*</span></label>
+<select id="make" required><option value="">Select Make</option></select>
+</div></div>
+
+<label>Model <span class="req">*</span></label>
+<select id="model" required><option value="">Select Model - choose Make first</option></select>
+
+<label>Condition <span class="req">*</span></label>
+<select id="condition" required>
+<option value="">Select Condition</option>
+<option>Runs and Drives</option>
+<option>Starts But Doesn't Drive</option>
+<option>Doesn't Start - Parts Only</option>
+<option>Accident / Body Damage</option>
+<option>Flood / Fire Damage</option>
+<option>No Title</option>
+</select>
+
+<label>Photos (optional - up to 3)</label>
+<input id="photos" type="file" accept="image/*" multiple>
+
+<button type="submit" id="btn">GET MY CASH OFFER →</button>
+<div class="note">Make, Model & Phone are required to get your offer.</div>
+<div id="msg">✅ Got it! We'll call you within 15 minutes.</div>
+</form></div>
+
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4Uw6-grn7JGG88zEc5sjNLyaEiW75UphPFlzzYnM56evA5scTRodJ7HSUHYLMaeGf/exec;
-let photoFiles = [];
-function showPhotos(input){
-  photoFiles = Array.from(input.files).slice(0,3);
-  const preview = document.getElementById('preview'); preview.innerHTML='';
-  photoFiles.forEach(function(file){ const r=new FileReader(); r.onload=function(e){ preview.innerHTML+='<img src="'+e.target.result+'">'; }; r.readAsDataURL(file); });
-}
-function readFileAsBase64(file){
-  return new Promise(function(resolve){
-    const reader = new FileReader();
-    reader.onload = function(){
-      const img = new Image();
-      img.onload = function(){
-        const canvas = document.createElement('canvas');
-        const max = 1000;
-        let w = img.width, h = img.height;
-        if(w > max){ h = h * max / w; w = max; }
-        canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(img,0,0,w,h);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-        resolve({data: dataUrl.split(',')[1], type: 'image/jpeg'});
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-async function sendLead(){
-  const btn = document.getElementById('submitBtn');
-  btn.innerText = 'SENDING...'; btn.disabled = true;
-  const phone = document.getElementById('custPhone').value;
-  if(!phone){ alert('Please add your phone number'); btn.innerText='GET MY CASH OFFER'; btn.disabled=false; return; }
+const SCRIPT_URL = 'PASTE_YOUR_NEW_SCRIPT_URL_HERE';
+const MAKES = {
+"Toyota":["Camry","Corolla","RAV4","Highlander","Tacoma","Prius","4Runner","Sienna"],
+"Honda":["Accord","Civic","CR-V","Pilot","Odyssey","HR-V","Fit"],
+"Ford":["F-150","Escape","Explorer","Focus","Fusion","Edge","Mustang"],
+"Chevrolet":["Silverado","Equinox","Malibu","Traverse","Tahoe","Cruze"],
+"Nissan":["Altima","Sentra","Rogue","Pathfinder","Murano","Frontier"],
+"Jeep":["Wrangler","Grand Cherokee","Cherokee","Compass","Renegade"],
+"Hyundai":["Elantra","Sonata","Tucson","Santa Fe","Accent"],
+"Kia":["Optima","Sorento","Sportage","Forte","Soul"],
+"Dodge":["Charger","Challenger","Durango","Journey","Ram 1500"],
+"BMW":["3 Series","5 Series","X3","X5"],
+"Mercedes-Benz":["C-Class","E-Class","GLC","GLE"],
+"Other":["Other / Not Listed"]
+};
+const makeEl=document.getElementById('make'), modelEl=document.getElementById('model'), yearEl=document.getElementById('year');
+Object.keys(MAKES).forEach(m=>{let o=document.createElement('option');o.value=o.textContent=m;makeEl.appendChild(o);});
+for(let y=new Date().getFullYear()+1;y>=1995;y--){let o=document.createElement('option');o.value=o.textContent=y;yearEl.appendChild(o);}
+makeEl.onchange=()=>{modelEl.innerHTML='<option value="">Select Model</option>';(MAKES[makeEl.value]||[]).forEach(md=>{let o=document.createElement('option');o.value=o.textContent=md;modelEl.appendChild(o);});};
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const phone=document.getElementById('phone').value.trim();
+  const make=makeEl.value, model=modelEl.value;
+  if(!phone||!make||!model){alert('Please fill in Phone, Make, and Model to continue.');return;}
+  const btn=document.getElementById('btn');btn.textContent='Sending...';btn.disabled=true;
+  let photos=[];
+  for(const file of document.getElementById('photos').files){
+    let img=new Image();let dataUrl=await new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});
+    let b64=await new Promise(r=>{img.onload=()=>{let c=document.createElement('canvas');let s=Math.min(1,1000/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',0.7).split(',')[1]);};img.src=dataUrl;});
+    photos.push({data:b64});
+  }
   try{
-    const photos = [];
-    for(const f of photoFiles){ photos.push(await readFileAsBase64(f)); }
-    const data = {page:'BUY_CAR_LEAD', name:document.getElementById('custName').value, phone:phone, vehicle:document.getElementById('custVehicle').value, condition:document.getElementById('custCondition').value, photos:photos, time:new Date().toISOString(), source:'mopull.com/buy.html'};
-    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(data)});
-    document.getElementById('thanksMsg').style.display='block';
-    btn.innerText='SENT ✅';
-  }catch(err){ alert('Error sending: ' + err.message); btn.innerText='GET MY CASH OFFER'; btn.disabled=false; }
-}
-</script>
-</body></html>
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({page:'BUY_CAR_LEAD',name:document.getElementById('name').value,phone,zip:document.getElementById('zip').value,year:yearEl.value,make,model,condition:document.getElementById('condition').value,photos,source:'mopull.com/buy.html'})});
+    document.getElementById('msg').style.display='block';document.getElementById('f').reset();modelEl.innerHTML='<option value="">Select Model - choose Make first</option>';
+  }catch(err){alert('Error - please call us directly.');}
+  btn.textContent='GET MY CASH OFFER →';btn.disabled=false;
+});
+</script></body></html>
