@@ -3,107 +3,136 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOPULL.COM - We Buy Any Car</title>
+<title>MOPULL.COM - We Buy Any Car | Junkyard Open 24/7</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#050510;color:#fff}
-.wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:#0A0618;background-image:radial-gradient(circle at 20% 15%,rgba(255,0,255,.35),transparent 40%),radial-gradient(circle at 85% 25%,rgba(0,229,255,.35),transparent 40%),radial-gradient(circle at 50% 65%,rgba(255,120,0,.25),transparent 50%),linear-gradient(180deg,#0A0618,#120A2E 55%,#050510)}
-.header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#000}
-.logo{font-size:26px;font-weight:900;color:#00E5FF;text-shadow:0 0 14px #00E5FF;letter-spacing:.5px}
-.icons{font-size:22px;color:#00E5FF;display:flex;gap:16px}
-.call{display:block;background:#E11D2E;color:#fff;text-align:center;padding:14px;border-radius:999px;font-weight:900;font-size:18px;text-decoration:none;margin:22px 16px 14px}
-h1{text-align:center;font-size:52px;font-weight:900;line-height:.95;color:#FFE600;-webkit-text-stroke:2px #E11D2E;text-shadow:3px 3px 0 #00E5FF}
-.sub{text-align:center;color:#A5F3FF;font-weight:700;font-size:14px;margin:12px 16px 22px;text-shadow:0 2px 6px #000}
-.btns{display:flex;flex-direction:column;gap:14px;padding:0 16px}
-.btn{display:flex;align-items:center;gap:14px;padding:16px;border-radius:999px;font-weight:900;font-size:20px;text-decoration:none;color:#fff;background:rgba(0,0,0,.82);cursor:pointer}
-.btn span{font-size:24px}
-.red{border:2.5px solid #FF2D2D;box-shadow:0 0 18px rgba(255,45,45,.7)}
-.cyan{border:2.5px solid #00E5FF;box-shadow:0 0 18px rgba(0,229,255,.7)}
-.yellow{border:2.5px solid #FFE600;box-shadow:0 0 18px rgba(255,230,0,.7)}
-.info{margin:22px 16px 0;padding:12px;border:1px solid #00E5FF;border-radius:12px;font-size:11px;line-height:1.6;color:#E0F7FF;background:rgba(0,0,0,.75);text-align:center}
-.bottom{margin-top:auto;display:flex;background:#000;border-top:1px solid #222}
-.bottom a{flex:1;text-align:center;padding:12px 0;color:#999;text-decoration:none;font-weight:700;font-size:13px}
-.bottom a:first-child{color:#00E5FF}
-/* FORM */
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;overflow-y:auto;padding:16px}
-.overlay.open{display:block}
-.formbox{max-width:430px;margin:0 auto;background:#111;border:2px solid #00E5FF;border-radius:16px;padding:18px}
-.formbox h2{color:#FFE600;font-size:22px;margin-bottom:4px}
-.formbox p{color:#A5F3FF;font-size:13px;margin-bottom:14px}
-.formbox label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:#fff}
-.formbox input,.formbox select,.formbox textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:15px}
-.uploadbox{border:2px dashed #00E5FF;border-radius:12px;padding:14px;text-align:center;margin-top:6px}
-.uploadbox button{background:#00E5FF;border:0;padding:12px 16px;border-radius:999px;font-weight:900;margin:4px;cursor:pointer}
-#preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#preview img{width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid #333}
-.submit{background:#E11D2E;color:#fff;border:0;width:100%;padding:15px;border-radius:999px;font-weight:900;font-size:18px;margin-top:16px;cursor:pointer}
-.close{background:#333;color:#fff;border:0;width:100%;padding:12px;border-radius:999px;margin-top:10px;cursor:pointer}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  body{background:#000;color:#fff;padding-bottom:80px}
+  .header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0a0a0a;border-bottom:1px solid #222}
+  .header .icons{font-size:22px;letter-spacing:8px;color:#ccc}
+  .logo{font-family:Impact,Arial Black,sans-serif;font-size:32px;line-height:1;text-align:center;letter-spacing:1px}
+  .logo span{color:#00e5ff;text-shadow:0 0 12px #00e5ff}
+  .logo small{display:block;font-size:11px;letter-spacing:4px;color:#fff}
+  .hero{position:relative;padding:14px;background:#111}
+  .hero-bg{width:100%;border-radius:14px;display:block;min-height:260px;object-fit:cover}
+  .hero-overlay{position:absolute;left:14px;right:14px;top:14px;bottom:14px;border-radius:14px;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.75));display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+  .call-btn{background:#ff2a2a;color:#000;font-weight:900;border:none;padding:13px 18px;border-radius:12px;font-size:16px;width:100%;cursor:pointer;box-shadow:0 0 20px rgba(255,42,42,.6)}
+  .call-btn small{display:block;font-size:11px;font-weight:700}
+  h1{font-family:Impact,Arial Black,sans-serif;font-size:44px;color:#ffd700;line-height:.95;margin:14px 0 4px;text-shadow:0 0 20px rgba(255,215,0,.4)}
+  .sub{color:#00e5ff;font-weight:700;font-size:14px;margin-bottom:14px}
+  .actions{padding:0 14px;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .btn{width:100%;padding:18px;border-radius:14px;border:2px solid rgba(255,255,255,.9);font-weight:900;font-size:18px;cursor:pointer;text-align:center;letter-spacing:.5px}
+  .btn small{display:block;font-size:11px;font-weight:700;margin-top:4px;opacity:.9}
+  .btn-red{background:#ff2a2a;color:#ffd700}
+  .btn-cyan{background:#00cfff;color:#002b33}
+  .btn-yellow{background:#ffd700;color:#000}
+  .info{background:#111;margin:14px;border:1px solid #222;border-radius:14px;padding:16px;text-align:center}
+  .info b{color:#ffd700;font-size:15px;letter-spacing:1px}
+  .info p{color:#aaa;font-size:13px;margin-top:6px;line-height:1.6}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0;z-index:50}
+  .bottom-nav div{text-align:center;font-size:11px;color:#aaa}
+  .bottom-nav b{display:block;font-size:18px;color:#fff}
+  /* FORM POPUP */
+  #leadForm{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);z-index:999;align-items:center;justify-content:center;padding:16px}
+  .form-box{background:#111;border:2px solid #ff2a2a;border-radius:16px;padding:20px;width:100%;max-width:420px}
+  .form-box h2{font-family:Impact,sans-serif;color:#ffd700;font-size:28px;margin:0}
+  .form-box p{color:#888;font-size:12px;margin:6px 0 14px}
+  .form-box input{width:100%;padding:15px;margin:6px 0;background:#000;color:#fff;border:1px solid #333;border-radius:10px;font-size:16px}
+  .submit-btn{width:100%;padding:16px;background:#ff2a2a;color:#000;font-weight:900;border:none;border-radius:12px;margin-top:8px;font-size:17px;cursor:pointer}
+  .close-btn{width:100%;padding:10px;background:none;color:#888;border:none;margin-top:6px;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="header"><div class="logo">MOPULL.COM</div><div class="icons"><span>🔍</span><span>🛒</span><span>☰</span></div></div>
-<a class="call" href="tel:7328743443">📞 CALL NOW (732) 874-3443</a>
-<h1>WE BUY<br>ANY CAR</h1>
-<p class="sub">Instant cash offers • 24/7 Pickup • Fast &amp; Fair</p>
-<div class="btns">
-<div class="btn red" data-service="WE BUY ANY CAR"><span>🚗</span> WE BUY ANY CAR</div>
-<div class="btn cyan" data-service="AUTO PARTS"><span>⚙️</span> AUTO PARTS</div>
-<div class="btn yellow" data-service="CARS FOR SALE"><span>🏷️</span> CARS FOR SALE</div>
-<div class="btn cyan" data-service="TOWING & TRANSPORT"><span>🚚</span> TOWING &amp; TRANSPORT</div>
-<div class="btn red" data-service="AUTO BODY & COLLISION"><span>🛠️</span> AUTO BODY &amp; COLLISION</div>
-</div>
-<div class="info">FREE TOWING INCLUDED • WE ACCEPT ANY CONDITION<br>SAME DAY DELIVERY ON MOST PARTS • LICENSED &amp; INSURED</div>
-<div class="bottom"><a href="#">🏠<br>Home</a><a href="#">🧭<br>Explore</a><a href="#">📞<br>Contact</a></div>
+
+<div class="header">
+  <div class="icons">🔍 🛒 ☰</div>
+  <div class="logo"><span>MOPULL</span>.COM<small>OPEN 24/7</small></div>
+  <div style="width:60px"></div>
 </div>
 
-<!-- FORM POPUP -->
-<div class="overlay" id="overlay">
-<div class="formbox">
-<h2 id="formTitle">WE BUY ANY CAR</h2>
-<p>Get your instant quote - send photos, we reply fast.</p>
-<form id="leadForm">
-<label>Service</label><input id="serviceInput" readonly>
-<label>Your Name *</label><input required placeholder="John Smith">
-<label>Phone *</label><input required type="tel" placeholder="(732) 555-1234">
-<label>Year / Make / Model</label><input placeholder="2018 Honda Accord">
-<label>Condition</label><select><option>Runs & Drives</option><option>Runs but needs work</option><option>Doesn't Run</option><option>Wrecked / Totaled</option><option>Parts Only</option></select>
-<label>Message</label><textarea rows="3" placeholder="Tell us about the car, location, pickup time..."></textarea>
-<label>Photos - Take or Upload (up to 10)</label>
-<div class="uploadbox">
-<button type="button" onclick="document.getElementById('cameraInput').click()">📸 TAKE PHOTO</button>
-<button type="button" onclick="document.getElementById('galleryInput').click()">🖼️ UPLOAD PHOTOS</button>
-<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
-<input type="file" id="galleryInput" accept="image/*" multiple hidden>
-<div id="preview"></div>
-<p style="color:#999;margin-top:8px">Front, back, sides, interior, damage, VIN / odometer</p>
+<div class="hero">
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=900&q=80" alt="Mopull Junkyard">
+  <div class="hero-overlay">
+    <button class="call-btn" onclick="window.location.href='tel:+17328743443'">📞 CALL NOW<small>(732) 874-3443</small></button>
+    <h1>WE BUY<br>ANY CAR</h1>
+    <div class="sub">Instant cash offers - 24/7 Pickup - Fast & Fair</div>
+  </div>
 </div>
-<button class="submit" type="submit">SEND MY QUOTE →</button>
-<button class="close" type="button" onclick="document.getElementById('overlay').classList.remove('open')">Close</button>
-</form>
+
+<div class="actions">
+  <button class="btn btn-red" onclick="openForm('WE BUY ANY CAR')">WE BUY ANY CAR<small>INSTANT CASH OFFER →</small></button>
+  <button class="btn btn-cyan" onclick="openForm('AUTO PARTS')">AUTO PARTS<small>FIND YOUR PART →</small></button>
+  <button class="btn btn-yellow" onclick="openForm('CARS FOR SALE')">CARS FOR SALE<small>BROWSE INVENTORY →</small></button>
+  <button class="btn btn-cyan" onclick="openForm('TOWING & TRANSPORT')">TOWING & TRANSPORT<small>24/7 DISPATCH →</small></button>
+  <button class="btn btn-red" onclick="openForm('AUTO BODY & COLLISION')">AUTO BODY & COLLISION<small>GET ESTIMATE →</small></button>
 </div>
+
+<div class="info">
+  <b>FREE TOWING INCLUDED</b>
+  <p>WE ACCEPT ANY CONDITION<br>SAME DAY DELIVERY ON MOST PARTS<br>LICENSED & INSURED</p>
+</div>
+
+<div class="bottom-nav">
+  <div><b>⌂</b>Home</div>
+  <div><b>🧭</b>Explore</div>
+  <div><b>👤</b>Contact</div>
+</div>
+
+<!-- LEAD FORM POPUP - ALL 5 BUTTONS USE THIS -->
+<div id="leadForm">
+  <div class="form-box">
+    <h2 id="formTitle">WE BUY ANY CAR</h2>
+    <p>Fill this - Mo calls you in 10 mins</p>
+    <input id="name" placeholder="Your Name">
+    <input id="phone" placeholder="Phone Number" inputmode="tel">
+    <input id="zip" placeholder="Zip Code" inputmode="numeric">
+    <input id="vehicle" placeholder="Car / Part / Service Needed">
+    <button class="submit-btn" onclick="sendLead()">GET MY OFFER →</button>
+    <button class="close-btn" onclick="closeForm()">Close</button>
+  </div>
 </div>
 
 <script>
-const overlay=document.getElementById('overlay');
-document.querySelectorAll('.btn').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.getElementById('formTitle').textContent=b.dataset.service;
-    document.getElementById('serviceInput').value=b.dataset.service;
-    overlay.classList.add('open'); window.scrollTo(0,0);
-  });
-});
-function showFiles(files){ const p=document.getElementById('preview'); [...files].slice(0,10).forEach(f=>{ const r=new FileReader(); r.onload=e=>{ const img=document.createElement('img'); img.src=e.target.result; p.appendChild(img); }; r.readAsDataURL(f); }); }
-document.getElementById('cameraInput').addEventListener('change',e=>showFiles(e.target.files));
-document.getElementById('galleryInput').addEventListener('change',e=>showFiles(e.target.files));
-document.getElementById('leadForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const service=document.getElementById('serviceInput').value;
-  const msg=`Hi MOPULL! New lead - ${service}. Name: ${e.target[1].value}, Phone: ${e.target[2].value}, Car: ${e.target[3].value}, Condition: ${e.target[4].value}, Message: ${e.target[5].value}. Photos attached in form.`;
-  window.open('https://wa.me/17328743443?text='+encodeURIComponent(msg),'_blank');
-  alert('Quote sent! We will text you back fast. You can also call (732) 874-3443');
-  overlay.classList.remove('open');
-});
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4Uw6-grn7JGG88zEc5sjNLyaEiW75UphPFlzzYnM56evA5scTRodJ7HSUHYLMaeGf/exec';
+let currentService = 'WE BUY ANY CAR';
+
+function openForm(service) {
+  currentService = service;
+  document.getElementById('formTitle').innerText = service;
+  document.getElementById('leadForm').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+
+function closeForm() {
+  document.getElementById('leadForm').style.display = 'none';
+}
+
+async function sendLead() {
+  const data = {
+    name: document.getElementById('name').value || '',
+    phone: document.getElementById('phone').value || '',
+    zip: document.getElementById('zip').value || '',
+    vehicle: document.getElementById('vehicle').value || '',
+    part: currentService,
+    photos: '',
+    message: 'Lead from HOMEPAGE - ' + currentService
+  };
+  if (!data.phone) { alert('Please add your phone number'); return; }
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+  } catch(e) {}
+  alert('THANKS! Mo will call you in 10 mins for ' + currentService);
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('zip').value = '';
+  document.getElementById('vehicle').value = '';
+  closeForm();
+}
 </script>
+
 </body>
 </html>
