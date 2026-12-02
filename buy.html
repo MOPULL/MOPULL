@@ -26,30 +26,30 @@ button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-rad
 
 <form id="f">
 <label>Your Name</label>
-<input id="name" placeholder="Full name">
+<input id="name" name="name" placeholder="Full name">
 
 <label>Phone Number <span class="req">*</span></label>
-<input id="phone" type="tel" placeholder="(973) 555-0123" required>
+<input id="phone" name="phone" type="tel" placeholder="(973) 555-0123" required>
 
 <label>ZIP Code</label>
-<input id="zip" placeholder="07105">
+<input id="zip" name="zip" placeholder="07105">
 
 <div class="row">
   <div>
     <label>Year</label>
-    <select id="year"><option value="">Year</option></select>
+    <select id="year" name="year"><option value="">Year</option></select>
   </div>
   <div>
     <label>Make <span class="req">*</span></label>
-    <select id="make" required><option value="">Select Make</option></select>
+    <select id="make" name="make" required><option value="">Select Make</option></select>
   </div>
 </div>
 
 <label>Model <span class="req">*</span></label>
-<select id="model" required><option value="">Select Model - choose Make first</option></select>
+<select id="model" name="model" required><option value="">Select Model - choose Make first</option></select>
 
 <label>Condition <span class="req">*</span></label>
-<select id="condition" required>
+<select id="condition" name="condition" required>
   <option value="">Select Condition</option>
   <option>Runs and Drives</option>
   <option>Starts But Doesn't Drive</option>
@@ -59,7 +59,7 @@ button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-rad
   <option>No Title</option>
 </select>
 
-<label>Photos (optional - up to 3)</label>
+<label>Photos (optional - up to 10)</label>
 <input id="photos" type="file" accept="image/*" multiple>
 
 <button type="submit" id="btn">GET MY CASH OFFER →</button>
@@ -69,7 +69,6 @@ button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-rad
 </div>
 
 <script>
-// Paste your copied Google Web App URL below
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmMpMy3m_1LSDWt-kF5_5uh_CaK1azah-T9Zsc6_BSUuwcbvE3-C741gtMo2MWWPAG/exec';
 
 const MAKES = {
@@ -110,7 +109,7 @@ makeEl.onchange=()=>{
   });
 };
 
-function compressImage(file) {
+function compressAndEncode(file) {
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -119,7 +118,7 @@ function compressImage(file) {
         const canvas = document.createElement('canvas');
         let width = img.width;
         let height = img.height;
-        const maxDim = 600;
+        const maxDim = 800; // Resize to max 800px width/height
 
         if (width > height && width > maxDim) {
           height = Math.round((height * maxDim) / width);
@@ -134,8 +133,12 @@ function compressImage(file) {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
 
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.4);
-        resolve(dataUrl.split(',')[1]); 
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.5);
+        resolve({
+          name: file.name,
+          type: 'image/jpeg',
+          data: dataUrl.split(',')[1]
+        });
       };
       img.src = e.target.result;
     };
@@ -143,58 +146,58 @@ function compressImage(file) {
   });
 }
 
-document.getElementById('f').addEventListener('submit', async (e) => {
+document.getElementById('f').addEventListener('submit', async function(e) {
   e.preventDefault();
+  
   const phone = document.getElementById('phone').value.trim();
-  const make = makeEl.value, model = modelEl.value;
+  const make = makeEl.value;
+  const model = modelEl.value;
   if (!phone || !make || !model) {
     alert('Please fill in Phone, Make, and Model to continue.');
     return;
   }
-  
+
   const btn = document.getElementById('btn');
   btn.textContent = 'Sending...';
   btn.disabled = true;
-  
-  let photos = [];
+
   const fileInput = document.getElementById('photos');
-  if (fileInput.files && fileInput.files.length > 0) {
-    const files = Array.from(fileInput.files).slice(0, 3);
-    for (const file of files) {
-      try {
-        const b64 = await compressImage(file);
-        photos.push({ data: b64 });
-      } catch(err) {
-        console.error('Image compression failed', err);
-      }
-    }
+  const files = fileInput.files;
+  
+  let promises = [];
+  // Process up to 10 photos
+  const photoCount = Math.min(files.length, 10);
+  for (let i = 0; i < photoCount; i++) {
+    promises.push(compressAndEncode(files[i]));
   }
 
-  try {
-    const payload = JSON.stringify({
-      page: 'BUY_CAR_LEAD',
-      name: document.getElementById('name').value,
-      phone,
-      zip: document.getElementById('zip').value,
-      year: yearEl.value,
-      make,
-      model,
-      condition: document.getElementById('condition').value,
-      photos,
-      source: 'mopull.com/buy.html'
-    });
+  const photoData = await Promise.all(promises);
 
+  const payload = {
+    page: 'BUY_CAR_LEAD',
+    name: document.getElementById('name').value,
+    phone: phone,
+    zip: document.getElementById('zip').value,
+    year: yearEl.value,
+    make: make,
+    model: model,
+    condition: document.getElementById('condition').value,
+    photos: photoData,
+    source: 'mopull.com/buy.html'
+  };
+
+  try {
     await fetch(SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain' },
-      body: payload
+      body: JSON.stringify(payload)
     });
 
     document.getElementById('msg').style.display = 'block';
     document.getElementById('f').reset();
     modelEl.innerHTML = '<option value="">Select Model - choose Make first</option>';
-  } catch(err) {
+  } catch (err) {
     alert('Error - please call us directly.');
   }
   btn.textContent = 'GET MY CASH OFFER →';
@@ -203,3 +206,75 @@ document.getElementById('f').addEventListener('submit', async (e) => {
 </script>
 </body>
 </html>
+Step 2: Google Apps Script Backend (Code.gs)
+Paste this updated script into your Google Sheet's Apps Script editor:
+Javascript
+function doPost(e) {
+  try {
+    var SPREADSHEET_ID = "1VktsCJAP604FCn8WYNj6UT5bggCei6KFr3oXaxNe1CE";
+    var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getActiveSheet();
+
+    var data = JSON.parse(e.postData.contents);
+
+    var timestamp = new Date();
+    var type      = data.page || "BUY_CAR_LEAD";
+    var name      = data.name || "";
+    var phone     = data.phone || "";
+    var zip       = data.zip || "";
+
+    var vehicleArr = [data.year, data.make, data.model].filter(Boolean);
+    var vehicle   = vehicleArr.join(" ") + (data.condition ? " (" + data.condition + ")" : "");
+    var part      = "";
+
+    var photoUrls = [];
+
+    if (data.photos && data.photos.length > 0) {
+      var folder;
+      var folders = DriveApp.getFoldersByName("MOPULL Lead Photos");
+      if (folders.hasNext()) {
+        folder = folders.next();
+      } else {
+        folder = DriveApp.createFolder("MOPULL Lead Photos");
+      }
+      folder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+      for (var i = 0; i < data.photos.length; i++) {
+        var item = data.photos[i];
+        if (item.data) {
+          try {
+            var bytes = Utilities.base64Decode(item.data);
+            var fileName = "Lead_" + (name ? name.replace(/[^a-z0-9]/gi, '_') : "Customer") + "_" + Date.now() + "_" + (i + 1) + ".jpg";
+            var blob = Utilities.newBlob(bytes, item.type || "image/jpeg", fileName);
+            var file = folder.createFile(blob);
+            file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+            photoUrls.push(file.getUrl());
+          } catch (imgErr) {
+            // Continue if a single image fails to decode
+          }
+        }
+      }
+    }
+
+    var photosStr = photoUrls.join(", ");
+    var notes     = data.source || "mopull.com/buy.html";
+
+    sheet.appendRow([
+      timestamp,
+      type,
+      name,
+      phone,
+      zip,
+      vehicle,
+      part,
+      photosStr,
+      notes
+    ]);
+
+    return ContentService.createTextOutput(JSON.stringify({ "status": "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
