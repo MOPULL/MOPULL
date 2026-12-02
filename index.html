@@ -15,7 +15,7 @@ body{font-family:Arial,sans-serif;background:#050510;color:#fff}
 h1{text-align:center;font-size:52px;font-weight:900;line-height:.95;color:#FFE600;-webkit-text-stroke:2px #E11D2E;text-shadow:3px 3px 0 #00E5FF}
 .sub{text-align:center;color:#A5F3FF;font-weight:700;font-size:14px;margin:12px 16px 22px;text-shadow:0 2px 6px #000}
 .btns{display:flex;flex-direction:column;gap:14px;padding:0 16px}
-.btn{display:flex;align-items:center;gap:14px;padding:16px;border-radius:999px;font-weight:900;font-size:20px;text-decoration:none;color:#fff;background:rgba(0,0,0,.82)}
+.btn{display:flex;align-items:center;gap:14px;padding:16px;border-radius:999px;font-weight:900;font-size:20px;text-decoration:none;color:#fff;background:rgba(0,0,0,.82);cursor:pointer}
 .btn span{font-size:24px}
 .red{border:2.5px solid #FF2D2D;box-shadow:0 0 18px rgba(255,45,45,.7)}
 .cyan{border:2.5px solid #00E5FF;box-shadow:0 0 18px rgba(0,229,255,.7)}
@@ -24,6 +24,20 @@ h1{text-align:center;font-size:52px;font-weight:900;line-height:.95;color:#FFE60
 .bottom{margin-top:auto;display:flex;background:#000;border-top:1px solid #222}
 .bottom a{flex:1;text-align:center;padding:12px 0;color:#999;text-decoration:none;font-weight:700;font-size:13px}
 .bottom a:first-child{color:#00E5FF}
+/* FORM */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;overflow-y:auto;padding:16px}
+.overlay.open{display:block}
+.formbox{max-width:430px;margin:0 auto;background:#111;border:2px solid #00E5FF;border-radius:16px;padding:18px}
+.formbox h2{color:#FFE600;font-size:22px;margin-bottom:4px}
+.formbox p{color:#A5F3FF;font-size:13px;margin-bottom:14px}
+.formbox label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:#fff}
+.formbox input,.formbox select,.formbox textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:15px}
+.uploadbox{border:2px dashed #00E5FF;border-radius:12px;padding:14px;text-align:center;margin-top:6px}
+.uploadbox button{background:#00E5FF;border:0;padding:12px 16px;border-radius:999px;font-weight:900;margin:4px;cursor:pointer}
+#preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#preview img{width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid #333}
+.submit{background:#E11D2E;color:#fff;border:0;width:100%;padding:15px;border-radius:999px;font-weight:900;font-size:18px;margin-top:16px;cursor:pointer}
+.close{background:#333;color:#fff;border:0;width:100%;padding:12px;border-radius:999px;margin-top:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -33,14 +47,63 @@ h1{text-align:center;font-size:52px;font-weight:900;line-height:.95;color:#FFE60
 <h1>WE BUY<br>ANY CAR</h1>
 <p class="sub">Instant cash offers • 24/7 Pickup • Fast &amp; Fair</p>
 <div class="btns">
-<a class="btn red" href="#"><span>🚗</span> WE BUY ANY CAR</a>
-<a class="btn cyan" href="#"><span>⚙️</span> AUTO PARTS</a>
-<a class="btn yellow" href="#"><span>🏷️</span> CARS FOR SALE</a>
-<a class="btn cyan" href="#"><span>🚚</span> TOWING &amp; TRANSPORT</a>
-<a class="btn red" href="#"><span>🛠️</span> AUTO BODY &amp; COLLISION</a>
+<div class="btn red" data-service="WE BUY ANY CAR"><span>🚗</span> WE BUY ANY CAR</div>
+<div class="btn cyan" data-service="AUTO PARTS"><span>⚙️</span> AUTO PARTS</div>
+<div class="btn yellow" data-service="CARS FOR SALE"><span>🏷️</span> CARS FOR SALE</div>
+<div class="btn cyan" data-service="TOWING & TRANSPORT"><span>🚚</span> TOWING &amp; TRANSPORT</div>
+<div class="btn red" data-service="AUTO BODY & COLLISION"><span>🛠️</span> AUTO BODY &amp; COLLISION</div>
 </div>
 <div class="info">FREE TOWING INCLUDED • WE ACCEPT ANY CONDITION<br>SAME DAY DELIVERY ON MOST PARTS • LICENSED &amp; INSURED</div>
 <div class="bottom"><a href="#">🏠<br>Home</a><a href="#">🧭<br>Explore</a><a href="#">📞<br>Contact</a></div>
 </div>
+
+<!-- FORM POPUP -->
+<div class="overlay" id="overlay">
+<div class="formbox">
+<h2 id="formTitle">WE BUY ANY CAR</h2>
+<p>Get your instant quote - send photos, we reply fast.</p>
+<form id="leadForm">
+<label>Service</label><input id="serviceInput" readonly>
+<label>Your Name *</label><input required placeholder="John Smith">
+<label>Phone *</label><input required type="tel" placeholder="(732) 555-1234">
+<label>Year / Make / Model</label><input placeholder="2018 Honda Accord">
+<label>Condition</label><select><option>Runs & Drives</option><option>Runs but needs work</option><option>Doesn't Run</option><option>Wrecked / Totaled</option><option>Parts Only</option></select>
+<label>Message</label><textarea rows="3" placeholder="Tell us about the car, location, pickup time..."></textarea>
+<label>Photos - Take or Upload (up to 10)</label>
+<div class="uploadbox">
+<button type="button" onclick="document.getElementById('cameraInput').click()">📸 TAKE PHOTO</button>
+<button type="button" onclick="document.getElementById('galleryInput').click()">🖼️ UPLOAD PHOTOS</button>
+<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+<input type="file" id="galleryInput" accept="image/*" multiple hidden>
+<div id="preview"></div>
+<p style="color:#999;margin-top:8px">Front, back, sides, interior, damage, VIN / odometer</p>
+</div>
+<button class="submit" type="submit">SEND MY QUOTE →</button>
+<button class="close" type="button" onclick="document.getElementById('overlay').classList.remove('open')">Close</button>
+</form>
+</div>
+</div>
+
+<script>
+const overlay=document.getElementById('overlay');
+document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.getElementById('formTitle').textContent=b.dataset.service;
+    document.getElementById('serviceInput').value=b.dataset.service;
+    overlay.classList.add('open'); window.scrollTo(0,0);
+  });
+});
+function showFiles(files){ const p=document.getElementById('preview'); [...files].slice(0,10).forEach(f=>{ const r=new FileReader(); r.onload=e=>{ const img=document.createElement('img'); img.src=e.target.result; p.appendChild(img); }; r.readAsDataURL(f); }); }
+document.getElementById('cameraInput').addEventListener('change',e=>showFiles(e.target.files));
+document.getElementById('galleryInput').addEventListener('change',e=>showFiles(e.target.files));
+document.getElementById('leadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const service=document.getElementById('serviceInput').value;
+  const msg=`Hi MOPULL! New lead - ${service}. Name: ${e.target[1].value}, Phone: ${e.target[2].value}, Car: ${e.target[3].value}, Condition: ${e.target[4].value}, Message: ${e.target[5].value}. Photos attached in form.`;
+  window.open('https://wa.me/17328743443?text='+encodeURIComponent(msg),'_blank');
+  alert('Quote sent! We will text you back fast. You can also call (732) 874-3443');
+  overlay.classList.remove('open');
+});
+</script>
 </body>
 </html>
