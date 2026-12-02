@@ -1,72 +1,39 @@
-"use client";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOPULL - We Buy Any Car</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#111;color:white;text-align:center;
+  background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200');
+  background-size:cover;background-position:center;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+  .call{background:#E11D2E;color:white;padding:16px 32px;border-radius:999px;font-weight:900;font-size:20px;text-decoration:none;margin-bottom:18px;box-shadow:0 8px 25px rgba(0,0,0,.4);display:inline-block}
+  h1{font-size:56px;font-weight:900;line-height:1;margin:0;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+  .sub{font-size:20px;font-weight:700;margin:10px 0 28px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px}
+  .btn{background:white;color:#111;padding:16px;border-radius:12px;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .bottom{margin-top:28px;font-size:14px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
 
-export default function Home() {
-  return (
-    <main style={{
-      minHeight: "100vh",
-      backgroundImage: "url('/background.jpg')",
-      backgroundSize: "cover",
-      backgroundPosition: "center",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      textAlign: "center",
-      padding: "20px",
-      color: "white",
-    }}>
-      
-      {/* CALL BUTTON - ON TOP - LOCKED PLACEMENT */}
-      <a
-        href="tel:7328743443"
-        style={{
-          backgroundColor: "#E11D2E",
-          color: "white",
-          padding: "16px 32px",
-          borderRadius: "999px",
-          fontWeight: "900",
-          fontSize: "20px",
-          textDecoration: "none",
-          marginBottom: "18px",
-          boxShadow: "0 8px 25px rgba(0,0,0,0.4)",
-        }}
-      >
-        📞 CALL NOW (732) 874-3443
-      </a>
+  <!-- CALL BUTTON ON TOP - LOCKED -->
+  <a class="call" href="tel:7328743443">📞 CALL NOW (732) 874-3443</a>
 
-      {/* HEADLINE */}
-      <h1 style={{ fontSize: "56px", fontWeight: "900", lineHeight: "1", margin: "0", textShadow: "0 4px 20px rgba(0,0,0,0.6)" }}>
-        WE BUY ANY CAR
-      </h1>
-      <p style={{ fontSize: "20px", fontWeight: "700", margin: "10px 0 28px 0", textShadow: "0 2px 10px rgba(0,0,0,0.6)" }}>
-        ANY CONDITION • ANYWHERE • SAME-DAY PICKUP
-      </p>
+  <h1>WE BUY ANY CAR</h1>
+  <p class="sub">ANY CONDITION • ANYWHERE • SAME-DAY PICKUP</p>
 
-      {/* 5 BUTTONS */}
-      <div style={{ display: "flex", flexDirection: "column", gap: "12px", width: "100%", maxWidth: "380px" }}>
-        <a href="/sell-your-car" style={btn}>SELL YOUR CAR →</a>
-        <a href="/quote" style={btn}>GET INSTANT QUOTE →</a>
-        <a href="/junk-car-removal" style={btn}>JUNK CAR REMOVAL →</a>
-        <a href="/auto-transport" style={btn}>AUTO TRANSPORT →</a>
-        <a href="/auto-parts" style={btn}>AUTO PARTS →</a>
-      </div>
+  <div class="btns">
+    <a class="btn" href="/sell-your-car">SELL YOUR CAR →</a>
+    <a class="btn" href="/quote">GET INSTANT QUOTE →</a>
+    <a class="btn" href="/junk-car-removal">JUNK CAR REMOVAL →</a>
+    <a class="btn" href="/auto-transport">AUTO TRANSPORT →</a>
+    <a class="btn" href="/auto-parts">AUTO PARTS →</a>
+  </div>
 
-      {/* BOTTOM TEXT */}
-      <p style={{ marginTop: "28px", fontSize: "14px", fontWeight: "600", opacity: "0.95", textShadow: "0 2px 8px rgba(0,0,0,0.6)" }}>
-        TOP CASH PAID ON THE SPOT • FREE TOWING • NO TITLE? NO PROBLEM
-      </p>
-    </main>
-  );
-}
+  <p class="bottom">TOP CASH PAID ON THE SPOT • FREE TOWING • NO TITLE? NO PROBLEM</p>
 
-const btn = {
-  backgroundColor: "white",
-  color: "#111",
-  padding: "16px",
-  borderRadius: "12px",
-  fontWeight: "800",
-  fontSize: "17px",
-  textDecoration: "none",
-  textAlign: "center" as const,
-  boxShadow: "0 6px 20px rgba(0,0,0,0.3)",
-};
+</body>
+</html>
