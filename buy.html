@@ -149,25 +149,24 @@ document.getElementById('f').addEventListener('submit', async function(e) {
     }
   }
 
-  const payload = {
-    page: 'BUY_CAR_LEAD',
-    name: document.getElementById('name').value,
-    phone: phone,
-    zip: document.getElementById('zip').value,
-    year: yearEl.value,
-    make: make,
-    model: model,
-    condition: document.getElementById('condition').value,
-    photos: photoUrls.join(', '),
-    source: 'mopull.com/buy.html'
-  };
+  const formData = new URLSearchParams();
+  formData.append('page', 'BUY_CAR_LEAD');
+  formData.append('name', document.getElementById('name').value);
+  formData.append('phone', phone);
+  formData.append('zip', document.getElementById('zip').value);
+  formData.append('year', yearEl.value);
+  formData.append('make', make);
+  formData.append('model', model);
+  formData.append('condition', document.getElementById('condition').value);
+  formData.append('photos', photoUrls.join(', '));
+  formData.append('source', 'mopull.com/buy.html');
 
   try {
     await fetch(SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: formData.toString()
     });
 
     document.getElementById('msg').style.display = 'block';
