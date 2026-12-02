@@ -109,44 +109,7 @@ makeEl.onchange=()=>{
   });
 };
 
-function compressAndEncode(file) {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        let width = img.width;
-        let height = img.height;
-        const maxDim = 800; // Resize to max 800px width/height
-
-        if (width > height && width > maxDim) {
-          height = Math.round((height * maxDim) / width);
-          width = maxDim;
-        } else if (height > maxDim) {
-          width = Math.round((width * maxDim) / height);
-          height = maxDim;
-        }
-
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.5);
-        resolve({
-          name: file.name,
-          type: 'image/jpeg',
-          data: dataUrl.split(',')[1]
-        });
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-document.getElementById('f').addEventListener('submit', async function(e) {
+document.getElementById('f').addEventListener('submit', function(e) {
   e.preventDefault();
   
   const phone = document.getElementById('phone').value.trim();
@@ -161,47 +124,40 @@ document.getElementById('f').addEventListener('submit', async function(e) {
   btn.textContent = 'Sending...';
   btn.disabled = true;
 
+  const formData = new FormData();
+  formData.append('page', 'BUY_CAR_LEAD');
+  formData.append('name', document.getElementById('name').value);
+  formData.append('phone', phone);
+  formData.append('zip', document.getElementById('zip').value);
+  formData.append('year', yearEl.value);
+  formData.append('make', make);
+  formData.append('model', model);
+  formData.append('condition', document.getElementById('condition').value);
+  formData.append('source', 'mopull.com/buy.html');
+
   const fileInput = document.getElementById('photos');
-  const files = fileInput.files;
-  
-  let promises = [];
-  // Process up to 10 photos
-  const photoCount = Math.min(files.length, 10);
-  for (let i = 0; i < photoCount; i++) {
-    promises.push(compressAndEncode(files[i]));
+  if (fileInput.files && fileInput.files.length > 0) {
+    const files = Array.from(fileInput.files).slice(0, 10);
+    files.forEach((file, idx) => {
+      formData.append('photo_file_' + idx, file);
+    });
   }
 
-  const photoData = await Promise.all(promises);
-
-  const payload = {
-    page: 'BUY_CAR_LEAD',
-    name: document.getElementById('name').value,
-    phone: phone,
-    zip: document.getElementById('zip').value,
-    year: yearEl.value,
-    make: make,
-    model: model,
-    condition: document.getElementById('condition').value,
-    photos: photoData,
-    source: 'mopull.com/buy.html'
-  };
-
-  try {
-    await fetch(SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
-    });
-
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: formData
+  }).then(() => {
     document.getElementById('msg').style.display = 'block';
     document.getElementById('f').reset();
     modelEl.innerHTML = '<option value="">Select Model - choose Make first</option>';
-  } catch (err) {
+    btn.textContent = 'GET MY CASH OFFER →';
+    btn.disabled = false;
+  }).catch(err => {
     alert('Error - please call us directly.');
-  }
-  btn.textContent = 'GET MY CASH OFFER →';
-  btn.disabled = false;
+    btn.textContent = 'GET MY CASH OFFER →';
+    btn.disabled = false;
+  });
 });
 </script>
 </body>
