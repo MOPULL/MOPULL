@@ -118,7 +118,7 @@ function compressImage(file) {
         const canvas = document.createElement('canvas');
         let width = img.width;
         let height = img.height;
-        const maxDim = 500; // Constrain to 500px to guarantee fast post
+        const maxDim = 400; // Efficient size for mobile submissions
 
         if (width > height && width > maxDim) {
           height = Math.round((height * maxDim) / width);
@@ -134,12 +134,12 @@ function compressImage(file) {
         ctx.drawImage(img, 0, 0, width, height);
 
         const dataUrl = canvas.toDataURL('image/jpeg', 0.4);
-        resolve({ data: dataUrl.split(',')[1] });
+        resolve(dataUrl.split(',')[1]);
       };
-      img.onerror = () => resolve(null);
+      img.onerror = () => resolve('');
       img.src = e.target.result;
     };
-    reader.onerror = () => resolve(null);
+    reader.onerror = () => resolve('');
     reader.readAsDataURL(file);
   });
 }
@@ -159,35 +159,35 @@ document.getElementById('f').addEventListener('submit', async function(e) {
   btn.textContent = 'Sending...';
   btn.disabled = true;
 
-  let photoList = [];
+  let photoArray = [];
   const fileInput = document.getElementById('photos');
   if (fileInput.files && fileInput.files.length > 0) {
     const files = Array.from(fileInput.files).slice(0, 5);
     for (const file of files) {
-      const imgObj = await compressImage(file);
-      if (imgObj) photoList.push(imgObj);
+      const b64 = await compressImage(file);
+      if (b64) photoArray.push(b64);
     }
   }
 
-  const payload = {
-    page: 'BUY_CAR_LEAD',
-    name: document.getElementById('name').value,
-    phone: phone,
-    zip: document.getElementById('zip').value,
-    year: yearEl.value,
-    make: make,
-    model: model,
-    condition: document.getElementById('condition').value,
-    photos: photoList,
-    source: 'mopull.com/buy.html'
-  };
+  // URL-encode form parameters for 100% reliable submission
+  const bodyParams = new URLSearchParams();
+  bodyParams.append('page', 'BUY_CAR_LEAD');
+  bodyParams.append('name', document.getElementById('name').value);
+  bodyParams.append('phone', phone);
+  bodyParams.append('zip', document.getElementById('zip').value);
+  bodyParams.append('year', yearEl.value);
+  bodyParams.append('make', make);
+  bodyParams.append('model', model);
+  bodyParams.append('condition', document.getElementById('condition').value);
+  bodyParams.append('photos', photoArray.join('|||'));
+  bodyParams.append('source', 'mopull.com/buy.html');
 
   try {
     await fetch(SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: bodyParams.toString()
     });
 
     document.getElementById('msg').style.display = 'block';
