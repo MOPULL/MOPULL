@@ -1,18 +1,28 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sell Your Car - MOPULL</title>
 <style>
 body{font-family:Arial;background:#0f1115;color:#fff;margin:0;padding:20px}
 .card{max-width:520px;margin:auto;background:#1a1d24;padding:22px;border-radius:14px}
-h1{color:#facc15;font-size:26px;margin:0 0 6px} p{color:#aaa;font-size:14px}
+h1{color:#facc15;font-size:26px;margin:0 0 6px}
+p{color:#aaa;font-size:14px}
 label{display:block;margin:14px 0 5px;font-weight:bold;font-size:14px}
 input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;font-size:16px;box-sizing:border-box}
-.row{display:flex;gap:10px}.row>div{flex:1}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
 button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-radius:10px;font-weight:900;font-size:17px;margin-top:18px}
-.req{color:#facc15} .note{font-size:12px;color:#888;margin-top:8px;text-align:center}
+.req{color:#facc15}
+.note{font-size:12px;color:#888;margin-top:8px;text-align:center}
 #msg{display:none;background:#14532d;padding:12px;border-radius:8px;margin-top:14px;text-align:center}
-</style></head>
-<body><div class="card">
-<h1>Get Cash For Your Car</h1><p>Free tow. Same-day payment. NJ & surrounding.</p>
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Get Cash For Your Car</h1>
+<p>Free tow. Same-day payment. Newark, NJ & surrounding.</p>
 
 <form id="f">
 <label>Your Name</label>
@@ -24,26 +34,29 @@ button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-rad
 <label>ZIP Code</label>
 <input id="zip" placeholder="07105">
 
-<div class="row"><div>
-<label>Year</label>
-<select id="year"><option value="">Year</option></select>
-</div><div>
-<label>Make <span class="req">*</span></label>
-<select id="make" required><option value="">Select Make</option></select>
-</div></div>
+<div class="row">
+  <div>
+    <label>Year</label>
+    <select id="year"><option value="">Year</option></select>
+  </div>
+  <div>
+    <label>Make <span class="req">*</span></label>
+    <select id="make" required><option value="">Select Make</option></select>
+  </div>
+</div>
 
 <label>Model <span class="req">*</span></label>
 <select id="model" required><option value="">Select Model - choose Make first</option></select>
 
 <label>Condition <span class="req">*</span></label>
 <select id="condition" required>
-<option value="">Select Condition</option>
-<option>Runs and Drives</option>
-<option>Starts But Doesn't Drive</option>
-<option>Doesn't Start - Parts Only</option>
-<option>Accident / Body Damage</option>
-<option>Flood / Fire Damage</option>
-<option>No Title</option>
+  <option value="">Select Condition</option>
+  <option>Runs and Drives</option>
+  <option>Starts But Doesn't Drive</option>
+  <option>Doesn't Start - Parts Only</option>
+  <option>Accident / Body Damage</option>
+  <option>Flood / Fire Damage</option>
+  <option>No Title</option>
 </select>
 
 <label>Photos (optional - up to 3)</label>
@@ -51,45 +64,106 @@ button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-rad
 
 <button type="submit" id="btn">GET MY CASH OFFER →</button>
 <div class="note">Make, Model & Phone are required to get your offer.</div>
-<div id="msg">✅ Got it! We'll call you within 15 minutes.</div>
-</form></div>
+<div id="msg">Got it! We'll call you within 15 minutes.</div>
+</form>
+</div>
 
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4Uw6-grn7JGG88zEc5sjNLyaEiW75UphPFlzzYnM56evA5scTRodJ7HSUHYLMaeGf/exec';
+const SCRIPT_URL = 'PASTE_YOUR_NEW_SCRIPT_URL_HERE';
+
 const MAKES = {
-"Toyota":["Camry","Corolla","RAV4","Highlander","Tacoma","Prius","4Runner","Sienna"],
-"Honda":["Accord","Civic","CR-V","Pilot","Odyssey","HR-V","Fit"],
-"Ford":["F-150","Escape","Explorer","Focus","Fusion","Edge","Mustang"],
-"Chevrolet":["Silverado","Equinox","Malibu","Traverse","Tahoe","Cruze"],
-"Nissan":["Altima","Sentra","Rogue","Pathfinder","Murano","Frontier"],
-"Jeep":["Wrangler","Grand Cherokee","Cherokee","Compass","Renegade"],
-"Hyundai":["Elantra","Sonata","Tucson","Santa Fe","Accent"],
-"Kia":["Optima","Sorento","Sportage","Forte","Soul"],
-"Dodge":["Charger","Challenger","Durango","Journey","Ram 1500"],
-"BMW":["3 Series","5 Series","X3","X5"],
-"Mercedes-Benz":["C-Class","E-Class","GLC","GLE"],
-"Other":["Other / Not Listed"]
+  "Toyota":["Camry","Corolla","RAV4","Highlander","Tacoma","Prius","4Runner","Sienna"],
+  "Honda":["Accord","Civic","CR-V","Pilot","Odyssey","HR-V","Fit"],
+  "Ford":["F-150","Escape","Explorer","Focus","Fusion","Edge","Mustang"],
+  "Chevrolet":["Silverado","Equinox","Malibu","Traverse","Tahoe","Cruze"],
+  "Nissan":["Altima","Sentra","Rogue","Pathfinder","Murano","Frontier"],
+  "Jeep":["Wrangler","Grand Cherokee","Cherokee","Compass","Renegade"],
+  "Hyundai":["Elantra","Sonata","Tucson","Santa Fe","Accent"],
+  "Kia":["Optima","Sorento","Sportage","Forte","Soul"],
+  "Dodge":["Charger","Challenger","Durango","Journey","Ram 1500"],
+  "BMW":["3 Series","5 Series","X3","X5"],
+  "Mercedes-Benz":["C-Class","E-Class","GLC","GLE"],
+  "Other":["Other / Not Listed"]
 };
+
 const makeEl=document.getElementById('make'), modelEl=document.getElementById('model'), yearEl=document.getElementById('year');
-Object.keys(MAKES).forEach(m=>{let o=document.createElement('option');o.value=o.textContent=m;makeEl.appendChild(o);});
-for(let y=new Date().getFullYear()+1;y>=1995;y--){let o=document.createElement('option');o.value=o.textContent=y;yearEl.appendChild(o);}
-makeEl.onchange=()=>{modelEl.innerHTML='<option value="">Select Model</option>';(MAKES[makeEl.value]||[]).forEach(md=>{let o=document.createElement('option');o.value=o.textContent=md;modelEl.appendChild(o);});};
+
+Object.keys(MAKES).forEach(m=>{
+  let o=document.createElement('option');
+  o.value=o.textContent=m;
+  makeEl.appendChild(o);
+});
+
+for(let y=new Date().getFullYear()+1;y>=1995;y--){
+  let o=document.createElement('option');
+  o.value=o.textContent=y;
+  yearEl.appendChild(o);
+}
+
+makeEl.onchange=()=>{
+  modelEl.innerHTML='<option value="">Select Model</option>';
+  (MAKES[makeEl.value]||[]).forEach(md=>{
+    let o=document.createElement('option');
+    o.value=o.textContent=md;
+    modelEl.appendChild(o);
+  });
+};
+
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const phone=document.getElementById('phone').value.trim();
   const make=makeEl.value, model=modelEl.value;
   if(!phone||!make||!model){alert('Please fill in Phone, Make, and Model to continue.');return;}
-  const btn=document.getElementById('btn');btn.textContent='Sending...';btn.disabled=true;
+  
+  const btn=document.getElementById('btn');
+  btn.textContent='Sending...';
+  btn.disabled=true;
+  
   let photos=[];
   for(const file of document.getElementById('photos').files){
-    let img=new Image();let dataUrl=await new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});
-    let b64=await new Promise(r=>{img.onload=()=>{let c=document.createElement('canvas');let s=Math.min(1,1000/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',0.7).split(',')[1]);};img.src=dataUrl;});
+    let img=new Image();
+    let dataUrl=await new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});
+    let b64=await new Promise(r=>{
+      img.onload=()=>{
+        let c=document.createElement('canvas');
+        let s=Math.min(1,1000/img.width);
+        c.width=img.width*s;
+        c.height=img.height*s;
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        r(c.toDataURL('image/jpeg',0.7).split(',')[1]);
+      };
+      img.src=dataUrl;
+    });
     photos.push({data:b64});
   }
+
   try{
-    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({page:'BUY_CAR_LEAD',name:document.getElementById('name').value,phone,zip:document.getElementById('zip').value,year:yearEl.value,make,model,condition:document.getElementById('condition').value,photos,source:'mopull.com/buy.html'})});
-    document.getElementById('msg').style.display='block';document.getElementById('f').reset();modelEl.innerHTML='<option value="">Select Model - choose Make first</option>';
-  }catch(err){alert('Error - please call us directly.');}
-  btn.textContent='GET MY CASH OFFER →';btn.disabled=false;
+    await fetch(SCRIPT_URL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify({
+        page:'BUY_CAR_LEAD',
+        name:document.getElementById('name').value,
+        phone,
+        zip:document.getElementById('zip').value,
+        year:yearEl.value,
+        make,
+        model,
+        condition:document.getElementById('condition').value,
+        photos,
+        source:'mopull.com/buy.html'
+      })
+    });
+    document.getElementById('msg').style.display='block';
+    document.getElementById('f').reset();
+    modelEl.innerHTML='<option value="">Select Model - choose Make first</option>';
+  }catch(err){
+    alert('Error - please call us directly.');
+  }
+  btn.textContent='GET MY CASH OFFER →';
+  btn.disabled=false;
 });
-</script></body></html>
+</script>
+</body>
+</html>
