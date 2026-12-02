@@ -1,138 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOPULL.COM - We Buy Any Car | Junkyard Open 24/7</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-  body{background:#000;color:#fff;padding-bottom:80px}
-  .header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0a0a0a;border-bottom:1px solid #222}
-  .header .icons{font-size:22px;letter-spacing:8px;color:#ccc}
-  .logo{font-family:Impact,Arial Black,sans-serif;font-size:32px;line-height:1;text-align:center;letter-spacing:1px}
-  .logo span{color:#00e5ff;text-shadow:0 0 12px #00e5ff}
-  .logo small{display:block;font-size:11px;letter-spacing:4px;color:#fff}
-  .hero{position:relative;padding:14px;background:#111}
-  .hero-bg{width:100%;border-radius:14px;display:block;min-height:260px;object-fit:cover}
-  .hero-overlay{position:absolute;left:14px;right:14px;top:14px;bottom:14px;border-radius:14px;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.75));display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
-  .call-btn{background:#ff2a2a;color:#000;font-weight:900;border:none;padding:13px 18px;border-radius:12px;font-size:16px;width:100%;cursor:pointer;box-shadow:0 0 20px rgba(255,42,42,.6)}
-  .call-btn small{display:block;font-size:11px;font-weight:700}
-  h1{font-family:Impact,Arial Black,sans-serif;font-size:44px;color:#ffd700;line-height:.95;margin:14px 0 4px;text-shadow:0 0 20px rgba(255,215,0,.4)}
-  .sub{color:#00e5ff;font-weight:700;font-size:14px;margin-bottom:14px}
-  .actions{padding:0 14px;display:flex;flex-direction:column;gap:10px;margin-top:6px}
-  .btn{width:100%;padding:18px;border-radius:14px;border:2px solid rgba(255,255,255,.9);font-weight:900;font-size:18px;cursor:pointer;text-align:center;letter-spacing:.5px}
-  .btn small{display:block;font-size:11px;font-weight:700;margin-top:4px;opacity:.9}
-  .btn-red{background:#ff2a2a;color:#ffd700}
-  .btn-cyan{background:#00cfff;color:#002b33}
-  .btn-yellow{background:#ffd700;color:#000}
-  .info{background:#111;margin:14px;border:1px solid #222;border-radius:14px;padding:16px;text-align:center}
-  .info b{color:#ffd700;font-size:15px;letter-spacing:1px}
-  .info p{color:#aaa;font-size:13px;margin-top:6px;line-height:1.6}
-  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0;z-index:50}
-  .bottom-nav div{text-align:center;font-size:11px;color:#aaa}
-  .bottom-nav b{display:block;font-size:18px;color:#fff}
-  /* FORM POPUP */
-  #leadForm{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);z-index:999;align-items:center;justify-content:center;padding:16px}
-  .form-box{background:#111;border:2px solid #ff2a2a;border-radius:16px;padding:20px;width:100%;max-width:420px}
-  .form-box h2{font-family:Impact,sans-serif;color:#ffd700;font-size:28px;margin:0}
-  .form-box p{color:#888;font-size:12px;margin:6px 0 14px}
-  .form-box input{width:100%;padding:15px;margin:6px 0;background:#000;color:#fff;border:1px solid #333;border-radius:10px;font-size:16px}
-  .submit-btn{width:100%;padding:16px;background:#ff2a2a;color:#000;font-weight:900;border:none;border-radius:12px;margin-top:8px;font-size:17px;cursor:pointer}
-  .close-btn{width:100%;padding:10px;background:none;color:#888;border:none;margin-top:6px;cursor:pointer}
-</style>
-</head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MOPULL.COM - We Buy Any Car</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#000;color:#fff;padding-bottom:70px;background-image:url('hero.jpg');background-size:cover;background-position:center top;background-attachment:fixed}.topbar{display:flex;justify-content:space-between;padding:14px 16px;background:rgba(0,0,0,.85);border-bottom:1px solid #00e5ff}.logo{font-family:Impact,sans-serif;font-size:30px;color:#00e5ff;text-shadow:0 0 15px #00e5ff}.hero{padding:18px 14px 6px;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.85))}.call-btn{background:#ff2a2a;color:#fff;font-weight:900;border:none;padding:14px 20px;border-radius:10px;font-size:17px;width:88%;cursor:pointer;box-shadow:0 0 20px rgba(255,42,42,.7);margin-bottom:18px}h1{font-family:Impact,sans-serif;font-size:52px;color:#ffd700;line-height:.9;text-shadow:3px 3px 0 #ff2a2a}.sub{color:#00e5ff;font-weight:700;font-size:15px;margin:6px 0 18px}.actions{padding:0 14px;display:flex;flex-direction:column;gap:12px}.btn{width:100%;padding:18px 16px;border-radius:14px;border:2px solid #fff;font-weight:900;font-size:20px;cursor:pointer;text-align:left;background:rgba(0,0,0,.75);color:#fff}.btn-red{border-color:#ff2a2a;color:#ffd700}.btn-cyan{border-color:#00e5ff;color:#00e5ff}.btn-yellow{border-color:#ffd700;color:#ffd700}.btn-red2{border-color:#ff2a2a;color:#ff6b6b}.info{background:rgba(0,20,30,.9);margin:16px 14px;border:1px solid #00e5ff;border-radius:12px;padding:14px;text-align:center}.info p{color:#ffd700;font-size:12px;line-height:1.8;font-weight:700}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.95);border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0}.bottom-nav div{text-align:center;font-size:12px;color:#aaa}</style></head>
 <body>
-
-<div class="header">
-  <div class="icons">🔍 🛒 ☰</div>
-  <div class="logo"><span>MOPULL</span>.COM<small>OPEN 24/7</small></div>
-  <div style="width:60px"></div>
-</div>
-
-<div class="hero">
-  <img class="hero-bg" src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=900&q=80" alt="Mopull Junkyard">
-  <div class="hero-overlay">
-    <button class="call-btn" onclick="window.location.href='tel:+17328743443'">📞 CALL NOW<small>(732) 874-3443</small></button>
-    <h1>WE BUY<br>ANY CAR</h1>
-    <div class="sub">Instant cash offers - 24/7 Pickup - Fast & Fair</div>
-  </div>
-</div>
-
+<div class="topbar"><div class="logo">MOPULL.COM</div><div>🔍 🛒 ☰</div></div>
+<div class="hero"><button class="call-btn" onclick="window.location.href='tel:+17328743443'">📞 CALL NOW (732) 874-3443</button><h1>WE BUY<br>ANY CAR</h1><div class="sub">Instant cash offers • 24/7 Pickup • Fast & Fair</div></div>
 <div class="actions">
-  <button class="btn btn-red" onclick="openForm('WE BUY ANY CAR')">WE BUY ANY CAR<small>INSTANT CASH OFFER →</small></button>
-  <button class="btn btn-cyan" onclick="openForm('AUTO PARTS')">AUTO PARTS<small>FIND YOUR PART →</small></button>
-  <button class="btn btn-yellow" onclick="openForm('CARS FOR SALE')">CARS FOR SALE<small>BROWSE INVENTORY →</small></button>
-  <button class="btn btn-cyan" onclick="openForm('TOWING & TRANSPORT')">TOWING & TRANSPORT<small>24/7 DISPATCH →</small></button>
-  <button class="btn btn-red" onclick="openForm('AUTO BODY & COLLISION')">AUTO BODY & COLLISION<small>GET ESTIMATE →</small></button>
+<button class="btn btn-red" onclick="location.href='buy.html'">🚗 WE BUY ANY CAR</button>
+<button class="btn btn-cyan" onclick="location.href='parts.html'">⚙️ AUTO PARTS</button>
+<button class="btn btn-yellow" onclick="location.href='cars.html'">🏷️ CARS FOR SALE</button>
+<button class="btn btn-cyan" onclick="location.href='towing.html'">🚛 TOWING & TRANSPORT</button>
+<button class="btn btn-red2" onclick="location.href='body.html'">🔧 AUTO BODY & COLLISION</button>
 </div>
-
-<div class="info">
-  <b>FREE TOWING INCLUDED</b>
-  <p>WE ACCEPT ANY CONDITION<br>SAME DAY DELIVERY ON MOST PARTS<br>LICENSED & INSURED</p>
-</div>
-
-<div class="bottom-nav">
-  <div><b>⌂</b>Home</div>
-  <div><b>🧭</b>Explore</div>
-  <div><b>👤</b>Contact</div>
-</div>
-
-<!-- LEAD FORM POPUP - ALL 5 BUTTONS USE THIS -->
-<div id="leadForm">
-  <div class="form-box">
-    <h2 id="formTitle">WE BUY ANY CAR</h2>
-    <p>Fill this - Mo calls you in 10 mins</p>
-    <input id="name" placeholder="Your Name">
-    <input id="phone" placeholder="Phone Number" inputmode="tel">
-    <input id="zip" placeholder="Zip Code" inputmode="numeric">
-    <input id="vehicle" placeholder="Car / Part / Service Needed">
-    <button class="submit-btn" onclick="sendLead()">GET MY OFFER →</button>
-    <button class="close-btn" onclick="closeForm()">Close</button>
-  </div>
-</div>
-
-<script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4Uw6-grn7JGG88zEc5sjNLyaEiW75UphPFlzzYnM56evA5scTRodJ7HSUHYLMaeGf/exec';
-let currentService = 'WE BUY ANY CAR';
-
-function openForm(service) {
-  currentService = service;
-  document.getElementById('formTitle').innerText = service;
-  document.getElementById('leadForm').style.display = 'flex';
-  window.scrollTo(0,0);
-}
-
-function closeForm() {
-  document.getElementById('leadForm').style.display = 'none';
-}
-
-async function sendLead() {
-  const data = {
-    name: document.getElementById('name').value || '',
-    phone: document.getElementById('phone').value || '',
-    zip: document.getElementById('zip').value || '',
-    vehicle: document.getElementById('vehicle').value || '',
-    part: currentService,
-    photos: '',
-    message: 'Lead from HOMEPAGE - ' + currentService
-  };
-  if (!data.phone) { alert('Please add your phone number'); return; }
-  try {
-    await fetch(SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-  } catch(e) {}
-  alert('THANKS! Mo will call you in 10 mins for ' + currentService);
-  document.getElementById('name').value = '';
-  document.getElementById('phone').value = '';
-  document.getElementById('zip').value = '';
-  document.getElementById('vehicle').value = '';
-  closeForm();
-}
-</script>
-
-</body>
-</html>
+<div class="info"><p>• FREE TOWING INCLUDED • WE ACCEPT ANY CONDITION<br>• SAME DAY DELIVERY ON MOST PARTS • LICENSED & INSURED</p></div>
+<div class="bottom-nav"><div>⌂<br>Home</div><div>🧭<br>Explore</div><div>💬<br>Contact</div></div>
+</body></html>
