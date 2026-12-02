@@ -1,3 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell Your Car - MOPULL</title>
+<style>
+body{font-family:Arial;background:#0f1115;color:#fff;margin:0;padding:20px}
+.card{max-width:520px;margin:auto;background:#1a1d24;padding:22px;border-radius:14px}
+h1{color:#facc15;font-size:26px;margin:0 0 6px}
+p{color:#aaa;font-size:14px}
+label{display:block;margin:14px 0 5px;font-weight:bold;font-size:14px}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;font-size:16px;box-sizing:border-box}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-radius:10px;font-weight:900;font-size:17px;margin-top:18px}
+.req{color:#facc15}
+.note{font-size:12px;color:#888;margin-top:8px;text-align:center}
+#msg{display:none;background:#14532d;padding:12px;border-radius:8px;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Get Cash For Your Car</h1>
+<p>Free tow. Same-day payment. Newark, NJ & surrounding.</p>
+
+<form id="f">
+<label>Your Name</label>
+<input id="name" placeholder="Full name">
+
+<label>Phone Number <span class="req">*</span></label>
+<input id="phone" type="tel" placeholder="(973) 555-0123" required>
+
+<label>ZIP Code</label>
+<input id="zip" placeholder="07105">
+
+<div class="row">
+  <div>
+    <label>Year</label>
+    <select id="year"><option value="">Year</option></select>
+  </div>
+  <div>
+    <label>Make <span class="req">*</span></label>
+    <select id="make" required><option value="">Select Make</option></select>
+  </div>
+</div>
+
+<label>Model <span class="req">*</span></label>
+<select id="model" required><option value="">Select Model - choose Make first</option></select>
+
+<label>Condition <span class="req">*</span></label>
+<select id="condition" required>
+  <option value="">Select Condition</option>
+  <option>Runs and Drives</option>
+  <option>Starts But Doesn't Drive</option>
+  <option>Doesn't Start - Parts Only</option>
+  <option>Accident / Body Damage</option>
+  <option>Flood / Fire Damage</option>
+  <option>No Title</option>
+</select>
+
+<label>Photos (optional - up to 3)</label>
+<input id="photos" type="file" accept="image/*" multiple>
+
+<button type="submit" id="btn">GET MY CASH OFFER →</button>
+<div class="note">Make, Model & Phone are required to get your offer.</div>
+<div id="msg">Got it! We'll call you within 15 minutes.</div>
+</form>
+</div>
+
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmMpMy3m_1LSDWt-kF5_5uh_CaK1azah-T9Zsc6_BSUuwcbvE3-C741gtMo2MWWPAG/exec';
 
@@ -39,7 +109,6 @@ makeEl.onchange=()=>{
   });
 };
 
-// Helper function to aggressively resize & compress images
 function compressImage(file) {
   return new Promise((resolve) => {
     const reader = new FileReader();
@@ -49,7 +118,7 @@ function compressImage(file) {
         const canvas = document.createElement('canvas');
         let width = img.width;
         let height = img.height;
-        const maxDim = 600; // Resize to max 600px width/height
+        const maxDim = 600;
 
         if (width > height && width > maxDim) {
           height = Math.round((height * maxDim) / width);
@@ -64,7 +133,6 @@ function compressImage(file) {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
 
-        // Low compression quality (0.4) to guarantee small size
         const dataUrl = canvas.toDataURL('image/jpeg', 0.4);
         resolve(dataUrl.split(',')[1]); 
       };
@@ -90,7 +158,6 @@ document.getElementById('f').addEventListener('submit', async (e) => {
   let photos = [];
   const fileInput = document.getElementById('photos');
   if (fileInput.files && fileInput.files.length > 0) {
-    // Process up to 3 photos max
     const files = Array.from(fileInput.files).slice(0, 3);
     for (const file of files) {
       try {
@@ -133,3 +200,5 @@ document.getElementById('f').addEventListener('submit', async (e) => {
   btn.disabled = false;
 });
 </script>
+</body>
+</html>
