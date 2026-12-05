@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yard Login — MOPULL</title>
+<meta name="description" content="Yard login for MoPull Auto partner yards. Enter your yard code and PIN to see only your cars, pictures and leads.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.mopull.com/yard.html">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#eef4fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MoPull Yard">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.yard-code{font-family:'Archivo Black',sans-serif;letter-spacing:2px;text-transform:uppercase}
+.status-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status-btns button{border:2px solid #00b8d9;background:#fff;color:#007a99;font-weight:700;font-size:14px;padding:8px 12px;border-radius:20px;cursor:pointer}
+.status-btns button.on{background:#00b8d9;color:#fff}
+.status-btns button.done{background:#16a34a;border-color:#16a34a;color:#fff}
+.yard-leads{width:100%;border-collapse:collapse;margin:10px 0}
+.yard-leads th,.yard-leads td{border:1px solid #d7e3ee;padding:8px;text-align:left;font-size:14px}
+.yard-leads th{background:#e8f4f8;color:#007a99}
+.yard-thumbs img{width:32%;border-radius:8px;margin:2px}
+.logout-btn{border:2px solid #e11d2e;background:#fff;color:#e11d2e;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="index.html">MOPULL<span>.COM</span></a>
+  <a class="call-head" href="tel:+17328743443">&#128222; CALL NOW</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <nav class="main" id="mainNav"><a href="index.html">Home</a><a href="buy.html">We Buy Cars</a><a href="parts.html">Auto Parts</a><a href="body.html">Collision Repair</a><a href="cars.html">Cars For Sale</a><a href="towing.html">Auto Transport</a><a href="scrap.html">We Buy Scrap</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="yard.html" class="active">Yard Login</a></nav>
+</header>
+<main>
+
+<section class="page-hero"><h1>Yard Login</h1><p>For MoPull partner yards — see only your cars, pictures and leads.</p><p><a class="callbtn" href="tel:+17328743443">Call or text 732-874-3443</a></p></section>
+
+<!-- ============ LOGIN ============ -->
+<div id="yardLogin">
+  <form class="lead" id="yardLoginForm">
+    <h3 style="margin-top:0">Log in to your yard</h3>
+    <p>Enter the <strong>3-letter yard code</strong> and the <strong>4-number PIN</strong> MoPull sent you.</p>
+    <label for="yardCode">Yard Code (3 letters)</label>
+    <input id="yardCode" name="code" type="text" maxlength="3" autocomplete="off" placeholder="INT" style="text-transform:uppercase" required>
+    <label for="yardPin">Yard PIN (4 numbers)</label>
+    <input id="yardPin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" required>
+    <button class="submit" type="submit">Log In &rarr;</button>
+    <p class="form-msg" id="yardLoginMsg"></p>
+    <p style="font-size:14px">Tip: add this page to your phone's home screen (browser menu &rarr; Add to Home screen) for one-tap login. You stay logged in on this phone until you log out.</p>
+  </form>
+</div>
+
+<!-- ============ DASHBOARD (hidden until login) ============ -->
+<div id="yardDash" style="display:none">
+  <div class="card">
+    <h3 style="margin-top:0">Welcome <span id="yardName"></span></h3>
+    <p style="font-size:18px;font-weight:700;color:#007a99;margin:4px 0 12px">Let's make today a great one!</p>
+    <p>Yard code: <strong class="yard-code" id="yardCodeLabel"></strong> &nbsp;•&nbsp; Next stock number: <strong id="yardNext"></strong></p>
+    <p style="font-size:14px">You see only your yard's cars, pictures and leads. Anything you need changed, call or text MoPull at 732-874-3443.</p>
+    <button class="logout-btn" type="button" id="yardLogout">Log Out</button>
+  </div>
+
+  <h2>Your cars</h2>
+  <div id="yardCars"></div>
+
+  <h2>Your leads — your sheet</h2>
+  <p>Leads that come in for your cars, from MoPull. Only your yard's leads are shown here — nothing from any other yard.</p>
+  <div id="yardLeads"></div>
+  <p style="font-size:14px">New leads from mopull.com are added to your sheet by MoPull and will show up here. If a customer calls about one of your cars, tell MoPull the stock number (for example <span id="yardExampleStock"></span>) so the lead goes to your sheet.</p>
+</div>
+
+</main>
+<footer class="site">
+  <div class="footgrid">
+    <div><strong style="color:#00e5ff">MOPULL.COM</strong><br>NJ auto parts, repairs, cash for cars, scrap metal &amp; exports.<br>Newark, NJ area</div>
+    <div><strong>Contact MoPull</strong><br>Call or text <a href="tel:+17328743443">732-874-3443</a><br>Open 24/7 online<br>Pickup: 24/7</div>
+  </div>
+  <p style="margin-top:18px">Free towing included &bull; We accept any condition &bull; Same-day delivery on most parts &bull; Licensed &amp; insured<br>&copy; 2026 MoPull Auto — MOPULL.COM</p>
+</footer>
+
+<nav class="bottomnav"><a href="index.html">&#8962; Home</a><a href="index.html#services">Explore</a><a href="contact.html">Contact</a></nav>
+<script src="main.js"></script>
+<script>
+/* ================================================================
+   YARD LOGIN CONFIG — DEFAULT PINs.
+   Car has NOT chosen these PINs — they are defaults for him to
+   send to the yards and change any time. Change a PIN here and
+   redeploy; the yard's old PIN stops working.
+   Yard code (3 letters) + 4-number PIN = how each yard logs in.
+   ================================================================ */
+var YARDS = {
+  INT: { pin: '1357', name: 'International Used Auto Parts', city: 'Newark, NJ', next: 'INT-008' },
+  TNE: { pin: '3579', name: 'T&E Auto Wreckers',              city: 'Avenel, NJ', next: 'TNE-001' },
+  NKM: { pin: '8642', name: 'Newark Motors',                 city: 'Newark, NJ', next: 'NKM-001' }
+};
+
+/* Cars seeded from the live Cars For Sale page (cars.html).
+   INT cars are the real listings already on the site; TNE and NKM
+   have no cars on the site yet, so their dashboards start empty
+   at TNE-001 / NKM-001. No other yard's cars are ever shown. */
+var YARD_CARS = {
+  INT: [
+    { stock: 'INT-001', title: '2001 Toyota 4Runner SR5 4WD', spec: 'Silver • 3.4L V6 automatic • 4WD • Gray cloth interior • Built 06/01, Japan', price: '$1,234', notes: 'Front left headlight area damaged, hood paint wear, rear bumper dent.', photos: ['int-001-1.jpg','int-001-2.jpg','int-001-3.jpg','int-001-4.jpg','int-001-5.jpg','int-001-6.jpg','int-001-7.jpg','int-001-8.jpg','int-001-9.jpg','int-001-10.jpg'] },
+    { stock: 'INT-002', title: '2011 Honda CR-Z Hybrid', spec: 'Black • 1.5L IMA hybrid, manual transmission • Gray cloth interior • Built 10/10, Japan', price: '$1,234', notes: 'Front right headlight missing, front right fender crushed, hood rust at edge.', photos: ['int-002-1.jpg','int-002-2.jpg','int-002-3.jpg','int-002-4.jpg','int-002-5.jpg','int-002-6.jpg','int-002-7.jpg','int-002-8.jpg','int-002-9.jpg','int-002-10.jpg'] },
+    { stock: 'INT-003', title: '2010 Honda Civic Sedan', spec: 'Gray • 1.8L • Black leather interior • Built 06/10, Canada', price: '$1,234', notes: 'Front left hood, fender and bumper crushed, driver airbag deployed.', photos: ['int-003-1.jpg','int-003-2.jpg','int-003-3.jpg','int-003-4.jpg','int-003-5.jpg','int-003-6.jpg'] },
+    { stock: 'INT-004', title: '2014 Nissan Sentra SV', spec: 'Dark gray • 1.8L', price: '$1,234', notes: 'Front bumper scuffed, hood paint peeling.', photos: ['int-004-1.jpg','int-004-2.jpg','int-004-3.jpg','int-004-4.jpg'] },
+    { stock: 'INT-006', title: '2015 Volkswagen Passat', spec: 'Gray • 1.8T • Built 10/2014', price: '$1,234', notes: 'Front bumper detached, driver door missing, rear trunk damaged, right rear taillight missing.', photos: ['int-006-1.jpg','int-006-2.jpg','int-006-3.jpg','int-006-4.jpg','int-006-5.jpg','int-006-6.jpg','int-006-7.jpg'] },
+    { stock: 'INT-007', title: '2015 Jeep Grand Cherokee 4x4', spec: 'White • 3.6L V6 • 4x4', price: '$1,234', notes: 'Front end smashed, driver door off, windshield cracked.', photos: ['int-007-1.jpg','int-007-2.jpg','int-007-3.jpg'] }
+  ],
+  TNE: [],
+  NKM: []
+};
+
+/* Leads per yard — this is YOUR yard's sheet view, filtered to your
+   yard only. No leads have been recorded in the portal for any yard
+   yet, so every yard starts with an empty sheet. New leads that come
+   in for a yard's stock numbers are added to that yard's sheet by
+   MoPull. (Live sync from MoPull's internal lead sheet needs a
+   small backend step — see the build report.) */
+var YARD_LEADS = { INT: [], TNE: [], NKM: [] };
+
+var STATUSES = ['Still have it / Available', 'Out and ready for pickup', 'Out on delivery truck', 'Delivered / Picked up — Completed'];
+var SESSION_KEY = 'mopull-yard-session';
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function carStatus(stock){
+  try { return localStorage.getItem('mopull-yard-status-' + stock) || STATUSES[0]; } catch(e){ return STATUSES[0]; }
+}
+function setCarStatus(stock, status){
+  try { localStorage.setItem('mopull-yard-status-' + stock, status); } catch(e){}
+}
+function renderCars(code){
+  var box = document.getElementById('yardCars');
+  var cars = YARD_CARS[code] || [];
+  if (!cars.length){
+    box.innerHTML = '<div class="card"><p><strong>No cars yet.</strong></p><p>Your first car will be stock number <strong>' + esc(YARDS[code].next) + '</strong>. Cars MoPull lists from your yard will show up here with their pictures.</p></div>';
+    return;
+  }
+  box.innerHTML = cars.map(function(c){
+    var st = carStatus(c.stock);
+    var thumbs = c.photos.map(function(p,i){
+      return '<img src="' + esc(p) + '" alt="' + esc(c.title) + ' — ' + esc(c.stock) + ', photo ' + (i+1) + '" loading="lazy">';
+    }).join('');
+    var btns = STATUSES.map(function(s){
+      var cls = (s === st) ? 'on' + (s.indexOf('Delivered') === 0 ? ' done' : '') : '';
+      return '<button type="button" class="' + cls + '" data-stock="' + esc(c.stock) + '" data-status="' + esc(s) + '">' + esc(s) + '</button>';
+    }).join('');
+    return '<div class="card"><img src="' + esc(c.photos[0]) + '" alt="' + esc(c.title) + ' — ' + esc(c.stock) + ', front view" style="width:100%;border-radius:10px;margin-bottom:10px" loading="lazy">'
+      + '<h3>' + esc(c.title) + ' — Parting Out — ' + esc(c.stock) + '</h3>'
+      + '<p class="price">' + esc(c.price) + '</p>'
+      + '<p><strong>Stock ' + esc(c.stock) + '</strong> • ' + esc(c.spec) + '</p>'
+      + '<p><strong>Parting out only. FOR PARTS ONLY — NO TITLE.</strong> ' + esc(c.notes) + '</p>'
+      + '<p class="yard-thumbs">' + thumbs + '</p>'
+      + '<p><strong>Status:</strong> ' + esc(st) + '</p>'
+      + '<div class="status-btns">' + btns + '</div>'
+      + '<span class="tag">Newark, NJ</span> <span class="tag">' + esc(c.stock) + '</span></div>';
+  }).join('');
+  box.querySelectorAll('.status-btns button').forEach(function(b){
+    b.addEventListener('click', function(){
+      setCarStatus(b.getAttribute('data-stock'), b.getAttribute('data-status'));
+      renderCars(code);
+    });
+  });
+}
+function renderLeads(code){
+  var box = document.getElementById('yardLeads');
+  var leads = YARD_LEADS[code] || [];
+  if (!leads.length){
+    box.innerHTML = '<div class="card"><p><strong>No leads yet for your cars.</strong></p><p>When a customer asks about one of your cars, the lead goes to your sheet here — date, stock number, customer, part wanted, and phone — and MoPull will let you know. Your sheet shows only your yard.</p></div>';
+    return;
+  }
+  var rows = leads.map(function(l){
+    return '<tr><td>' + esc(l.date) + '</td><td>' + esc(l.stock) + '</td><td>' + esc(l.name) + '</td><td>' + esc(l.part) + '</td><td>' + esc(l.phone) + '</td><td>' + esc(l.status) + '</td></tr>';
+  }).join('');
+  box.innerHTML = '<table class="yard-leads"><tr><th>Date</th><th>Stock</th><th>Customer</th><th>Part wanted</th><th>Phone</th><th>Status</th></tr>' + rows + '</table>';
+}
+function showDash(code){
+  var y = YARDS[code];
+  document.getElementById('yardLogin').style.display = 'none';
+  document.getElementById('yardDash').style.display = '';
+  document.getElementById('yardName').textContent = y.name;
+  document.getElementById('yardCodeLabel').textContent = code + ' — ' + y.city;
+  document.getElementById('yardNext').textContent = y.next;
+  document.getElementById('yardExampleStock').textContent = y.next;
+  renderCars(code);
+  renderLeads(code);
+}
+function showLogin(){
+  document.getElementById('yardLogin').style.display = '';
+  document.getElementById('yardDash').style.display = 'none';
+}
+document.getElementById('yardLoginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var code = (document.getElementById('yardCode').value || '').trim().toUpperCase();
+  var pin = (document.getElementById('yardPin').value || '').trim();
+  var msg = document.getElementById('yardLoginMsg');
+  if (!YARDS[code] || YARDS[code].pin !== pin){
+    msg.textContent = 'That yard code and PIN do not match. Check the code MoPull sent you and try again.';
+    msg.style.color = '#c2410c';
+    return;
+  }
+  msg.textContent = '';
+  try { localStorage.setItem(SESSION_KEY, code); } catch(e){}
+  showDash(code);
+});
+document.getElementById('yardLogout').addEventListener('click', function(){
+  try { localStorage.removeItem(SESSION_KEY); } catch(e){}
+  showLogin();
+});
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem(SESSION_KEY); } catch(e){}
+  if (saved && YARDS[saved]) { showDash(saved); }
+})();
+</script>
+</body>
+</html>
