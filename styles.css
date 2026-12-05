@@ -1,0 +1,121 @@
+/* MoPull Auto — BRIGHTENED 2026-12-04: lighter slate background (#2b2f3a), hero.jpg brightened +45%, dark overlays lightened, so the junkyard photo and neon stand out. Neon junkyard, MOPULL.COM header,
+   full-bleed hero photo, red CALL NOW pill, big yellow/red headline,
+   glowing rounded button stack, trust strip, bottom nav bar. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2b2f3a;color:#fff;font-family:Arial,Helvetica,sans-serif;line-height:1.5;padding-bottom:64px}
+a{color:#00e5ff;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header: glowing cyan MOPULL.COM left, working menu button right.
+   No search/cart icons — they were dead buttons on the old site. */
+header.site{position:sticky;top:0;z-index:20;background:#232733;border-bottom:2px solid #00e5ff;box-shadow:0 0 18px rgba(0,229,255,.45);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:26px;font-weight:900;color:#00e5ff;letter-spacing:1px;text-shadow:0 0 12px #00e5ff,0 0 30px rgba(0,229,255,.6)}
+.logo span{color:#ff2d2d;text-shadow:0 0 12px #ff2d2d}
+.call-head{background:#ff2d2d;color:#fff;font-weight:900;padding:8px 12px;border-radius:999px;font-size:14px;box-shadow:0 0 14px rgba(255,45,45,.7);margin-left:auto;margin-right:10px;white-space:nowrap}
+.call-head:hover{background:#ff5252;text-decoration:none}
+.menu-btn{background:none;border:2px solid #00e5ff;border-radius:8px;color:#00e5ff;font-size:24px;line-height:1;padding:6px 12px;cursor:pointer;text-shadow:0 0 10px #00e5ff;box-shadow:0 0 12px rgba(0,229,255,.4)}
+.menu-btn:hover{background:#00e5ff;color:#000}
+nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#2b2f3a;border-bottom:2px solid #00e5ff;box-shadow:0 12px 24px rgba(0,0,0,.8);padding:8px 0}
+nav.main.open{display:block}
+nav.main a{display:block;color:#fff;font-weight:700;font-size:17px;padding:12px 20px}
+nav.main a:hover,nav.main a.active{background:#00e5ff;color:#000;text-decoration:none}
+.callbtn{background:#ff2d2d;color:#fff;font-weight:900;padding:12px 18px;border-radius:10px;font-size:15px;box-shadow:0 0 18px rgba(255,45,45,.7);display:inline-block}
+.callbtn:hover{background:#ff5252;text-decoration:none;box-shadow:0 0 26px rgba(255,45,45,.95)}
+
+main{max-width:1000px;margin:0 auto;padding:0 16px 48px}
+
+/* Full-bleed hero photo, like the screenshot */
+.hero-img{position:relative;margin:0 -16px;height:300px;background:url('hero.jpg') center 35%/cover no-repeat #3a3f4d;filter:brightness(1.15) saturate(1.1);border-bottom:2px solid #00e5ff}
+.junkyard-sign{position:absolute;top:18px;left:16px;background:rgba(0,0,0,.55);border:2px solid #ff2d2d;border-radius:8px;color:#ff5252;font-weight:900;font-size:15px;line-height:1.15;padding:8px 12px;transform:rotate(-3deg);text-shadow:0 0 12px #ff2d2d;box-shadow:0 0 16px rgba(255,45,45,.55)}
+.junkyard-sign span{color:#ffe600;text-shadow:0 0 10px #ffe600;font-size:13px}
+.hero-copy{text-align:center;padding:20px 0 8px}
+.call-pill{display:inline-block;background:#ff2d2d;color:#fff;font-weight:900;font-size:19px;padding:13px 26px;border-radius:999px;box-shadow:0 0 22px rgba(255,45,45,.8);margin:4px 0 18px}
+.call-pill:hover{background:#ff5252;text-decoration:none;box-shadow:0 0 32px rgba(255,45,45,1)}
+.hero-copy h1,.hero h1{font-size:54px;line-height:1.02;color:#ffe600;text-transform:uppercase;text-shadow:0 0 16px rgba(255,230,0,.85),0 0 42px rgba(255,45,45,.6)}
+.hero-copy h1 .red,.hero h1 .red{color:#ff2d2d;text-shadow:0 0 16px #ff2d2d}
+.hero-copy p.sub,.hero p.sub{font-size:20px;margin:14px 0 4px;color:#00e5ff;font-weight:700;text-shadow:0 0 12px rgba(0,229,255,.7)}
+
+/* Old .hero kept for compatibility: same look, image behind the copy */
+.hero{position:relative;text-align:center;padding:64px 16px 40px;margin:0 -16px 8px;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45)),url('hero.jpg') center/cover no-repeat #3a3f4d;border-bottom:2px solid #00e5ff;box-shadow:0 0 30px rgba(0,229,255,.35)}
+.hero .cta-row{margin:18px 0 6px}
+.page-hero{position:relative;text-align:center;padding:56px 16px 36px;margin:0 -16px 20px;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.5)),url('hero.jpg') center/cover no-repeat #3a3f4d;border-bottom:2px solid #00e5ff;box-shadow:0 0 30px rgba(0,229,255,.35)}
+.page-hero h1{font-size:44px;line-height:1.05;color:#ffe600;text-transform:uppercase;text-shadow:0 0 16px rgba(255,230,0,.85),0 0 42px rgba(0,229,255,.5)}
+.page-hero p{font-size:19px;margin:12px 0;color:#00e5ff;font-weight:700;text-shadow:0 0 10px #000}
+
+/* Button stack: large rounded neon-outline buttons, one per line */
+.btn-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:22px auto;max-width:640px}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(43,47,58,.95);border:3px solid #00e5ff;color:#fff;font-weight:900;font-size:22px;padding:20px 14px;border-radius:16px;text-transform:uppercase;box-shadow:0 0 18px rgba(0,229,255,.5)}
+.btn .ic{font-size:24px}
+.btn small{display:block;font-size:13px;font-weight:700;color:#00e5ff;margin-top:4px;text-transform:none}
+.btn:hover{background:#00e5ff;color:#000;text-decoration:none;box-shadow:0 0 32px #00e5ff}
+.btn:hover small{color:#000}
+.btn.c-red{border-color:#ff2d2d;box-shadow:0 0 18px rgba(255,45,45,.55)}
+.btn.c-red:hover{background:#ff2d2d;color:#fff;box-shadow:0 0 32px #ff2d2d}
+.btn.c-red small{color:#ff8080}
+.btn.c-red:hover small{color:#fff}
+.btn.c-cyan{border-color:#00e5ff;box-shadow:0 0 18px rgba(0,229,255,.5)}
+.btn.c-yellow{border-color:#ffe600;box-shadow:0 0 18px rgba(255,230,0,.5)}
+.btn.c-yellow:hover{background:#ffe600;color:#000;box-shadow:0 0 32px #ffe600}
+.btn.c-yellow small{color:#ffe600}
+.btn.c-yellow:hover small{color:#000}
+.btn.c-orange{border-color:#ff7a00;box-shadow:0 0 18px rgba(255,122,0,.55)}
+.btn.c-orange:hover{background:#ff7a00;color:#000;box-shadow:0 0 32px #ff7a00}
+.btn.c-orange small{color:#ffb066}
+.btn.c-orange:hover small{color:#000}
+.btn.red{border-color:#ff2d2d;box-shadow:0 0 18px rgba(255,45,45,.55)}
+.btn.yellow{border-color:#ffe600;box-shadow:0 0 18px rgba(255,230,0,.5)}
+.btn.orange{border-color:#ff7a00;box-shadow:0 0 18px rgba(255,122,0,.55)}
+.badge{display:inline-block;background:#ff7a00;color:#000;font-size:12px;font-weight:900;padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:6px}
+
+/* Trust strip, exactly as in the screenshot */
+.trust{text-align:center;background:rgba(43,47,58,.95);border:1px solid #333;border-radius:12px;padding:16px 8px;margin:22px auto;color:#ffe600;font-weight:700;font-size:14px;line-height:1.7;text-shadow:0 0 10px rgba(255,230,0,.5);max-width:640px}
+h2{color:#00e5ff;margin:28px 0 12px;font-size:28px;text-shadow:0 0 12px rgba(0,229,255,.6)}
+h3{color:#ffe600;margin:18px 0 8px}
+p,li{margin-bottom:8px}
+ul,ol{padding-left:22px}
+.card{background:#3a3f4d;border:1px solid #00e5ff;border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 0 14px rgba(0,229,255,.25)}
+.card h3{margin-top:0}
+.price{color:#ffe600;font-size:22px;font-weight:900;text-shadow:0 0 10px rgba(255,230,0,.5)}
+.tag{display:inline-block;background:#222;border:1px solid #00e5ff;color:#00e5ff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.step{background:#3a3f4d;border:1px solid #ff2d2d;border-radius:12px;padding:18px;box-shadow:0 0 14px rgba(255,45,45,.3)}
+.step .num{font-size:32px;font-weight:900;color:#ff2d2d;text-shadow:0 0 12px #ff2d2d}
+form.lead{background:#3a3f4d;border:2px solid #00e5ff;border-radius:12px;padding:20px;margin:20px 0;box-shadow:0 0 18px rgba(0,229,255,.3)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #888;background:#262a33;color:#fff;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#00e5ff;box-shadow:0 0 12px rgba(0,229,255,.6)}
+button.submit{background:#ff2d2d;color:#fff;border:none;font-weight:900;font-size:19px;padding:15px 20px;border-radius:10px;cursor:pointer;width:100%;margin-top:16px;box-shadow:0 0 18px rgba(255,45,45,.7)}
+button.submit:hover{background:#ff5252;box-shadow:0 0 28px rgba(255,45,45,.95)}
+.form-msg{margin-top:12px;font-weight:700}
+.searchbox{width:100%;padding:14px;font-size:17px;border-radius:8px;border:2px solid #00e5ff;background:#262a33;color:#fff;margin:12px 0}
+table.parts{width:100%;border-collapse:collapse;margin:12px 0}
+table.parts th,table.parts td{border:1px solid #333;padding:10px;text-align:left;font-size:15px}
+table.parts th{background:#3a3f4d;color:#00e5ff}
+footer.site{background:#232733;border-top:2px solid #00e5ff;box-shadow:0 0 18px rgba(0,229,255,.35);padding:28px 16px 20px;text-align:center;color:#e8e8e8}
+footer.site a{color:#00e5ff}
+footer.site .footgrid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:left}
+.notice{background:#221a00;border:1px solid #ffe600;color:#ffe600;border-radius:8px;padding:12px;margin:16px 0}
+
+/* Bottom nav bar, like the screenshot: Home / Explore / Contact */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#232733;border-top:2px solid #00e5ff;display:flex;box-shadow:0 0 18px rgba(0,229,255,.4)}
+.bottomnav a{flex:1;text-align:center;color:#fff;font-weight:700;font-size:15px;padding:14px 4px}
+.bottomnav a:hover,.bottomnav a.active{color:#00e5ff;text-decoration:none;background:#3a3f4d}
+/* First screen: compress the hero so all six action buttons fit without
+   scrolling on a phone. Header + hero + headline + buttons = first screen. */
+.hero-img{height:170px}
+.hero-copy{padding:10px 0 4px}
+.call-pill{font-size:16px;padding:9px 20px;margin:2px 0 10px}
+.hero-copy h1,.hero h1{font-size:42px}
+.hero-copy p.sub,.hero p.sub{font-size:16px;margin:8px 0 2px}
+.btn-grid{gap:9px;margin:12px auto}
+.btn{font-size:19px;padding:12px 12px}
+.btn small{font-size:12px;margin-top:2px}
+.trust{padding:10px 8px;margin:12px auto;font-size:13px}
+@media(max-width:640px){.hero-copy h1,.hero h1{font-size:32px}.page-hero h1{font-size:32px}.logo{font-size:22px}.btn{font-size:18px;padding:10px 12px}.btn small{display:none}.hero-img{height:130px}.call-head{font-size:12px;padding:7px 9px}.call-pill{font-size:15px;padding:8px 18px}.hero-copy p.sub,.hero p.sub{font-size:14px}}
+/* Two-column form rows (make/model, ZIPs) — stack on phones */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.form-row{grid-template-columns:1fr}}
+input[type=file]{padding:8px;background:#262a33}
+.photo-label{font-weight:700;margin:12px 0 4px;display:block}
+.hidden{display:none}
+.form-hint{font-size:14px;color:#e8e8e8;margin:4px 0 0}

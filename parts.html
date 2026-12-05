@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Parts — MOPULL.COM</title>
+<meta name="description" content="MoPull Auto — NJ auto parts, repairs, cash for cars, towing, auto body and scrap metal. Call or text 732-874-3443.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="index.html">MOPULL<span>.COM</span></a>
+  <a class="call-head" href="tel:+17328743443">&#128222; CALL NOW</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <nav class="main" id="mainNav"><a href="index.html">Home</a><a href="buy.html">We Buy Cars</a><a href="parts.html" class="active">Auto Parts</a><a href="body.html">Collision Repair</a><a href="cars.html">Cars For Sale</a><a href="towing.html">Auto Transport</a><a href="scrap.html">We Buy Scrap</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="page-hero"><h1>Auto Parts</h1><p>Your part. In stock. Delivered today.</p><p><a class="callbtn" href="tel:+17328743443">Call or text 732-874-3443</a></p></section>
+<label for="partSearch"><strong>Search parts</strong> — type a make, model, year or part name:</label>
+<input class="searchbox" id="partSearch" type="search" placeholder="e.g. Camry bumper, Honda headlight, F-150…">
+<table class="parts" id="partsTable">
+<thead><tr><th>Fitment</th><th>Part</th><th>Price</th><th>Condition</th><th>Notes</th></tr></thead>
+<tbody><tr><td>Toyota Camry 2018–2022</td><td>Front bumper</td><td>$180</td><td>Used — Like New</td><td>Fits Camry 2018–2022</td></tr><tr><td>Honda Civic 2016–2021</td><td>Headlight (left)</td><td>$120</td><td>Used — Good</td><td>Fits Civic 2016–2021</td></tr><tr><td>Ford F-150 2015–2020</td><td>Tailgate</td><td>$350</td><td>Used — Good</td><td>Fits F-150 2015–2020</td></tr><tr><td>Chevrolet Silverado 2014–2019</td><td>Alternator</td><td>$95</td><td>Used — Tested</td><td>Fits Silverado 1500</td></tr><tr><td>Nissan Altima 2019–2023</td><td>Front door (right)</td><td>$220</td><td>Used — Like New</td><td>Fits Altima 2019–2023</td></tr><tr><td>BMW 3 Series 2016–2019</td><td>Radiator</td><td>$140</td><td>Used — Tested</td><td>Fits 320i / 330i</td></tr><tr><td>Mercedes-Benz C-Class 2015–2020</td><td>Side mirror (right)</td><td>$110</td><td>Used — Good</td><td>Fits C300</td></tr><tr><td>Audi A4 2017–2020</td><td>Turbocharger</td><td>$280</td><td>Used — Tested</td><td>Fits A4 2.0T</td></tr><tr><td>Hyundai Elantra 2017–2020</td><td>Starter motor</td><td>$75</td><td>Used — Tested</td><td>Fits Elantra 2.0</td></tr><tr><td>Kia Sorento 2016–2020</td><td>Rear bumper</td><td>$160</td><td>Used — Good</td><td>Fits Sorento 2016–2020</td></tr><tr><td>Jeep Wrangler 2018–2023</td><td>Steel wheel 17in</td><td>$85</td><td>Used — Good</td><td>Fits Wrangler JL</td></tr><tr><td>Toyota RAV4 2019–2023</td><td>Engine — 2.5L</td><td>$1,450</td><td>Used — Tested</td><td>Fits RAV4 2019–2023</td></tr><tr><td>Honda Accord 2018–2022</td><td>Transmission — automatic</td><td>$950</td><td>Used — Tested</td><td>Fits Accord 1.5T</td></tr><tr><td>Ford Explorer 2016–2019</td><td>Hood</td><td>$200</td><td>Used — Good</td><td>Fits Explorer 2016–2019</td></tr><tr><td>Chevrolet Malibu 2016–2022</td><td>Front fender (left)</td><td>$90</td><td>Used — Good</td><td>Fits Malibu 2016–2022</td></tr><tr><td>Nissan Rogue 2017–2020</td><td>Grille</td><td>$70</td><td>Used — Good</td><td>Fits Rogue 2017–2020</td></tr><tr><td>Toyota Corolla 2019–2022</td><td>Brake caliper set</td><td>$60</td><td>Used — Tested</td><td>Fits Corolla 2019–2022</td></tr><tr><td>Honda CR-V 2017–2022</td><td>Rear liftgate</td><td>$300</td><td>Used — Good</td><td>Fits CR-V 2017–2022</td></tr><tr><td>Ford Mustang 2015–2020</td><td>Exhaust manifold</td><td>$130</td><td>Used — Tested</td><td>Fits Mustang 2.3 EcoBoost</td></tr><tr><td>Chevrolet Equinox 2018–2021</td><td>Air conditioning compressor</td><td>$105</td><td>Used — Tested</td><td>Fits Equinox 1.5T</td></tr><tr><td>Jeep Cherokee 2014–2019</td><td>Transfer case</td><td>$420</td><td>Used — Tested</td><td>Fits Cherokee 4x4</td></tr><tr><td>BMW X5 2014–2018</td><td>Fuel pump</td><td>$115</td><td>Used — Tested</td><td>Fits X5 xDrive35i</td></tr></tbody>
+</table>
+<p class="notice">Prices are starting prices and can change with condition and availability. Call or text <a href="tel:+17328743443">732-874-3443</a> to confirm a part is in stock before you come.</p>
+<h3>Can't find your part? Request it</h3>
+<form class="lead" data-type="Parts">
+  <div class="form-row">
+    <div>
+      <label for="p-make">Make</label>
+      <select id="p-make" name="make" class="make-select" data-model="p-model" data-model-other="p-model-other" required>
+        <option value="">Select make</option>
+        <option>Toyota</option><option>Honda</option><option>Ford</option><option>Chevrolet</option><option>Nissan</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Hyundai</option><option>Kia</option><option>Jeep</option><option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="p-model">Model</label>
+      <select id="p-model" name="model" required>
+        <option value="">Select make first</option>
+      </select>
+      <input id="p-model-other" name="model_other" type="text" class="hidden" placeholder="Type the model" style="margin-top:8px">
+    </div>
+  </div>
+  <div class="form-row">
+    <div>
+      <label for="p-year">Year</label>
+      <select id="p-year" name="year">
+        <option value="">Select year</option>
+        <option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option>
+      </select>
+    </div>
+    <div>
+      <label for="p-part">What part are you looking for?</label>
+      <select id="p-part" name="part" required>
+        <option value="">Select part</option>
+        <option>Engine</option><option>Transmission</option><option>Bumper</option><option>Door</option><option>Wheel</option><option>Headlight</option><option>Taillight</option><option>Mirror</option><option>Alternator</option><option>Starter</option><option>Radiator</option><option>Fender</option><option>Hood</option><option>Trunk</option><option>Seat</option><option>Other</option>
+      </select>
+    </div>
+  </div>
+  <label for="p-desc">Description</label><textarea id="p-desc" name="description" rows="3" required placeholder="Tell us more — e.g. front bumper, left side, colour, any damage, or the exact part number if you have it"></textarea>
+  <span class="photo-label">Add a photo of the part you need (optional — helps us match it exactly)</span>
+  <label for="p-photo-camera">Take a photo with your camera</label>
+  <input id="p-photo-camera" name="photo_camera" type="file" accept="image/*" capture="environment">
+  <label for="p-photo-gallery">Or upload from your gallery</label>
+  <input id="p-photo-gallery" name="photo_gallery" type="file" accept="image/*" multiple>
+  <p class="form-hint">Photos are sent with this form and shrunk automatically (max 6 photos).</p>
+  <label for="p-name">Your name</label><input id="p-name" name="name" type="text" required>
+  <label for="p-phone">Phone number</label><input id="p-phone" name="phone" type="tel" required>
+  <button class="submit" type="submit">Request This Part &rarr;</button>
+  <p class="form-msg"></p>
+</form>
+
+</main>
+<footer class="site">
+  <div class="footgrid">
+    <div><strong style="color:#00e5ff">MOPULL.COM</strong><br>NJ auto parts, repairs, cash for cars, scrap metal &amp; exports.<br>Newark, NJ area</div>
+    <div><strong>Contact</strong><br>Call or text <a href="tel:+17328743443">732-874-3443</a><br>Open 24/7 online<br>Pickup: 24/7</div>
+    <div><strong>Find us</strong><br><a href="https://www.facebook.com/groups/1506713741313961">NJ Auto Parts, Repairs and Cash for Cars (Facebook group)</a><br><a href="https://www.facebook.com/groups/1649371240205089">NJ Scrap Metal and Exports (Facebook group)</a><br><a href="https://www.instagram.com/mopullauto">Instagram: @mopullauto</a></div>
+  </div>
+  <p style="margin-top:18px">Free towing included &bull; We accept any condition &bull; Same-day delivery on most parts &bull; Licensed &amp; insured<br>&copy; 2026 MoPull Auto — MOPULL.COM</p>
+</footer>
+
+<nav class="bottomnav"><a href="index.html">&#8962; Home</a><a href="index.html#services">Explore</a><a href="contact.html">Contact</a></nav>
+<script src="main.js"></script>
+</body>
+</html>

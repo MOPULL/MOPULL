@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mopull.com/sitemap.xml

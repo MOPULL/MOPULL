@@ -1,16 +1,68 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MOPULL.COM - We Buy Any Car</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#000;color:#fff;padding-bottom:70px;background-image:url('hero.jpg');background-size:cover;background-position:center top;background-attachment:fixed}.topbar{display:flex;justify-content:space-between;padding:14px 16px;background:rgba(0,0,0,.85);border-bottom:1px solid #00e5ff}.logo{font-family:Impact,sans-serif;font-size:30px;color:#00e5ff;text-shadow:0 0 15px #00e5ff}.hero{padding:18px 14px 6px;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.85))}.call-btn{background:#ff2a2a;color:#fff;font-weight:900;border:none;padding:14px 20px;border-radius:10px;font-size:17px;width:88%;cursor:pointer;box-shadow:0 0 20px rgba(255,42,42,.7);margin-bottom:18px}h1{font-family:Impact,sans-serif;font-size:52px;color:#ffd700;line-height:.9;text-shadow:3px 3px 0 #ff2a2a}.sub{color:#00e5ff;font-weight:700;font-size:15px;margin:6px 0 18px}.actions{padding:0 14px;display:flex;flex-direction:column;gap:12px}.btn{width:100%;padding:18px 16px;border-radius:14px;border:2px solid #fff;font-weight:900;font-size:20px;cursor:pointer;text-align:left;background:rgba(0,0,0,.75);color:#fff}.btn-red{border-color:#ff2a2a;color:#ffd700}.btn-cyan{border-color:#00e5ff;color:#00e5ff}.btn-yellow{border-color:#ffd700;color:#ffd700}.btn-red2{border-color:#ff2a2a;color:#ff6b6b}.info{background:rgba(0,20,30,.9);margin:16px 14px;border:1px solid #00e5ff;border-radius:12px;padding:14px;text-align:center}.info p{color:#ffd700;font-size:12px;line-height:1.8;font-weight:700}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(0,0,0,.95);border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0}.bottom-nav div{text-align:center;font-size:12px;color:#aaa}</style></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Buy Any Car — MOPULL.COM</title>
+<meta name="description" content="MoPull Auto — NJ auto parts, repairs, cash for cars, towing, auto body and scrap metal. Call or text 732-874-3443.">
+<link rel="stylesheet" href="styles.css">
+</head>
 <body>
-<div class="topbar"><div class="logo">MOPULL.COM</div><div>🔍 🛒 ☰</div></div>
-<div class="hero"><button class="call-btn" onclick="window.location.href='tel:+17328743443'">📞 CALL NOW (732) 874-3443</button><h1>WE BUY<br>ANY CAR</h1><div class="sub">Instant cash offers • 24/7 Pickup • Fast & Fair</div></div>
-<div class="actions">
-<button class="btn btn-red" onclick="location.href='buy.html'">🚗 WE BUY ANY CAR</button>
-<button class="btn btn-cyan" onclick="location.href='parts.html'">⚙️ AUTO PARTS</button>
-<button class="btn btn-yellow" onclick="location.href='cars.html'">🏷️ CARS FOR SALE</button>
-<button class="btn btn-cyan" onclick="location.href='towing.html'">🚛 TOWING & TRANSPORT</button>
-<button class="btn btn-red2" onclick="location.href='body.html'">🔧 AUTO BODY & COLLISION</button>
+<header class="site">
+  <a class="logo" href="index.html">MOPULL<span>.COM</span></a>
+  <a class="call-head" href="tel:+17328743443">&#128222; CALL NOW</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <nav class="main" id="mainNav"><a href="index.html" class="active">Home</a><a href="buy.html">We Buy Cars</a><a href="parts.html">Auto Parts</a><a href="body.html">Collision Repair</a><a href="cars.html">Cars For Sale</a><a href="towing.html">Auto Transport</a><a href="scrap.html">We Buy Scrap</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero-img"><div class="junkyard-sign">JUNKYARD<br><span>OPEN 24/7</span></div></section>
+<div class="hero-copy">
+  <a class="call-pill" href="tel:+17328743443">&#128222; CALL NOW (732) 874-3443</a>
+  <h1>WE BUY <span class="red">ANY CAR</span></h1>
+  <p class="sub">Instant cash offers &bull; 24/7 Pickup &bull; Fast &amp; Fair</p>
+  <div class="btn-grid" id="services">
+    <a class="btn c-red" href="buy.html"><span class="ic">&#128663;</span><span>WE BUY ANY CAR<small>Cash today &mdash; any car, any condition</small></span></a>
+    <a class="btn c-cyan" href="parts.html"><span class="ic">&#9881;</span><span>AUTO PARTS<small>Your part. In stock. Delivered today.</small></span></a>
+    <a class="btn c-yellow" href="body.html"><span class="ic">&#128296;</span><span>COLLISION REPAIR<small>Crashed? We fix it. Fast.</small></span></a>
+    <a class="btn c-cyan" href="cars.html"><span class="ic">&#127991;</span><span>CARS FOR SALE<small>Good cars. Fair prices. Ready to drive.</small></span></a>
+    <a class="btn c-red" href="towing.html"><span class="ic">&#128653;</span><span>TOWING &amp; TRANSPORT<small>Local &amp; nationwide &mdash; fast pickup</small></span></a>
+    <a class="btn c-orange" href="scrap.html"><span class="ic">&#9851;</span><span>WE BUY SCRAP <span class="badge">NEW</span><small>Top cash for your metal</small></span></a>
+  </div>
+  <div class="trust">&bull; FREE TOWING INCLUDED &nbsp;&bull; WE ACCEPT ANY CONDITION<br>&bull; SAME DAY DELIVERY ON MOST PARTS &nbsp;&bull; LICENSED &amp; INSURED</div>
 </div>
-<div class="info"><p>• FREE TOWING INCLUDED • WE ACCEPT ANY CONDITION<br>• SAME DAY DELIVERY ON MOST PARTS • LICENSED & INSURED</p></div>
-<div class="bottom-nav"><div>⌂<br>Home</div><div>🧭<br>Explore</div><div>💬<br>Contact</div></div>
-</body></html>
+<h2>How selling your car works</h2>
+<div class="steps">
+  <div class="step"><div class="num">1</div><h3>Tell us about your car</h3><p>Fill in the <a href="buy.html">form</a> or call <a href="tel:+17328743443">732-874-3443</a> — make, year, condition, pickup address.</p></div>
+  <div class="step"><div class="num">2</div><h3>Get your cash offer</h3><p>Instant cash offer. No obligation. Free towing.</p></div>
+  <div class="step"><div class="num">3</div><h3>We pick up &amp; you get paid</h3><p>We pick up 24/7 and pay cash on the spot.</p></div>
+</div>
+<h2>What we do</h2>
+<ul>
+  <li><strong>We buy cars</strong> &mdash; cash today, free towing. <a href="buy.html">Get your offer</a></li>
+  <li><strong>Auto parts</strong> &mdash; all makes &amp; models, same-day delivery. <a href="parts.html">Search parts</a></li>
+  <li><strong>Collision repair</strong> &mdash; fast estimates, quality work. <a href="body.html">Get an estimate</a></li>
+  <li><strong>Auto transportation</strong> &mdash; local &amp; nationwide. <a href="towing.html">Request transport</a></li>
+  <li><strong>We buy scrap</strong> &mdash; copper, aluminum, steel &amp; more. <a href="scrap.html">Sell your scrap</a></li>
+  <li><strong>Cars for sale</strong> &mdash; see what&apos;s in the yard. <a href="cars.html">Browse cars</a></li>
+</ul>
+<h2>Join our community</h2>
+<p><a href="https://www.facebook.com/groups/1506713741313961">Join NJ Auto Parts, Repairs and Cash for Cars on Facebook</a> — buy, sell and trade auto parts in New Jersey.</p>
+<p><a href="https://www.facebook.com/groups/1649371240205089">Join NJ Scrap Metal and Exports on Facebook</a> — buy, sell and trade scrap metal, recycling and export.</p>
+<p>Follow us on Instagram: <a href="https://www.instagram.com/mopullauto">@mopullauto</a></p>
+<p>Open 24/7 online &bull; Pickup 24/7 &bull; Newark, NJ area</p>
+
+</main>
+<footer class="site">
+  <div class="footgrid">
+    <div><strong style="color:#00e5ff">MOPULL.COM</strong><br>NJ auto parts, repairs, cash for cars, scrap metal &amp; exports.<br>Newark, NJ area</div>
+    <div><strong>Contact</strong><br>Call or text <a href="tel:+17328743443">732-874-3443</a><br>Open 24/7 online<br>Pickup: 24/7</div>
+    <div><strong>Find us</strong><br><a href="https://www.facebook.com/groups/1506713741313961">NJ Auto Parts, Repairs and Cash for Cars (Facebook group)</a><br><a href="https://www.facebook.com/groups/1649371240205089">NJ Scrap Metal and Exports (Facebook group)</a><br><a href="https://www.instagram.com/mopullauto">Instagram: @mopullauto</a></div>
+  </div>
+  <p style="margin-top:18px">Free towing included &bull; We accept any condition &bull; Same-day delivery on most parts &bull; Licensed &amp; insured<br>&copy; 2026 MoPull Auto — MOPULL.COM</p>
+</footer>
+
+<nav class="bottomnav"><a href="index.html" class="active">&#8962; Home</a><a href="index.html#services">Explore</a><a href="contact.html">Contact</a></nav>
+<script src="main.js"></script>
+</body>
+</html>

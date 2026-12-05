@@ -1,133 +1,63 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sell Your Car - MOPULL</title>
-<style>
-body{font-family:Arial;background:#0f1115;color:#fff;margin:0;padding:20px}
-.card{max-width:520px;margin:auto;background:#1a1d24;padding:22px;border-radius:14px}
-h1{color:#facc15;font-size:26px;margin:0 0 6px} p{color:#aaa;font-size:14px}
-label{display:block;margin:14px 0 5px;font-weight:bold;font-size:14px}
-input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;font-size:16px;box-sizing:border-box}
-.row{display:flex;gap:10px}.row>div{flex:1}
-button{width:100%;background:#facc15;color:#000;border:0;padding:15px;border-radius:10px;font-weight:900;font-size:17px;margin-top:18px}
-button:disabled{opacity:.6}
-.req{color:#facc15} .note{font-size:12px;color:#888;margin-top:8px;text-align:center}
-#msg{display:none;background:#14532d;padding:12px;border-radius:8px;margin-top:14px;text-align:center}
-</style></head>
-<body><div class="card">
-<h1>Get Cash For Your Car</h1><p>Free tow. Same-day payment. Newark, NJ & surrounding.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Buy Cars — MOPULL.COM</title>
+<meta name="description" content="MoPull Auto — NJ auto parts, repairs, cash for cars, towing, auto body and scrap metal. Call or text 732-874-3443.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="index.html">MOPULL<span>.COM</span></a>
+  <a class="call-head" href="tel:+17328743443">&#128222; CALL NOW</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <nav class="main" id="mainNav"><a href="index.html">Home</a><a href="buy.html" class="active">We Buy Cars</a><a href="parts.html">Auto Parts</a><a href="body.html">Collision Repair</a><a href="cars.html">Cars For Sale</a><a href="towing.html">Auto Transport</a><a href="scrap.html">We Buy Scrap</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
 
-<form id="f">
-<label>Your Name</label>
-<input id="name" placeholder="Full name">
+<p><a href="index.html">&larr; Back to home</a></p>
+<section class="page-hero"><h1>We Buy Cars</h1><p>Cash today. Any car. Any condition.</p><p><a class="callbtn" href="tel:+17328743443">Call or text 732-874-3443</a></p></section>
+<h3>What happens next</h3>
+<ol>
+  <li>Send the form below (or call or text <a href="tel:+17328743443">732-874-3443</a>).</li>
+  <li>We call or text you back with your cash offer.</li>
+  <li>We schedule pickup — 24/7 — and pay you cash on the spot.</li>
+</ol>
+<form class="lead" data-type="Car">
+  <label for="make">Make</label><select id="make" name="make" required><option value="">Select make</option><option>Toyota</option><option>Honda</option><option>Ford</option><option>Chevrolet</option><option>Nissan</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Hyundai</option><option>Kia</option><option>Jeep</option><option>Other</option></select>
+  <label for="year">Year</label><select id="year" name="year" required><option value="">Select year</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option></select>
+  <label for="condition">Condition</label><select id="condition" name="condition" required><option value="">Select condition</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option><option>Not Running</option><option>No Title</option></select>
+  <label for="mileage">Mileage</label><input id="mileage" name="mileage" type="number" min="0" placeholder="e.g. 120000">
+  <label for="vin">VIN (optional)</label><input id="vin" name="vin" type="text" placeholder="Optional">
+  <label for="title">Title status</label><select id="title" name="title"><option>Have title</option><option>No title</option><option>Lost title</option><option>Not sure</option></select>
+  <label for="name">Your name</label><input id="name" name="name" type="text" required placeholder="Your full name">
+  <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required placeholder="Your phone number">
+  <label for="pickup">Pickup address</label><input id="pickup" name="pickup_address" type="text" required placeholder="Street address, town, NJ">
+  <label for="zip">ZIP code</label><input id="zip" name="zip" type="text" inputmode="numeric" placeholder="ZIP code">
+  <label for="message">Anything else? (damage, missing parts, etc.)</label><textarea id="message" name="message" rows="3"></textarea>
+  <span class="photo-label">Add photos of your car — they are sent with this form and help us give you a faster, better offer</span>
+  <label for="photo-camera">Take a photo with your camera</label>
+  <input id="photo-camera" name="photo_camera" type="file" accept="image/*" capture="environment">
+  <label for="photo-gallery">Or upload from your gallery</label>
+  <input id="photo-gallery" name="photo_gallery" type="file" accept="image/*" multiple>
+  <p class="form-hint">Photos are shrunk automatically before sending (max 6 photos) so the form stays fast. You can also text photos to <a href="tel:+17328743443">732-874-3443</a>.</p>
+  <button class="submit" type="submit">Get My Offer &rarr;</button>
+  <p class="form-msg"></p>
+</form>
+<p>Prefer to talk? Call or text <a href="tel:+17328743443">732-874-3443</a> — we're online 24/7. Pickup is available 24/7.</p>
 
-<label>Phone Number <span class="req">*</span></label>
-<input id="phone" type="tel" placeholder="(973) 555-0123" required>
+</main>
+<footer class="site">
+  <div class="footgrid">
+    <div><strong style="color:#00e5ff">MOPULL.COM</strong><br>NJ auto parts, repairs, cash for cars, scrap metal &amp; exports.<br>Newark, NJ area</div>
+    <div><strong>Contact</strong><br>Call or text <a href="tel:+17328743443">732-874-3443</a><br>Open 24/7 online<br>Pickup: 24/7</div>
+    <div><strong>Find us</strong><br><a href="https://www.facebook.com/groups/1506713741313961">NJ Auto Parts, Repairs and Cash for Cars (Facebook group)</a><br><a href="https://www.facebook.com/groups/1649371240205089">NJ Scrap Metal and Exports (Facebook group)</a><br><a href="https://www.instagram.com/mopullauto">Instagram: @mopullauto</a></div>
+  </div>
+  <p style="margin-top:18px">Free towing included &bull; We accept any condition &bull; Same-day delivery on most parts &bull; Licensed &amp; insured<br>&copy; 2026 MoPull Auto — MOPULL.COM</p>
+</footer>
 
-<label>ZIP Code</label>
-<input id="zip" placeholder="07105">
-
-<div class="row"><div>
-<label>Year</label>
-<select id="year"><option value="">Year</option></select>
-</div><div>
-<label>Make <span class="req">*</span></label>
-<select id="make" required><option value="">Select Make</option></select>
-</div></div>
-
-<label>Model <span class="req">*</span></label>
-<select id="model" required><option value="">Select Model - choose Make first</option></select>
-
-<label>Condition <span class="req">*</span></label>
-<select id="condition" required>
-<option value="">Select Condition</option>
-<option>Runs and Drives</option>
-<option>Starts But Doesn't Drive</option>
-<option>Doesn't Start - Parts Only</option>
-<option>Accident / Body Damage</option>
-<option>Flood / Fire Damage</option>
-<option>No Title</option>
-</select>
-
-<label>Photos (optional - up to 2, iPhone & Samsung OK)</label>
-<input id="photos" type="file" accept="image/*" multiple>
-
-<button type="submit" id="btn">GET MY CASH OFFER →</button>
-<div class="note">Make, Model & Phone are required to get your offer.</div>
-<div id="msg">✅ Got it! We'll call you within 15 minutes.</div>
-</form></div>
-
-<script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby9bbS2d26J-1IsZBPGbfOP-KURRUJz2vMHhnSaeZVg33vwzA3yVgrjB6k0xjqTknex/exec';
-const MAKES = {
-"Toyota":["Camry","Corolla","RAV4","Highlander","Tacoma","Prius","4Runner","Sienna"],
-"Honda":["Accord","Civic","CR-V","Pilot","Odyssey","HR-V","Fit"],
-"Ford":["F-150","Escape","Explorer","Focus","Fusion","Edge","Mustang"],
-"Chevrolet":["Silverado","Equinox","Malibu","Traverse","Tahoe","Cruze"],
-"Nissan":["Altima","Sentra","Rogue","Pathfinder","Murano","Frontier"],
-"Jeep":["Wrangler","Grand Cherokee","Cherokee","Compass","Renegade"],
-"Hyundai":["Elantra","Sonata","Tucson","Santa Fe","Accent"],
-"Kia":["Optima","Sorento","Sportage","Forte","Soul"],
-"Dodge":["Charger","Challenger","Durango","Journey","Ram 1500"],
-"BMW":["3 Series","5 Series","X3","X5"],
-"Mercedes-Benz":["C-Class","E-Class","GLC","GLE"],
-"Other":["Other / Not Listed"]
-};
-const makeEl=document.getElementById('make'), modelEl=document.getElementById('model'), yearEl=document.getElementById('year');
-Object.keys(MAKES).forEach(m=>{let o=document.createElement('option');o.value=o.textContent=m;makeEl.appendChild(o);});
-for(let y=new Date().getFullYear()+1;y>=1995;y--){let o=document.createElement('option');o.value=o.textContent=y;yearEl.appendChild(o);}
-makeEl.onchange=()=>{modelEl.innerHTML='<option value="">Select Model</option>';(MAKES[makeEl.value]||[]).forEach(md=>{let o=document.createElement('option');o.value=o.textContent=md;modelEl.appendChild(o);});};
-
-// --- PHOTO HANDLER: works for Samsung (huge JPG) + iPhone (HEIC) ---
-async function processPhoto(file){
-  // 1. Read file as data URL
-  let dataUrl = await new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});
-  // 2. Try to shrink to 800px / JPEG 0.6 - if it fails or times out, use original
-  try{
-    let shrunk = await Promise.race([
-      new Promise(res=>{
-        let img=new Image();
-        img.onload=()=>{
-          try{
-            let maxW=800;
-            let s=Math.min(1,maxW/img.width);
-            let c=document.createElement('canvas');
-            c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
-            c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-            res(c.toDataURL('image/jpeg',0.6).split(',')[1]);
-          }catch(e){ res(dataUrl.split(',')[1]); }
-        };
-        img.onerror=()=>res(dataUrl.split(',')[1]);
-        img.src=dataUrl;
-      }),
-      new Promise(res=>setTimeout(()=>res(dataUrl.split(',')[1]),3000)) // 3 sec timeout - never hang
-    ]);
-    return shrunk;
-  }catch(e){
-    return dataUrl.split(',')[1];
-  }
-}
-
-document.getElementById('f').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const phone=document.getElementById('phone').value.trim();
-  const make=makeEl.value, model=modelEl.value;
-  if(!phone||!make||!model){alert('Please fill in Phone, Make, and Model to continue.');return;}
-  const btn=document.getElementById('btn');btn.textContent='Sending...';btn.disabled=true;
-  let photos=[];
-  try{
-    let files=[...document.getElementById('photos').files].slice(0,2); // max 2 to keep payload small
-    for(const file of files){
-      let b64=await processPhoto(file);
-      // Safety: if still > ~900KB, skip it rather than killing the whole lead
-      if(b64 && b64.length < 1200000){ photos.push({data:b64}); }
-    }
-  }catch(e){ console.log('photo error, sending lead without photo',e); photos=[]; }
-
-  try{
-    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({page:'BUY_CAR_LEAD',name:document.getElementById('name').value,phone,zip:document.getElementById('zip').value,year:yearEl.value,make,model,condition:document.getElementById('condition').value,photos,source:'mopull.com/buy.html'})});
-    document.getElementById('msg').style.display='block';
-    document.getElementById('f').reset();
-    modelEl.innerHTML='<option value="">Select Model - choose Make first</option>';
-  }catch(err){alert('Error - please call us directly.');}
-  btn.textContent='GET MY CASH OFFER →';btn.disabled=false;
-});
-</script></body></html>
+<nav class="bottomnav"><a href="index.html">&#8962; Home</a><a href="index.html#services">Explore</a><a href="contact.html">Contact</a></nav>
+<script src="main.js"></script>
+</body>
+</html>
