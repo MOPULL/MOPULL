@@ -239,6 +239,11 @@
       <div><label for="q-zip">ZIP code *</label><input id="q-zip" type="text" inputmode="numeric" placeholder="Your ZIP code" maxlength="5" pattern="[0-9]{5}" required></div>
     </div>
     <div class="form-row">
+      <div><label for="q-title">Title <span style="font-weight:400;color:#5b6b7a">(optional)</span></label><select id="q-title" name="title"><option value="" selected>Select title</option><option value="clean">Clean title</option><option value="salvage">Salvage title</option><option value="notitle">No title</option></select></div>
+      <div><label for="q-condition">Condition <span style="font-weight:400;color:#5b6b7a">(optional)</span></label><select id="q-condition" name="condition"><option value="" selected>Select condition</option><option value="runs">Runs and drives</option><option value="starts">Starts but doesn&rsquo;t drive</option><option value="norr">Doesn&rsquo;t start or run</option></select></div>
+    </div>
+    <p class="form-hint">Title and condition affect your offer — if you skip them, we assume a clean title that runs and drives. Only the year, make, model, ZIP and phone or email are required.</p>
+    <div class="form-row">
       <div><label for="q-phone">Phone</label><input id="q-phone" type="tel" placeholder="Your phone number"></div>
       <div><label for="q-email">Email</label><input id="q-email" type="email" placeholder="you@example.com"></div>
     </div>

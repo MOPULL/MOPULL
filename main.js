@@ -12,9 +12,17 @@ const MAX_TOTAL_BYTES = 9 * 1024 * 1024; // ~9 MB of base64 data per form
 // --- Instant offer calculator (buy.html) ---
 // Ported from the car estimator demo. Pricing data is internal only:
 // customers see the quote, never the underlying values.
-// Formula: quote = max(floor, anchor x condition x running x title x 0.5)
+// Formula: clean title -> quote = max(floor, cleanWholesale x 0.5);
+// salvage / no title -> quote = max(floor, salvageAnchor x title x 0.5).
+// Clean-wholesale base = Manheim/ADESA (MMR) proxy; salvage base = Copart/IAAI.
 // Floor: $400 sedan/car, $450 SUV/van, $500 pickup.
 var EST = {
+  // Clean-wholesale (Manheim/ADESA) researched bases: "year|Make|Model" -> clean wholesale value.
+  // 2019 Jeep Grand Cherokee ~$9,200 (clean-wholesale proxy; KBB trade-in $8,830-$12,400).
+  // These bases already reflect typical mileage for the car, so no extra mileage adjustment on them.
+  CLEAN_BASE: { '2019|Jeep|Grand Cherokee': 9200 },
+  // Clean wholesale runs ~1.5x the salvage-auction anchor for models without a researched clean base.
+  CLEAN_MULT: 1.5,
   FLOOR: { sedan: 400, suv: 450, van: 450, truck: 500 },
   BAND_MULT: [2.0, 1.5, 1.2, 1.0], // mileage bands <50k, 50-100k, 100-150k, >150k
   COND: { Excellent: 1.1, Good: 1.0, Fair: 0.9, Poor: 0.8, 'Not Running': 0.8 },
@@ -240,7 +248,19 @@ function computeQuote(inp) {
     }
   }
   var floor = EST.FLOOR[type] || 400;
-  var raw = anchor * condF * runF * titleF * 0.5;
+  var raw;
+  if (inp.title === 'clean') {
+    // Clean title + run-and-drive: Manheim/ADESA clean-wholesale base, quote = 50% of it.
+    // The old title premium (titleF) is NOT applied here — it was a salvage-base fudge.
+    var cleanBase = EST.CLEAN_BASE[year + '|' + make + '|' + model];
+    var cleanAnchor = (cleanBase != null) ? cleanBase : anchor * EST.CLEAN_MULT;
+    raw = cleanAnchor * condF * runF * 0.5;
+    basis = 'Clean wholesale (Manheim/ADESA) — 50% rule';
+  } else {
+    // Salvage title / no title: Copart/IAAI salvage base, quote = 50% of it.
+    raw = anchor * condF * runF * titleF * 0.5;
+    basis = 'Salvage auction (Copart/IAAI) — 50% rule';
+  }
   var price = Math.max(floor, Math.round(raw));
   var floored = price === floor && raw < floor;
   var low = floored ? floor : Math.max(floor, Math.round(price * 0.9));
@@ -333,6 +353,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var qModel = document.getElementById('q-model');
     var qZip = document.getElementById('q-zip');
     var qMileage = document.getElementById('q-mileage');
+    var qTitle = document.getElementById('q-title');
+    var qCond = document.getElementById('q-condition');
     var qPhone = document.getElementById('q-phone');
     var qEmail = document.getElementById('q-email');
     var qMsg = document.getElementById('quoteMsg');
@@ -425,18 +447,26 @@ document.addEventListener('DOMContentLoaded', function () {
         if (qMsg) { qMsg.textContent = 'Enter your phone number or email address to get your offer.'; qMsg.style.color = '#ff2d2d'; }
         qPhone.focus(); return;
       }
-      // Pricing uses the existing estimator, unchanged: defaults are the
-      // same as the old form's defaults (Good / runs & drives / clean title).
-      // Mileage is optional — if given it feeds the estimator's mileage
-      // bands; if blank, computeQuote falls back to its no-mileage default.
+      // Title and Condition are OPTIONAL: left blank they default to clean title /
+      // runs and drives. Title branches clean-wholesale vs salvage; Condition steps
+      // the quote down via the existing running/condition multipliers (runs = full,
+      // starts = 0.9 x 0.85, doesn't start = 0.8 x 0.58). Mileage is optional too —
+      // if given it feeds the estimator's mileage bands; if blank, computeQuote
+      // falls back to its no-mileage default.
+      // Required: Year, Make, Model, ZIP, plus Phone OR Email (checked above).
+      var titleVal = (qTitle && qTitle.value) || 'clean';
+      var titleLabel = { clean: 'Clean title', salvage: 'Salvage title', notitle: 'No title' }[titleVal] || 'Clean title';
+      var condVal = (qCond && qCond.value) || 'runs';
+      var condMap = { runs: ['Good', 'runs', 'Runs and drives'], starts: ['Fair', 'starts', 'Starts but doesn\u2019t drive'], norr: ['Not Running', 'norr', 'Doesn\u2019t start or run'] };
+      var condPair = condMap[condVal] || condMap.runs;
       var mileageVal = qMileage ? qMileage.value.trim() : '';
       var type = estTypeForModel(qModel.value);
-      var res = computeQuote({ year: qYear.value, make: qMake.value, model: qModel.value, type: type, mileage: mileageVal, condition: 'Good', running: 'runs', title: 'clean' });
+      var res = computeQuote({ year: qYear.value, make: qMake.value, model: qModel.value, type: type, mileage: mileageVal, condition: condPair[0], running: condPair[1], title: titleVal });
       var carLabel = qYear.value + ' ' + qMake.value + ' ' + qModel.value;
-      window._mopullQuote = { price: res.price, car: carLabel, year: qYear.value, make: qMake.value, model: qModel.value, type: type, zip: qZip.value, mileage: mileageVal, phone: qPhone.value, email: qEmail.value, vin: vinEl ? vinEl.value : '', basis: res.basis, floored: res.floored };
+      window._mopullQuote = { price: res.price, car: carLabel, year: qYear.value, make: qMake.value, model: qModel.value, type: type, zip: qZip.value, mileage: mileageVal, phone: qPhone.value, email: qEmail.value, vin: vinEl ? vinEl.value : '', basis: res.basis, floored: res.floored, title: titleVal, condition: condPair[0], running: condPair[1] };
       if (qMsg) { qMsg.textContent = ''; }
       if (qPrice) { qPrice.textContent = res.floored ? fmt(res.price) + ' — minimum payout' : fmt(res.price); }
-      if (qCar) { qCar.textContent = carLabel + ' • ZIP ' + qZip.value + (mileageVal ? ' • ' + Number(mileageVal).toLocaleString('en-US') + ' miles' : '') + (vinEl && vinEl.value ? ' • VIN ' + vinEl.value : ''); }
+      if (qCar) { qCar.textContent = carLabel + ' • ' + titleLabel + ' • ' + condPair[2] + ' • ZIP ' + qZip.value + (mileageVal ? ' • ' + Number(mileageVal).toLocaleString('en-US') + ' miles' : '') + (vinEl && vinEl.value ? ' • VIN ' + vinEl.value : ''); }
       if (qResult) { qResult.classList.remove('hidden'); qResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       if (btn) { btn.disabled = true; btn.textContent = 'Sending your offer…'; }
       // Same lead, same sheet, same time: push to Google Sheets via Apps Script.
@@ -445,8 +475,8 @@ document.addEventListener('DOMContentLoaded', function () {
         name: 'Not provided', phone: qPhone.value, email: qEmail.value,
         make: qMake.value, model: qModel.value, year: qYear.value,
         vehicle_type: type, zip: "'" + qZip.value, pickup_zip: "'" + qZip.value,
-        condition: 'Good', mileage: mileageVal, vin: vinEl ? vinEl.value : '', title: 'Have title', title_status: 'Have title',
-        message: 'Instant offer quoted: $' + Number(res.price).toLocaleString('en-US') + '.' + (mileageVal ? ' Mileage: ' + Number(mileageVal).toLocaleString('en-US') + '.' : '') + (vinEl && vinEl.value ? ' VIN: ' + vinEl.value + '.' : ''),
+        condition: condPair[0], running: condPair[1], mileage: mileageVal, vin: vinEl ? vinEl.value : '', title: titleLabel, title_status: titleLabel,
+        message: 'Instant offer quoted: $' + Number(res.price).toLocaleString('en-US') + '. Title: ' + titleLabel + '. Condition: ' + condPair[2] + '.' + (mileageVal ? ' Mileage: ' + Number(mileageVal).toLocaleString('en-US') + '.' : '') + (vinEl && vinEl.value ? ' VIN: ' + vinEl.value + '.' : ''),
         photos: [], photo_filenames: ''
       };
       if (!SHEET_URL || SHEET_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
