@@ -332,6 +332,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var qMake = document.getElementById('q-make');
     var qModel = document.getElementById('q-model');
     var qZip = document.getElementById('q-zip');
+    var qMileage = document.getElementById('q-mileage');
     var qPhone = document.getElementById('q-phone');
     var qEmail = document.getElementById('q-email');
     var qMsg = document.getElementById('quoteMsg');
@@ -425,15 +426,17 @@ document.addEventListener('DOMContentLoaded', function () {
         qPhone.focus(); return;
       }
       // Pricing uses the existing estimator, unchanged: defaults are the
-      // same as the old form's defaults (Good / runs & drives / clean title,
-      // mileage not given) — the customer only enters year/make/model/ZIP/contact.
+      // same as the old form's defaults (Good / runs & drives / clean title).
+      // Mileage is optional — if given it feeds the estimator's mileage
+      // bands; if blank, computeQuote falls back to its no-mileage default.
+      var mileageVal = qMileage ? qMileage.value.trim() : '';
       var type = estTypeForModel(qModel.value);
-      var res = computeQuote({ year: qYear.value, make: qMake.value, model: qModel.value, type: type, mileage: '', condition: 'Good', running: 'runs', title: 'clean' });
+      var res = computeQuote({ year: qYear.value, make: qMake.value, model: qModel.value, type: type, mileage: mileageVal, condition: 'Good', running: 'runs', title: 'clean' });
       var carLabel = qYear.value + ' ' + qMake.value + ' ' + qModel.value;
-      window._mopullQuote = { price: res.price, car: carLabel, year: qYear.value, make: qMake.value, model: qModel.value, type: type, zip: qZip.value, phone: qPhone.value, email: qEmail.value, vin: vinEl ? vinEl.value : '', basis: res.basis, floored: res.floored };
+      window._mopullQuote = { price: res.price, car: carLabel, year: qYear.value, make: qMake.value, model: qModel.value, type: type, zip: qZip.value, mileage: mileageVal, phone: qPhone.value, email: qEmail.value, vin: vinEl ? vinEl.value : '', basis: res.basis, floored: res.floored };
       if (qMsg) { qMsg.textContent = ''; }
       if (qPrice) { qPrice.textContent = res.floored ? fmt(res.price) + ' — minimum payout' : fmt(res.price); }
-      if (qCar) { qCar.textContent = carLabel + ' • ZIP ' + qZip.value + (vinEl && vinEl.value ? ' • VIN ' + vinEl.value : ''); }
+      if (qCar) { qCar.textContent = carLabel + ' • ZIP ' + qZip.value + (mileageVal ? ' • ' + Number(mileageVal).toLocaleString('en-US') + ' miles' : '') + (vinEl && vinEl.value ? ' • VIN ' + vinEl.value : ''); }
       if (qResult) { qResult.classList.remove('hidden'); qResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       if (btn) { btn.disabled = true; btn.textContent = 'Sending your offer…'; }
       // Same lead, same sheet, same time: push to Google Sheets via Apps Script.
@@ -442,8 +445,8 @@ document.addEventListener('DOMContentLoaded', function () {
         name: 'Not provided', phone: qPhone.value, email: qEmail.value,
         make: qMake.value, model: qModel.value, year: qYear.value,
         vehicle_type: type, zip: "'" + qZip.value, pickup_zip: "'" + qZip.value,
-        condition: 'Good', mileage: '', vin: vinEl ? vinEl.value : '', title: 'Have title', title_status: 'Have title',
-        message: 'Instant offer quoted: $' + Number(res.price).toLocaleString('en-US') + '.' + (vinEl && vinEl.value ? ' VIN: ' + vinEl.value + '.' : ''),
+        condition: 'Good', mileage: mileageVal, vin: vinEl ? vinEl.value : '', title: 'Have title', title_status: 'Have title',
+        message: 'Instant offer quoted: $' + Number(res.price).toLocaleString('en-US') + '.' + (mileageVal ? ' Mileage: ' + Number(mileageVal).toLocaleString('en-US') + '.' : '') + (vinEl && vinEl.value ? ' VIN: ' + vinEl.value + '.' : ''),
         photos: [], photo_filenames: ''
       };
       if (!SHEET_URL || SHEET_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {

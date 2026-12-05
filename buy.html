@@ -197,10 +197,13 @@
 }
 </script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a0f1e">
+<meta name="theme-color" content="#eef4fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MoPull">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -232,7 +235,8 @@
     </div>
     <div class="form-row">
       <div><label for="q-model">Model</label><select id="q-model" required><option value="">Select model</option></select></div>
-      <div><label for="q-zip">ZIP code</label><input id="q-zip" type="text" inputmode="numeric" placeholder="ZIP code" value="07102" required></div>
+      <div><label for="q-mileage">Mileage <span style="font-weight:400;color:#5b6b7a">(optional)</span></label><input id="q-mileage" name="mileage" type="number" inputmode="numeric" min="0" max="999999" placeholder="e.g. 132,000"></div>
+      <div><label for="q-zip">ZIP code *</label><input id="q-zip" type="text" inputmode="numeric" placeholder="Your ZIP code" maxlength="5" pattern="[0-9]{5}" required></div>
     </div>
     <div class="form-row">
       <div><label for="q-phone">Phone</label><input id="q-phone" type="tel" placeholder="Your phone number"></div>
