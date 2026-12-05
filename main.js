@@ -9,6 +9,245 @@ const MAX_PHOTO_PX = 1200;   // longest side, pixels
 const PHOTO_QUALITY = 0.8;   // JPEG quality
 const MAX_TOTAL_BYTES = 9 * 1024 * 1024; // ~9 MB of base64 data per form
 
+// --- Instant offer calculator (buy.html) ---
+// Ported from the car estimator demo. Pricing data is internal only:
+// customers see the quote, never the underlying values.
+// Formula: quote = max(floor, anchor x condition x running x title x 0.5)
+// Floor: $400 sedan/car, $450 SUV/van, $500 pickup.
+var EST = {
+  FLOOR: { sedan: 400, suv: 450, van: 450, truck: 500 },
+  BAND_MULT: [2.0, 1.5, 1.2, 1.0], // mileage bands <50k, 50-100k, 100-150k, >150k
+  COND: { Excellent: 1.1, Good: 1.0, Fair: 0.9, Poor: 0.8, 'Not Running': 0.8 },
+  RUN: { runs: 1.0, starts: 0.85, norr: 0.58 },
+  // Exact researched entries: key "year|Make|Model" -> overall + mileage-band values.
+  EXACT: {
+    '2015|Honda|Accord': { overall: 1700, bands: [3900, 2850, 2200, 1300], titleClean: 1.30 },
+    '2019|Nissan|Altima': { overall: 3000, bands: [4000, 3450, 2950, 2400], titleClean: 1.19 },
+    '2008|Chevrolet|Malibu': { overall: 325, bands: [413, 413, 375, 300] },
+    '2003|Honda|CR-V': { overall: 475, bands: [1275, 1275, 650, 475] },
+    '2008|Nissan|Rogue': { overall: 400, bands: [413, 663, 425, 375] },
+    '2013|Nissan|Rogue': { overall: 425, bands: [1075, 750, 475, 400] },
+    '2008|Honda|Accord': { overall: 450, bands: [388, 1625, 700, 425] },
+    '2015|Nissan|Sentra': { overall: 625, bands: [1200, 925, 650, 450] },
+    '2007|Mitsubishi|Outlander': { overall: 325, bands: [425, 425, 425, 300] },
+    '2003|BMW|Z4': { overall: 725, bands: [1225, 1225, 738, 550] },
+    '2008|Ford|Explorer': { overall: 450, bands: [1013, 1013, 538, 425] },
+    '2012|Audi|Q5': { overall: 550, bands: [1150, 1150, 713, 450] },
+    '2010|Acura|MDX': { overall: 550, bands: [1225, 1225, 1225, 500] },
+    '2003|Jeep|Liberty': { overall: 300, bands: [425, 425, 400, 300] },
+    '2004|Volvo|S60': { overall: 325, bands: [375, 375, 375, 275] },
+    '2001|Infiniti|I30': { overall: 375, bands: [400, 400, 388, 200] },
+    '2009|Pontiac|G6': { overall: 300, bands: [400, 400, 338, 300] },
+    '1997|Nissan|Sentra': { overall: 250, bands: [250, 250, 250, 250] }
+  },
+  // Model year-band ranges [low, high] per band 2000-06, 2007-12, 2013-16, 2017-20, 2021-26.
+  MODEL_BANDS: {
+    'Toyota|Camry': [[325, 525], [725, 1875], [2000, 2450], [2700, 5600], [6600, 13413]],
+    'Toyota|Corolla': [[350, 975], [1050, 1750], [1900, 2550], [3000, 4300], [4425, 7700]],
+    'Toyota|RAV4': [[525, 1150], [1250, 2250], [3975, 4950], [5100, 8850], [9500, 20500]],
+    'Toyota|Tacoma': [null, [4400, 5125], [5600, 7900], [10550, 10550], [11100, 18800]],
+    'Toyota|Tundra': [[1238, 1238], [3550, 4050], null, null, [13450, 23900]],
+    'Honda|Civic': [[375, 475], [550, 1050], [1450, 2900], [3350, 4450], [5100, 8900]],
+    'Honda|Accord': [[325, 425], [450, 875], [1700, 2800], [3100, 5300], [6175, 11050]],
+    'Honda|CR-V': [[700, 875], [1200, 2550], [2700, 4050], [5800, 8100], [9275, 15025]],
+    'Ford|F-150': [[500, 875], [800, 2000], [2300, 4550], [6300, 7700], [10100, 20500]],
+    'Chevrolet|Silverado': [[1200, 1200], [1500, 1813], [1925, 4550], [5700, 9100], [9600, 18100]],
+    'Hyundai|Elantra': [[250, 425], [400, 700], [775, 1100], [1550, 2600], [3650, 6500]],
+    'Nissan|Altima': [null, [400, 400], [525, 900], [1000, 1000], [3325, 9900]],
+    'Nissan|Rogue': [null, [400, 475], [525, 1150], [1600, 2750], [5200, 8600]],
+    'Nissan|Titan': [[575, 625], null, null, [4800, 5900], [6300, 11500]],
+    'Jeep|Grand Cherokee': [null, [1100, 1100], [1250, 3000], [5350, 6600], [7000, 15150]],
+    'Jeep|Wrangler': [null, null, null, null, [11575, 18300]],
+    'Volkswagen|Jetta': [[325, 325], [350, 600], [650, 1200], [1950, 3200], [3700, 7113]],
+    'Subaru|Outback': [[275, 275], [650, 650], null, null, [5700, 15425]],
+    'Subaru|Forester': [null, null, [1150, 1475], [1700, 4025], [4750, 9600]],
+    'Mazda|CX-5': [null, null, [2150, 2900], [4350, 5075], [5850, 6650]],
+    'Lexus|RX': [[525, 1200], [1100, 3950], [5300, 10700], [13625, 13625], [14500, 27000]],
+    'BMW|3 Series': [[425, 425], [500, 600], null, [6400, 6400], null],
+    'BMW|X5': [[1050, 1050], [1050, 1050], [4675, 4675], [12400, 12400], [22000, 34000]],
+    'Tesla|Model 3': [null, null, null, [5675, 5750], [6700, 14125]],
+    'Chrysler|Pacifica': [[350, 350], [350, 350], [2550, 2550], [3100, 3100], [6000, 12550]],
+    'Dodge|Durango': [[975, 975], [975, 975], [2550, 2550], [4050, 4050], [7100, 11100]],
+    'Mini|Cooper': [[413, 413], null, [750, 750], [2250, 2250], [5375, 11150]]
+  },
+  MODEL_TYPICAL: {
+    'Toyota|Camry': 2350, 'Toyota|Corolla': 2500, 'Toyota|RAV4': 5100, 'Toyota|Tacoma': 7000,
+    'Toyota|Tundra': 4700, 'Toyota|Prius': 1425, 'Toyota|Highlander': 6000, 'Toyota|Sienna': 5000,
+    'Honda|Civic': 2350, 'Honda|Accord': 1900, 'Honda|CR-V': 3600, 'Honda|Pilot': 4000, 'Honda|Odyssey': 4000,
+    'Ford|F-150': 3450, 'Ford|Escape': 1100, 'Ford|Fusion': 700, 'Ford|Explorer': 1900, 'Ford|Mustang': 3200,
+    'Chevrolet|Silverado': 4050, 'Chevrolet|Equinox': 1800, 'Chevrolet|Malibu': 900,
+    'Nissan|Altima': 1025, 'Nissan|Rogue': 1750, 'Nissan|Sentra': 1150, 'Nissan|Frontier': 3000, 'Nissan|Titan': 2250,
+    'Jeep|Grand Cherokee': 3050, 'Jeep|Wrangler': 5575,
+    'Hyundai|Elantra': 1700, 'Hyundai|Sonata': 975, 'Hyundai|Santa Fe': 2600, 'Hyundai|Tucson': 2500,
+    'Kia|Sorento': 2400, 'Kia|Sportage': 3000, 'Kia|Telluride': 6975,
+    'Volkswagen|Jetta': 1300, 'Volkswagen|Tiguan': 4150,
+    'Subaru|Outback': 1675, 'Subaru|Forester': 1550,
+    'Mazda|CX-5': 2900, 'Mazda|Mazda3': 2700,
+    'Lexus|RX': 4600, 'Acura|MDX': 750,
+    'Mercedes-Benz|C-Class': 2250, 'Mercedes-Benz|E-Class': 1800, 'Mercedes-Benz|GLC': 8100,
+    'Audi|A4': 1300, 'Audi|Q5': 4000, 'Audi|Q7': 4725,
+    'Tesla|Model 3': 7000, 'Tesla|Model Y': 9725,
+    'BMW|X5': 4550, 'BMW|X3': 4300, 'BMW|3 Series': 1250, 'BMW|5 Series': 1800,
+    'Dodge|Durango': 2750, 'Chrysler|Pacifica': 3700, 'Dodge|Charger': 3000,
+    'Mini|Cooper': 1025, 'Volvo|S60': 350, 'Volvo|XC60': 6375, 'Volvo|XC90': 6150
+  },
+  MAKE_MEDIAN: {
+    Toyota: 3000, Ford: 1400, Honda: 2250, Chevrolet: 1600, Nissan: 1300, Hyundai: 1950,
+    Kia: 2000, Jeep: 2025, Subaru: 1550, Dodge: 1000, GMC: 2600, 'Volkswagen': 1650,
+    BMW: 3500, Mazda: 2200, 'Mercedes-Benz': 3600, Lexus: 3700, Ram: 4550, Chrysler: 875,
+    Buick: 900, Audi: 3450, Acura: 1600, Tesla: 9213, Cadillac: 1550, Infiniti: 1450, Mitsubishi: 1950
+  },
+  YEAR_FACTOR_PTS: [[1997, 0.16], [2000, 0.18], [2003, 0.20], [2006, 0.26], [2009, 0.38], [2012, 0.52], [2014, 0.85], [2016, 1.05], [2018, 1.55], [2020, 2.0], [2022, 2.9], [2024, 3.6], [2026, 4.3]],
+  YEAR_BASE_PTS: [[1997, 300], [2000, 320], [2003, 350], [2005, 365], [2007, 390], [2009, 425], [2011, 500], [2013, 575], [2015, 950], [2016, 1150], [2018, 2100], [2019, 3000], [2021, 4300], [2023, 5800], [2026, 7600]],
+  PREMIUM: ['BMW', 'Mercedes-Benz', 'Audi', 'Acura', 'Infiniti', 'Volvo', 'Lincoln', 'Lexus', 'Cadillac', 'Tesla'],
+  SUV_MODELS: ['RAV4', 'Highlander', '4Runner', 'CR-V', 'Pilot', 'Explorer', 'Escape', 'Equinox', 'Tahoe', 'Rogue', 'Pathfinder', 'X3', 'X5', 'X1', 'GLC', 'GLE', 'Q5', 'Q7', 'Tucson', 'Santa Fe', 'Sorento', 'Sportage', 'Telluride', 'Wrangler', 'Cherokee', 'Grand Cherokee', 'Compass', 'Acadia', 'Terrain', 'Yukon', 'Outback', 'Forester', 'CX-5', 'CX-9', 'RX', 'NX', 'GX', 'MDX', 'RDX', 'QX60', 'QX50', 'QX80', 'Durango', 'Escalade', 'XT5', 'XC60', 'XC90', 'XC40', 'Outlander', 'Eclipse Cross', 'Model Y', 'Model X', 'Range Rover', 'Discovery', 'Defender', 'Cayenne', 'Macan', 'Tiguan', 'Encore', 'Enclave'],
+  TRUCK_MODELS: ['Tacoma', 'Tundra', 'F-150', 'Silverado', 'Frontier', 'Titan', 'Sierra', '1500', '2500', '3500', 'Gladiator'],
+  VAN_MODELS: ['Sienna', 'Odyssey', 'Pacifica', 'Town & Country', 'Grand Caravan'],
+  MODELS_BY_MAKE: {
+    Toyota: ['Camry', 'Corolla', 'RAV4', 'Highlander', 'Tacoma', 'Tundra', 'Prius', '4Runner', 'Sienna', 'Other'],
+    Honda: ['Civic', 'Accord', 'CR-V', 'Pilot', 'Odyssey', 'Other'],
+    Ford: ['F-150', 'Explorer', 'Escape', 'Mustang', 'Focus', 'Fusion', 'Other'],
+    Chevrolet: ['Silverado', 'Malibu', 'Equinox', 'Tahoe', 'Cruze', 'Camaro', 'Other'],
+    Nissan: ['Altima', 'Rogue', 'Sentra', 'Pathfinder', 'Frontier', 'Titan', 'Other'],
+    BMW: ['3 Series', '5 Series', 'X3', 'X5', 'X1', 'Other'],
+    'Mercedes-Benz': ['C-Class', 'E-Class', 'GLC', 'GLE', 'Other'],
+    Audi: ['A3', 'A4', 'A6', 'Q5', 'Q7', 'Other'],
+    Hyundai: ['Elantra', 'Sonata', 'Tucson', 'Santa Fe', 'Other'],
+    Kia: ['Sorento', 'Sportage', 'Forte', 'Telluride', 'K5', 'Other'],
+    Jeep: ['Wrangler', 'Cherokee', 'Grand Cherokee', 'Compass', 'Gladiator', 'Other'],
+    Ram: ['1500', '2500', '3500', 'Other'],
+    GMC: ['Sierra', 'Acadia', 'Terrain', 'Yukon', 'Other'],
+    Subaru: ['Outback', 'Forester', 'Impreza', 'WRX', 'Other'],
+    Mazda: ['Mazda3', 'CX-5', 'CX-9', 'Other'],
+    Lexus: ['RX', 'ES', 'IS', 'NX', 'GX', 'Other'],
+    Acura: ['MDX', 'TLX', 'RDX', 'Other'],
+    Infiniti: ['Q50', 'QX60', 'QX50', 'QX80', 'Other'],
+    Chrysler: ['300', 'Pacifica', 'Town & Country', 'Other'],
+    Dodge: ['Charger', 'Challenger', 'Durango', 'Grand Caravan', 'Other'],
+    Buick: ['Encore', 'Enclave', 'LaCrosse', 'Other'],
+    Cadillac: ['Escalade', 'XT5', 'CTS', 'Other'],
+    Volvo: ['S60', 'XC60', 'XC90', 'XC40', 'Other'],
+    Mitsubishi: ['Outlander', 'Eclipse Cross', 'Mirage', 'Other'],
+    Tesla: ['Model 3', 'Model Y', 'Model S', 'Model X', 'Other'],
+    'Land Rover': ['Range Rover', 'Discovery', 'Defender', 'Other'],
+    Porsche: ['Cayenne', 'Macan', 'Panamera', '911', 'Other'],
+    Mini: ['Cooper', 'Other'],
+    Fiat: ['500', '500X', 'Other'],
+    Volkswagen: ['Jetta', 'Passat', 'Tiguan', 'Other'],
+    Pontiac: ['G6', 'Other'],
+    Saturn: ['Other'], Scion: ['Other'], Genesis: ['Other'], 'Alfa Romeo': ['Other'], Jaguar: ['Other'],
+    Other: ['Other']
+  }
+};
+function estInterp(pts, x) {
+  if (x <= pts[0][0]) { return pts[0][1]; }
+  for (var i = 1; i < pts.length; i++) {
+    if (x <= pts[i][0]) {
+      var p0 = pts[i - 1], p1 = pts[i];
+      return p0[1] + (p1[1] - p0[1]) * (x - p0[0]) / (p1[0] - p0[0]);
+    }
+  }
+  return pts[pts.length - 1][1];
+}
+function estMileageBand(mileage) {
+  if (mileage == null || isNaN(mileage)) { return null; }
+  if (mileage < 50000) { return 0; }
+  if (mileage < 100000) { return 1; }
+  if (mileage <= 150000) { return 2; }
+  return 3;
+}
+function estYearBandIdx(year) {
+  if (year <= 2006) { return 0; }
+  if (year <= 2012) { return 1; }
+  if (year <= 2016) { return 2; }
+  if (year <= 2020) { return 3; }
+  return 4;
+}
+function estYearBandRange(year) {
+  return [[2000, 2006], [2007, 2012], [2013, 2016], [2017, 2020], [2021, 2026]][estYearBandIdx(year)];
+}
+function estTypeForModel(model) {
+  if (EST.TRUCK_MODELS.indexOf(model) >= 0) { return 'truck'; }
+  if (EST.VAN_MODELS.indexOf(model) >= 0) { return 'van'; }
+  if (EST.SUV_MODELS.indexOf(model) >= 0) { return 'suv'; }
+  return 'sedan';
+}
+// Pure pricing function. Input: {year, make, model, type, mileage, condition, running, title}
+// Returns {price, low, floored, basis, anchor}.
+function computeQuote(inp) {
+  var year = parseInt(inp.year, 10) || 0;
+  var make = inp.make || 'Other';
+  var model = (inp.model || 'Other').split('/')[0].trim();
+  var type = inp.type || estTypeForModel(model);
+  var mileage = (inp.mileage === '' || inp.mileage == null) ? null : parseInt(inp.mileage, 10);
+  var band = estMileageBand(mileage);
+  var condF = EST.COND[inp.condition] || 1.0;
+  var runF = EST.RUN[inp.running] || 1.0;
+  var titleF;
+  if (inp.title === 'notitle') { titleF = 0.65; }
+  else if (inp.title === 'salvage') { titleF = 1.0; }
+  else { titleF = (year >= 2015) ? 1.25 : 1.0; }
+  var anchor = null, basis = 'Broad estimate';
+  // Layer 1: exact researched entry.
+  var ex = EST.EXACT[year + '|' + make + '|' + model];
+  if (ex) {
+    if (inp.title === 'clean' && ex.titleClean) { titleF = ex.titleClean; }
+    anchor = (band != null && ex.bands[band] != null) ? ex.bands[band] : ex.overall;
+    basis = 'Researched price for this exact car';
+  } else {
+    // Relative mileage factor for layers 2-4.
+    var expectedBand = (year >= 2021) ? 1 : (year >= 2013) ? 2 : 3;
+    var relMileage = 1;
+    if (band != null) {
+      relMileage = Math.max(0.6, Math.min(1.5, EST.BAND_MULT[band] / EST.BAND_MULT[expectedBand]));
+    }
+    // Layer 2: model year-band range.
+    var mb = EST.MODEL_BANDS[make + '|' + model];
+    if (mb) {
+      var cell = mb[estYearBandIdx(year)];
+      if (cell) {
+        var yr = estYearBandRange(year);
+        var pos = Math.max(0, Math.min(1, (year - yr[0]) / Math.max(1, (yr[1] - yr[0]))));
+        // A single-value cell is a true band median (already reflects that
+        // band's typical mileage), so no relative-mileage adjustment on it.
+        var rel = (cell[0] === cell[1]) ? 1 : relMileage;
+        anchor = (cell[0] + (cell[1] - cell[0]) * pos) * rel;
+        basis = 'Model data for this year group';
+      }
+    }
+    // Layer 3: model typical x year factor.
+    if (anchor == null) {
+      var typ = EST.MODEL_TYPICAL[make + '|' + model];
+      if (typ != null) {
+        anchor = typ * estInterp(EST.YEAR_FACTOR_PTS, year) * relMileage;
+        basis = 'Model average, adjusted for year';
+      }
+    }
+    // Layer 4: make median x year factor.
+    if (anchor == null) {
+      var mm = EST.MAKE_MEDIAN[make];
+      if (mm != null) {
+        anchor = mm * estInterp(EST.YEAR_FACTOR_PTS, year) * relMileage;
+        basis = 'Make-level estimate';
+      }
+    }
+    // Layer 5: generic year curve.
+    if (anchor == null) {
+      var bodyMult = type === 'suv' ? 1.15 : type === 'truck' ? 1.3 : type === 'van' ? 1.05 : 1;
+      var prem = EST.PREMIUM.indexOf(make) >= 0 ? 1.15 : 1;
+      anchor = estInterp(EST.YEAR_BASE_PTS, year) * (band != null ? EST.BAND_MULT[band] : 1) * prem * bodyMult;
+      basis = 'Broad estimate';
+    }
+  }
+  var floor = EST.FLOOR[type] || 400;
+  var raw = anchor * condF * runF * titleF * 0.5;
+  var price = Math.max(floor, Math.round(raw));
+  var floored = price === floor && raw < floor;
+  var low = floored ? floor : Math.max(floor, Math.round(price * 0.9));
+  return { price: price, low: low, floored: floored, basis: basis, anchor: anchor };
+}
+if (typeof window !== 'undefined') { window.MoPullQuote = { compute: computeQuote, EST: EST }; }
+
 document.addEventListener('DOMContentLoaded', function () {
   // Installable web app: register the service worker + show an "Add to Home Screen" button when the phone offers it.
   if ('serviceWorker' in navigator) {
@@ -41,6 +280,115 @@ document.addEventListener('DOMContentLoaded', function () {
       a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
     });
   }
+  // --- Instant offer calculator (buy.html only) ---
+  (function () {
+    var qForm = document.getElementById('quoteForm');
+    if (!qForm) { return; }
+    var qYear = document.getElementById('q-year');
+    var qMake = document.getElementById('q-make');
+    var qModel = document.getElementById('q-model');
+    var qType = document.getElementById('q-type');
+    var qMileage = document.getElementById('q-mileage');
+    var qZip = document.getElementById('q-zip');
+    var qCond = document.getElementById('q-condition');
+    var qRun = document.getElementById('q-running');
+    var qTitle = document.getElementById('q-title');
+    var qParts = document.getElementById('q-original-parts');
+    var qPhone = document.getElementById('q-phone');
+    var qName = document.getElementById('q-name');
+    var qMsg = document.getElementById('quoteMsg');
+    var qResult = document.getElementById('quoteResult');
+    var qPrice = document.getElementById('quotePrice');
+    var qBreak = document.getElementById('quoteBreakdown');
+    var qBasis = document.getElementById('quoteBasis');
+    var years = [];
+    for (var y = 2027; y >= 1995; y--) { years.push(y); }
+    qYear.innerHTML = '<option value="">Select year</option>' + years.map(function (yy) { return '<option>' + yy + '</option>'; }).join('');
+    qMake.innerHTML = '<option value="">Select make</option>' + Object.keys(EST.MODELS_BY_MAKE).map(function (m) { return '<option>' + m + '</option>'; }).join('');
+    function fillModels() {
+      var models = EST.MODELS_BY_MAKE[qMake.value] || ['Other'];
+      qModel.innerHTML = '<option value="">Select model</option>' + models.map(function (m) { return '<option>' + m + '</option>'; }).join('');
+      if (qType) { qType.value = 'sedan'; }
+    }
+    qMake.addEventListener('change', fillModels);
+    qModel.addEventListener('change', function () {
+      if (qType && qModel.value) { qType.value = estTypeForModel(qModel.value); }
+    });
+    function fmt(n) { return '$' + n.toLocaleString('en-US'); }
+    qForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var phoneDigits = (qPhone.value || '').replace(/\D/g, '');
+      if (phoneDigits.length < 7) {
+        if (qMsg) { qMsg.textContent = 'Enter your phone number to see your instant quote — we call or text you with the offer.'; qMsg.style.color = '#ff2d2d'; }
+        qPhone.focus();
+        return;
+      }
+      if (!qYear.value || !qMake.value || !qModel.value) {
+        if (qMsg) { qMsg.textContent = 'Pick the year, make and model first.'; qMsg.style.color = '#ff2d2d'; }
+        return;
+      }
+      var partsAnswer = !qParts ? 'Not answered' : (qParts.checked ? 'Yes' : 'No');
+      var res = computeQuote({
+        year: qYear.value, make: qMake.value, model: qModel.value, type: qType.value,
+        mileage: qMileage.value, condition: qCond.value, running: qRun.value, title: qTitle.value
+      });
+      var carLabel = qYear.value + ' ' + qMake.value + ' ' + qModel.value;
+      window._mopullQuote = {
+        price: res.price, car: carLabel, year: qYear.value, make: qMake.value, model: qModel.value,
+        type: qType.value, mileage: qMileage.value, condition: qCond.value, running: qRun.value,
+        title: qTitle.value, zip: qZip.value, phone: qPhone.value, name: qName.value || '',
+        originalParts: partsAnswer, basis: res.basis, floored: res.floored
+      };
+      if (qMsg) { qMsg.textContent = ''; }
+      if (qPrice) { qPrice.textContent = res.floored ? fmt(res.price) + ' — minimum payout' : fmt(res.price); }
+      if (qBreak) {
+        var runLabel = qRun.value === 'runs' ? 'Runs & drives' : qRun.value === 'starts' ? 'Starts, won\'t drive' : 'Doesn\'t run';
+        var titleLabel = qTitle.value === 'clean' ? 'Clean title' : qTitle.value === 'salvage' ? 'Salvage / Rebuilt title' : 'No title';
+        qBreak.innerHTML = [
+          ['Car', carLabel], ['Mileage', qMileage.value ? Number(qMileage.value).toLocaleString('en-US') + ' miles' : 'Not given'],
+          ['Condition', qCond.value], ['Running', runLabel], ['Title', titleLabel],
+          ['All original parts installed', partsAnswer],
+          ['Offer', res.floored ? fmt(res.price) + ' (minimum payout for this vehicle type)' : fmt(res.low) + ' – ' + fmt(res.price)]
+        ].map(function (row) { return '<li><strong>' + row[0] + ':</strong> ' + row[1] + '</li>'; }).join('');
+      }
+      if (qBasis) { qBasis.textContent = res.basis + '. This is an instant estimate — the final cash offer is confirmed when we call or text you.'; }
+      if (qResult) { qResult.classList.remove('hidden'); }
+      // Copy the quote into the lead form below so sending it is one tap.
+      var leadForm = document.querySelector('form.lead[data-type="Car"]:not(#quoteForm)');
+      if (leadForm) {
+        var leadMake = leadForm.querySelector('#make');
+        if (leadMake) { leadMake.value = Array.prototype.some.call(leadMake.options, function (o) { return o.value === qMake.value; }) ? qMake.value : 'Other'; }
+        var leadYear = leadForm.querySelector('#year');
+        if (leadYear) { leadYear.value = qYear.value; }
+        var leadCond = leadForm.querySelector('#condition');
+        if (leadCond) { leadCond.value = qCond.value; }
+        var leadMileage = leadForm.querySelector('#mileage');
+        if (leadMileage) { leadMileage.value = qMileage.value; }
+        var leadTitle = leadForm.querySelector('#title');
+        if (leadTitle) { leadTitle.value = qTitle.value === 'clean' ? 'Have title' : qTitle.value === 'salvage' ? 'Have title' : 'No title'; }
+        var leadZip = leadForm.querySelector('#zip');
+        if (leadZip) { leadZip.value = qZip.value; }
+        var leadPhone = leadForm.querySelector('#phone');
+        if (leadPhone) { leadPhone.value = qPhone.value; }
+        var leadName = leadForm.querySelector('#name');
+        if (leadName) { leadName.value = qName.value; }
+        var leadModel = document.getElementById('leadModel');
+        if (leadModel) { leadModel.value = qModel.value; }
+        var leadType = document.getElementById('leadVehicleType');
+        if (leadType) { leadType.value = qType.value; }
+        var leadOffer = document.getElementById('leadInstantOffer');
+        if (leadOffer) { leadOffer.value = String(res.price); }
+      }
+    });
+    var sendBtn = document.getElementById('quoteSendBtn');
+    if (sendBtn) {
+      sendBtn.addEventListener('click', function () {
+        var leadForm = document.querySelector('form.lead[data-type="Car"]:not(#quoteForm)');
+        if (leadForm) { leadForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    }
+  })();
+
   // Make -> Model dropdowns: picking a make fills the model list.
   var MODELS = {
     'Toyota': ['Camry', 'Corolla', 'RAV4', 'Highlander', 'Tacoma', 'Tundra', 'Other'],
@@ -113,7 +461,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Forms: save the lead AND its photos to the sheet in the background
   // when wired up; otherwise just confirm — never mention the sheet
   // to the visitor.
-  document.querySelectorAll('form.lead').forEach(function (form) {
+  document.querySelectorAll('form.lead:not(#quoteForm)').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('.form-msg');
@@ -179,6 +527,18 @@ document.addEventListener('DOMContentLoaded', function () {
         ['zip', 'pickup_zip', 'dropoff_zip'].forEach(function (k) {
           if (data[k]) { data[k] = "'" + String(data[k]); }
         });
+        // Name is optional on the We Buy Cars page; phone is the required contact.
+        if (!data.name) { data.name = 'Not provided'; }
+        // Instant offer: if a quote was shown, put the price and the
+        // original-parts answer in NOTES (via the message field).
+        var quote = window._mopullQuote;
+        if (quote && quote.price) {
+          var quoteNote = 'Instant offer quoted: $' + Number(quote.price).toLocaleString('en-US') +
+            '. All original parts installed: ' + (quote.originalParts || 'Not answered') + '.';
+          data.message = data.message ? data.message + ' ' + quoteNote : quoteNote;
+          if (quote.model && !data.model) { data.model = quote.model; }
+          if (quote.type && !data.vehicle_type) { data.vehicle_type = quote.type; }
+        }
         if (skipped > 0) {
           data.photo_filenames += (data.photo_filenames ? '; ' : '') + skipped + ' photo(s) skipped (too large / too many — max ' + MAX_PHOTOS + ' photos)';
         }
