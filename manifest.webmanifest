@@ -1,0 +1,29 @@
+{
+  "background_color": "#0a0f1e",
+  "description": "NJ auto parts, repairs, cash for cars, towing, auto body and scrap metal. Call or text 732-874-3443.",
+  "display": "standalone",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "icon-192.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "sizes": "512x512",
+      "src": "icon-512.jpg",
+      "type": "image/jpeg"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.jpg",
+      "type": "image/jpeg"
+    }
+  ],
+  "name": "MoPull Auto \u2014 We Buy Any Car",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "MoPull",
+  "start_url": "index.html",
+  "theme_color": "#0a0f1e"
+}

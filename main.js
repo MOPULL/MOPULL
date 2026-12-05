@@ -1,7 +1,7 @@
 // MoPull Auto — lead form wiring (see README.md, internal only).
 // Paste the Apps Script Web App URL below to start saving leads AND photos.
 // Visitors never see where leads go: forms just show a thank-you message.
-const SHEET_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbw0EkSo_QzC0YukRPEQ_qjjhbGORjZ5sQx8ZbPqiGAQpzvWHnTk3waOLMTEaupHHu23bg/exec';
 
 // Photos: at most 6 per form, compressed in the browser before sending.
 const MAX_PHOTOS = 6;
@@ -10,6 +10,25 @@ const PHOTO_QUALITY = 0.8;   // JPEG quality
 const MAX_TOTAL_BYTES = 9 * 1024 * 1024; // ~9 MB of base64 data per form
 
 document.addEventListener('DOMContentLoaded', function () {
+  // Installable web app: register the service worker + show an "Add to Home Screen" button when the phone offers it.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    var bar = document.createElement('div');
+    bar.id = 'installBar';
+    bar.innerHTML = '<span>Get the MoPull app on your phone — tap to install.</span> <button type="button" id="installBtn">Install App</button> <button type="button" id="installDismiss" aria-label="Dismiss">&times;</button>';
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:70px;z-index:999;background:#0a0f1e;color:#fff;border:1px solid #00e5ff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.5);font-size:15px';
+    document.body.appendChild(bar);
+    document.getElementById('installBtn').addEventListener('click', function () {
+      bar.remove();
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+    });
+    document.getElementById('installDismiss').addEventListener('click', function () { bar.remove(); });
+  });
   // Working header menu button
   var btn = document.getElementById('menuBtn');
   var nav = document.getElementById('mainNav');
