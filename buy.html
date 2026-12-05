@@ -217,75 +217,46 @@
 
 <section class="card" id="instantQuote">
   <h2 style="margin-top:0">Get Your Instant Offer</h2>
-  <p>Enter your car and your phone number or email address and see your cash offer right away. A phone number or email address is required to get a quote — we call or text you with the offer. Your name is optional.</p>
-  <form class="lead" id="quoteForm" data-type="Car" novalidate>
+  <p>Scan your VIN or enter your car below — one form, one tap, and your cash offer appears right here. No second form, no extra steps.</p>
+  <form class="lead" id="sellForm" data-type="Car" novalidate>
+    <label for="vin">VIN (Vehicle Identification Number)</label>
+    <div class="vin-row">
+      <input id="vin" name="vin" type="text" placeholder="17-character VIN — or scan it" maxlength="17" autocomplete="off" style="text-transform:uppercase">
+      <button class="vin-scan" type="button" id="vinScanBtn" aria-label="Scan VIN with camera">&#128247; Scan VIN</button>
+      <input id="vinPhoto" type="file" accept="image/*" capture="environment" class="hidden" aria-hidden="true" tabindex="-1">
+    </div>
+    <p class="form-hint" id="vinMsg">Tap <strong>Scan VIN</strong> and point your camera at the VIN plate or sticker — we read it and fill in your car for you. No camera? Just type the VIN, or skip it and pick your car below.</p>
     <div class="form-row">
       <div><label for="q-year">Year</label><select id="q-year" required><option value="">Select year</option></select></div>
       <div><label for="q-make">Make</label><select id="q-make" required><option value="">Select make</option></select></div>
     </div>
     <div class="form-row">
       <div><label for="q-model">Model</label><select id="q-model" required><option value="">Select model</option></select></div>
-      <div><label for="q-type">Vehicle type</label><select id="q-type"><option value="sedan">Sedan / Car</option><option value="suv">SUV / Van</option><option value="truck">Pickup Truck</option></select></div>
+      <div><label for="q-zip">ZIP code</label><input id="q-zip" type="text" inputmode="numeric" placeholder="ZIP code" value="07102" required></div>
     </div>
     <div class="form-row">
-      <div><label for="q-mileage">Mileage</label><input id="q-mileage" type="number" min="0" placeholder="e.g. 120000"></div>
-      <div><label for="q-zip">ZIP code</label><input id="q-zip" type="text" inputmode="numeric" placeholder="ZIP code" value="07102"></div>
+      <div><label for="q-phone">Phone</label><input id="q-phone" type="tel" placeholder="Your phone number"></div>
+      <div><label for="q-email">Email</label><input id="q-email" type="email" placeholder="you@example.com"></div>
     </div>
-    <div class="form-row">
-      <div><label for="q-condition">Condition</label><select id="q-condition"><option>Excellent</option><option selected>Good</option><option>Fair</option><option>Poor</option><option>Not Running</option></select></div>
-      <div><label for="q-running">Does it run?</label><select id="q-running"><option value="runs">Runs &amp; drives</option><option value="starts">Starts, won't drive</option><option value="norr">Doesn't run</option></select></div>
-    </div>
-    <label for="q-title">Title status</label><select id="q-title"><option value="clean">Clean title</option><option value="salvage">Salvage / Rebuilt title</option><option value="notitle">No title</option></select>
-    <label class="check-label"><input type="checkbox" id="q-original-parts"> Does the car have all the original parts installed?</label>
-    <div class="form-row">
-      <div><label for="q-phone">Phone or Email — at least one required</label><input id="q-phone" type="tel" placeholder="Your phone number"></div>
-      <div><label for="q-email">Email address</label><input id="q-email" type="email" placeholder="you@example.com"></div>
-    </div>
-    <label for="q-name">Your name (optional)</label><input id="q-name" type="text" placeholder="Your name (optional)">
+    <p class="form-hint">Phone <strong>or</strong> email — at least one, so we can reach you with your offer.</p>
     <button class="submit" type="submit">Get My Instant Offer &rarr;</button>
     <p class="form-msg" id="quoteMsg"></p>
+    <div id="quoteResult" class="quote-result hidden" aria-live="polite">
+      <p class="quote-label">Your instant offer</p>
+      <p class="quote-price" id="quotePrice"></p>
+      <p id="quoteCar"></p>
+      <p>We&apos;ve got your details and sent this offer to MoPull — we&apos;ll call or text you back fast to lock it in and schedule free pickup, 24/7.</p>
+      <p>Call or text <a href="tel:+17328743443">732-874-3443</a></p>
+    </div>
   </form>
-  <div id="quoteResult" class="quote-result hidden" aria-live="polite">
-    <p class="quote-label">Your instant offer</p>
-    <p class="quote-price" id="quotePrice"></p>
-    <ul class="quote-breakdown" id="quoteBreakdown"></ul>
-    <p id="quoteBasis" class="form-hint"></p>
-    <p>To lock in this offer, fill in the form below and send it — your details and this quote go straight to us. Or call or text <a href="tel:+17328743443">732-874-3443</a>.</p>
-    <button class="submit" type="button" id="quoteSendBtn">Send This Offer Request &darr;</button>
-  </div>
 </section>
 
 <h3>What happens next</h3>
 <ol>
-  <li>Send the form below (or call or text <a href="tel:+17328743443">732-874-3443</a>).</li>
-  <li>We call or text you back with your cash offer.</li>
+  <li>One tap — your offer appears above and your details go straight to us.</li>
+  <li>We call or text you back to confirm the offer.</li>
   <li>We schedule pickup — 24/7 — and pay you cash on the spot.</li>
 </ol>
-<form class="lead" data-type="Car">
-  <input type="hidden" id="leadModel" name="model" value="">
-  <input type="hidden" id="leadVehicleType" name="vehicle_type" value="">
-  <input type="hidden" id="leadInstantOffer" name="instant_offer" value="">
-  <label for="make">Make</label><select id="make" name="make" required><option value="">Select make</option><option>Toyota</option><option>Honda</option><option>Ford</option><option>Chevrolet</option><option>Nissan</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Hyundai</option><option>Kia</option><option>Jeep</option><option>Other</option></select>
-  <label for="year">Year</label><select id="year" name="year" required><option value="">Select year</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option></select>
-  <label for="condition">Condition</label><select id="condition" name="condition" required><option value="">Select condition</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option><option>Not Running</option><option>No Title</option></select>
-  <label for="mileage">Mileage</label><input id="mileage" name="mileage" type="number" min="0" placeholder="e.g. 120000">
-  <label for="vin">VIN (optional)</label><input id="vin" name="vin" type="text" placeholder="Optional">
-  <label for="title">Title status</label><select id="title" name="title"><option>Have title</option><option>No title</option><option>Lost title</option><option>Not sure</option></select>
-  <label for="name">Your name (optional)</label><input id="name" name="name" type="text" placeholder="Your name (optional)">
-  <label for="phone">Phone or Email — at least one required</label><input id="phone" name="phone" type="tel" placeholder="Your phone number">
-  <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com">
-  <label for="pickup">Pickup address</label><input id="pickup" name="pickup_address" type="text" required placeholder="Street address, town, NJ">
-  <label for="zip">ZIP code</label><input id="zip" name="zip" type="text" inputmode="numeric" placeholder="ZIP code">
-  <label for="message">Anything else? (damage, missing parts, etc.)</label><textarea id="message" name="message" rows="3"></textarea>
-  <span class="photo-label">Add photos of your car — they are sent with this form and help us give you a faster, better offer</span>
-  <label for="photo-camera">Take a photo with your camera</label>
-  <input id="photo-camera" name="photo_camera" type="file" accept="image/*" capture="environment">
-  <label for="photo-gallery">Or upload from your gallery</label>
-  <input id="photo-gallery" name="photo_gallery" type="file" accept="image/*" multiple>
-  <p class="form-hint">Photos are shrunk automatically before sending (max 6 photos) so the form stays fast. You can also text photos to <a href="tel:+17328743443">732-874-3443</a>.</p>
-  <button class="submit" type="submit">Get My Offer &rarr;</button>
-  <p class="form-msg"></p>
-</form>
 <p>Prefer to talk? Call or text <a href="tel:+17328743443">732-874-3443</a> — we're online 24/7. Pickup is available 24/7.</p>
 
 </main>

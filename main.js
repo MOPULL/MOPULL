@@ -248,6 +248,37 @@ function computeQuote(inp) {
 }
 if (typeof window !== 'undefined') { window.MoPullQuote = { compute: computeQuote, EST: EST }; }
 
+// --- VIN decode: 10th char = model year; WMI (first 3) = make; VDS = model where known ---
+var VIN_YEAR = {A:2010,B:2011,C:2012,D:2013,E:2014,F:2015,G:2016,H:2017,J:2018,K:2019,L:2020,M:2021,N:2022,P:2023,R:2024,S:2025,T:2026,V:2027,'1':2001,'2':2002,'3':2003,'4':2004,'5':2005,'6':2006,'7':2007,'8':2008,'9':2009};
+var VIN_MAKE = {'1HG':'Honda','2HG':'Honda','19X':'Honda','JHM':'Honda','1N4':'Nissan','JN1':'Nissan','JN8':'Nissan','JT2':'Toyota','JT3':'Toyota','JTD':'Toyota','JTK':'Toyota','2T1':'Toyota','4T1':'Toyota','5TD':'Toyota','1G1':'Chevrolet','1GC':'Chevrolet','3GC':'Chevrolet','1FT':'Ford','1FM':'Ford','1FA':'Ford','WBA':'BMW','WBS':'BMW','WAU':'Audi','WA1':'Audi','WVW':'Volkswagen','1VW':'Volkswagen','3VW':'Volkswagen','1C4':'Jeep','1J4':'Jeep','1C6':'Ram','3C6':'Ram','2HK':'Honda','KMH':'Hyundai','KNA':'Kia','KND':'Kia','JF1':'Subaru','JF2':'Subaru','JM1':'Mazda','JM3':'Mazda','JKL':'Lexus','JTH':'Lexus','JTJ':'Lexus','JH4':'Acura','WDD':'Mercedes-Benz','WDC':'Mercedes-Benz','WD4':'Mercedes-Benz','YV1':'Volvo','5YJ':'Tesla','1G6':'Cadillac','1G4':'Buick','SAL':'Land Rover','WP0':'Porsche','WMW':'Mini','1C3':'Chrysler','2C3':'Chrysler','1B3':'Dodge','2B3':'Dodge','1B7':'Dodge','1C8':'Chrysler','1J8':'Jeep'};
+var VIN_MODEL = [
+  [/^1HGCR2/, 'Accord'], [/^1HGFA1/, 'Civic'], [/^2HGFA1/, 'Civic'], [/^JHMZF1/, 'CR-Z'],
+  [/^JT3HN86/, '4Runner'], [/^1N4AB7/, 'Sentra'], [/^1N4AL/, 'Altima'], [/^JN1BV7/, 'Altima'],
+  [/^1C4RJFB/, 'Grand Cherokee'], [/^1C4RJF/, 'Grand Cherokee'], [/^1C4RJH/, 'Grand Cherokee'],
+  [/^1VWBT7/, 'Passat'], [/^1VWAT7/, 'Passat'], [/^3VW/, 'Jetta'],
+  [/^1G1ZE5/, 'Malibu'], [/^1G1ZB5/, 'Cruze'], [/^1FTFW1/, 'F-150'], [/^1FTEW1/, 'F-150'],
+  [/^JTDBR3/, 'Corolla'], [/^2T1BUR/, 'Corolla'], [/^4T1BF1/, 'Camry'], [/^JTMBF/, 'RAV4'],
+  [/^5TD/, 'Highlander'], [/^KMHD/, 'Elantra'], [/^KMHL/, 'Sonata'], [/^5XYK/, 'Sorento']
+];
+function decodeVin(raw) {
+  var vin = (raw || '').toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '');
+  if (vin.length !== 17) { return null; }
+  var year = VIN_YEAR[vin.charAt(9)] || null;
+  var make = VIN_MAKE[vin.slice(0, 3)] || null;
+  var model = null;
+  for (var i = 0; i < VIN_MODEL.length; i++) {
+    if (VIN_MODEL[i][0].test(vin)) { model = VIN_MODEL[i][1]; break; }
+  }
+  return { vin: vin, year: year, make: make, model: model };
+}
+function extractVin(text) {
+  var m = (text || '').toUpperCase().replace(/[OQ]/g, '0').replace(/I/g, '1').match(/[A-HJ-NPR-Z0-9]{17}/g);
+  if (!m) { return null; }
+  for (var i = 0; i < m.length; i++) { if (decodeVin(m[i]) && decodeVin(m[i]).year) { return m[i]; } }
+  return m[0];
+}
+if (typeof window !== 'undefined') { window.MoPullVin = { decode: decodeVin, extract: extractVin }; }
+
 document.addEventListener('DOMContentLoaded', function () {
   // Contact rule for every form: a phone number OR an email address
   // must be given — at least one, not both, not neither.
@@ -288,115 +319,144 @@ document.addEventListener('DOMContentLoaded', function () {
       a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
     });
   }
-  // --- Instant offer calculator (buy.html only) ---
+
+  // --- Single-step sell form (buy.html): one submit = instant offer + lead to sheet ---
   (function () {
-    var qForm = document.getElementById('quoteForm');
-    if (!qForm) { return; }
+    var form = document.getElementById('sellForm');
+    if (!form) { return; }
+    var vinEl = document.getElementById('vin');
+    var vinMsg = document.getElementById('vinMsg');
+    var scanBtn = document.getElementById('vinScanBtn');
+    var vinPhoto = document.getElementById('vinPhoto');
     var qYear = document.getElementById('q-year');
     var qMake = document.getElementById('q-make');
     var qModel = document.getElementById('q-model');
-    var qType = document.getElementById('q-type');
-    var qMileage = document.getElementById('q-mileage');
     var qZip = document.getElementById('q-zip');
-    var qCond = document.getElementById('q-condition');
-    var qRun = document.getElementById('q-running');
-    var qTitle = document.getElementById('q-title');
-    var qParts = document.getElementById('q-original-parts');
     var qPhone = document.getElementById('q-phone');
     var qEmail = document.getElementById('q-email');
-    var qName = document.getElementById('q-name');
     var qMsg = document.getElementById('quoteMsg');
     var qResult = document.getElementById('quoteResult');
     var qPrice = document.getElementById('quotePrice');
-    var qBreak = document.getElementById('quoteBreakdown');
-    var qBasis = document.getElementById('quoteBasis');
+    var qCar = document.getElementById('quoteCar');
     var years = [];
     for (var y = 2027; y >= 1995; y--) { years.push(y); }
     qYear.innerHTML = '<option value="">Select year</option>' + years.map(function (yy) { return '<option>' + yy + '</option>'; }).join('');
     qMake.innerHTML = '<option value="">Select make</option>' + Object.keys(EST.MODELS_BY_MAKE).map(function (m) { return '<option>' + m + '</option>'; }).join('');
-    function fillModels() {
+    function fillModels(keep) {
       var models = EST.MODELS_BY_MAKE[qMake.value] || ['Other'];
       qModel.innerHTML = '<option value="">Select model</option>' + models.map(function (m) { return '<option>' + m + '</option>'; }).join('');
-      if (qType) { qType.value = 'sedan'; }
+      if (keep && models.indexOf(keep) >= 0) { qModel.value = keep; }
     }
-    qMake.addEventListener('change', fillModels);
-    qModel.addEventListener('change', function () {
-      if (qType && qModel.value) { qType.value = estTypeForModel(qModel.value); }
-    });
-    function fmt(n) { return '$' + n.toLocaleString('en-US'); }
-    qForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!hasValidContact(qPhone.value, qEmail ? qEmail.value : '')) {
-        if (qMsg) { qMsg.textContent = 'Enter your phone number or email address to see your instant quote — we call or text you with the offer.'; qMsg.style.color = '#ff2d2d'; }
-        qPhone.focus();
-        return;
+    qMake.addEventListener('change', function () { fillModels(); });
+    function applyVin(decoded) {
+      if (!decoded) { return; }
+      if (decoded.year) { qYear.value = String(decoded.year); }
+      if (decoded.make) {
+        qMake.value = decoded.make;
+        fillModels(decoded.model);
+        if (decoded.model) { qModel.value = decoded.model; }
       }
-      if (!qYear.value || !qMake.value || !qModel.value) {
-        if (qMsg) { qMsg.textContent = 'Pick the year, make and model first.'; qMsg.style.color = '#ff2d2d'; }
-        return;
+      if (vinMsg) {
+        var bits = [];
+        if (decoded.year) { bits.push(decoded.year); }
+        if (decoded.make) { bits.push(decoded.make); }
+        if (decoded.model) { bits.push(decoded.model); }
+        vinMsg.textContent = bits.length ? 'VIN read: ' + bits.join(' ') + ' — check it below, then add your ZIP and phone or email.' : 'VIN entered. Pick your year, make and model below.';
+        vinMsg.style.color = '#00e5ff';
       }
-      var partsAnswer = !qParts ? 'Not answered' : (qParts.checked ? 'Yes' : 'No');
-      var res = computeQuote({
-        year: qYear.value, make: qMake.value, model: qModel.value, type: qType.value,
-        mileage: qMileage.value, condition: qCond.value, running: qRun.value, title: qTitle.value
+    }
+    if (vinEl) {
+      vinEl.addEventListener('input', function () {
+        var v = vinEl.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '');
+        vinEl.value = v;
+        if (v.length === 17) { applyVin(decodeVin(v)); }
       });
+    }
+    // VIN camera scan: photo -> client-side OCR (Tesseract.js) -> 17-char VIN -> auto-fill.
+    if (scanBtn && vinPhoto) {
+      scanBtn.addEventListener('click', function () { vinPhoto.click(); });
+      vinPhoto.addEventListener('change', function () {
+        var file = vinPhoto.files && vinPhoto.files[0];
+        if (!file) { return; }
+        scanBtn.disabled = true;
+        scanBtn.textContent = 'Reading VIN…';
+        if (vinMsg) { vinMsg.textContent = 'Reading the VIN from your photo…'; vinMsg.style.color = '#00e5ff'; }
+        function fail(msg) {
+          scanBtn.disabled = false; scanBtn.textContent = '📷 Scan VIN';
+          if (vinMsg) { vinMsg.textContent = msg; vinMsg.style.color = '#ff2d2d'; }
+          vinPhoto.value = '';
+        }
+        function loadTesseract(cb) {
+          if (window.Tesseract) { return cb(); }
+          var s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+          s.onload = function () { cb(); };
+          s.onerror = function () { fail('Couldn\u2019t load the VIN scanner — type the VIN in, or pick your year, make and model below.'); };
+          document.head.appendChild(s);
+        }
+        loadTesseract(function () {
+          window.Tesseract.recognize(file, 'eng', { tessedit_char_whitelist: 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789' })
+            .then(function (res) {
+              var vin = extractVin(res.data && res.data.text);
+              scanBtn.disabled = false; scanBtn.textContent = '📷 Scan VIN';
+              vinPhoto.value = '';
+              if (!vin) { return fail('Couldn\u2019t read the VIN from that photo — try again with the VIN plate in focus, or type the VIN in / pick your car below.'); }
+              vinEl.value = vin;
+              applyVin(decodeVin(vin));
+            })
+            .catch(function () { fail('Couldn\u2019t read the VIN from that photo — try again, or type the VIN in / pick your car below.'); });
+        });
+      });
+    }
+    function fmt(n) { return '$' + n.toLocaleString('en-US'); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      if (!qYear.value || !qMake.value || !qModel.value) {
+        if (qMsg) { qMsg.textContent = 'Pick the year, make and model first — or scan your VIN and we fill them in.'; qMsg.style.color = '#ff2d2d'; }
+        return;
+      }
+      if (!qZip.value || !/^\d{5}$/.test(qZip.value.trim())) {
+        if (qMsg) { qMsg.textContent = 'Enter your 5-digit ZIP code.'; qMsg.style.color = '#ff2d2d'; }
+        qZip.focus(); return;
+      }
+      if (!hasValidContact(qPhone.value, qEmail.value)) {
+        if (qMsg) { qMsg.textContent = 'Enter your phone number or email address to get your offer.'; qMsg.style.color = '#ff2d2d'; }
+        qPhone.focus(); return;
+      }
+      // Pricing uses the existing estimator, unchanged: defaults are the
+      // same as the old form's defaults (Good / runs & drives / clean title,
+      // mileage not given) — the customer only enters year/make/model/ZIP/contact.
+      var type = estTypeForModel(qModel.value);
+      var res = computeQuote({ year: qYear.value, make: qMake.value, model: qModel.value, type: type, mileage: '', condition: 'Good', running: 'runs', title: 'clean' });
       var carLabel = qYear.value + ' ' + qMake.value + ' ' + qModel.value;
-      window._mopullQuote = {
-        price: res.price, car: carLabel, year: qYear.value, make: qMake.value, model: qModel.value,
-        type: qType.value, mileage: qMileage.value, condition: qCond.value, running: qRun.value,
-        title: qTitle.value, zip: qZip.value, phone: qPhone.value, email: qEmail ? qEmail.value : '', name: qName.value || '',
-        originalParts: partsAnswer, basis: res.basis, floored: res.floored
-      };
+      window._mopullQuote = { price: res.price, car: carLabel, year: qYear.value, make: qMake.value, model: qModel.value, type: type, zip: qZip.value, phone: qPhone.value, email: qEmail.value, vin: vinEl ? vinEl.value : '', basis: res.basis, floored: res.floored };
       if (qMsg) { qMsg.textContent = ''; }
       if (qPrice) { qPrice.textContent = res.floored ? fmt(res.price) + ' — minimum payout' : fmt(res.price); }
-      if (qBreak) {
-        var runLabel = qRun.value === 'runs' ? 'Runs & drives' : qRun.value === 'starts' ? 'Starts, won\'t drive' : 'Doesn\'t run';
-        var titleLabel = qTitle.value === 'clean' ? 'Clean title' : qTitle.value === 'salvage' ? 'Salvage / Rebuilt title' : 'No title';
-        qBreak.innerHTML = [
-          ['Car', carLabel], ['Mileage', qMileage.value ? Number(qMileage.value).toLocaleString('en-US') + ' miles' : 'Not given'],
-          ['Condition', qCond.value], ['Running', runLabel], ['Title', titleLabel],
-          ['All original parts installed', partsAnswer],
-          ['Offer', res.floored ? fmt(res.price) + ' (minimum payout for this vehicle type)' : fmt(res.low) + ' – ' + fmt(res.price)]
-        ].map(function (row) { return '<li><strong>' + row[0] + ':</strong> ' + row[1] + '</li>'; }).join('');
+      if (qCar) { qCar.textContent = carLabel + ' • ZIP ' + qZip.value + (vinEl && vinEl.value ? ' • VIN ' + vinEl.value : ''); }
+      if (qResult) { qResult.classList.remove('hidden'); qResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending your offer…'; }
+      // Same lead, same sheet, same time: push to Google Sheets via Apps Script.
+      var data = {
+        type: 'Car', submittedAt: new Date().toISOString(),
+        name: 'Not provided', phone: qPhone.value, email: qEmail.value,
+        make: qMake.value, model: qModel.value, year: qYear.value,
+        vehicle_type: type, zip: "'" + qZip.value, pickup_zip: "'" + qZip.value,
+        condition: 'Good', mileage: '', vin: vinEl ? vinEl.value : '', title: 'Have title', title_status: 'Have title',
+        message: 'Instant offer quoted: $' + Number(res.price).toLocaleString('en-US') + '.' + (vinEl && vinEl.value ? ' VIN: ' + vinEl.value + '.' : ''),
+        photos: [], photo_filenames: ''
+      };
+      if (!SHEET_URL || SHEET_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
+        if (btn) { btn.disabled = false; btn.textContent = 'Get My Instant Offer →'; }
+        return;
       }
-      if (qBasis) { qBasis.textContent = res.basis + '. This is an instant estimate — the final cash offer is confirmed when we call or text you.'; }
-      if (qResult) { qResult.classList.remove('hidden'); }
-      // Copy the quote into the lead form below so sending it is one tap.
-      var leadForm = document.querySelector('form.lead[data-type="Car"]:not(#quoteForm)');
-      if (leadForm) {
-        var leadMake = leadForm.querySelector('#make');
-        if (leadMake) { leadMake.value = Array.prototype.some.call(leadMake.options, function (o) { return o.value === qMake.value; }) ? qMake.value : 'Other'; }
-        var leadYear = leadForm.querySelector('#year');
-        if (leadYear) { leadYear.value = qYear.value; }
-        var leadCond = leadForm.querySelector('#condition');
-        if (leadCond) { leadCond.value = qCond.value; }
-        var leadMileage = leadForm.querySelector('#mileage');
-        if (leadMileage) { leadMileage.value = qMileage.value; }
-        var leadTitle = leadForm.querySelector('#title');
-        if (leadTitle) { leadTitle.value = qTitle.value === 'clean' ? 'Have title' : qTitle.value === 'salvage' ? 'Have title' : 'No title'; }
-        var leadZip = leadForm.querySelector('#zip');
-        if (leadZip) { leadZip.value = qZip.value; }
-        var leadPhone = leadForm.querySelector('#phone');
-        if (leadPhone) { leadPhone.value = qPhone.value; }
-        var leadEmail = leadForm.querySelector('#email');
-        if (leadEmail) { leadEmail.value = qEmail ? qEmail.value : ''; }
-        var leadName = leadForm.querySelector('#name');
-        if (leadName) { leadName.value = qName.value; }
-        var leadModel = document.getElementById('leadModel');
-        if (leadModel) { leadModel.value = qModel.value; }
-        var leadType = document.getElementById('leadVehicleType');
-        if (leadType) { leadType.value = qType.value; }
-        var leadOffer = document.getElementById('leadInstantOffer');
-        if (leadOffer) { leadOffer.value = String(res.price); }
-      }
+      fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+        .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'Get My Instant Offer →'; } })
+        .catch(function () {
+          if (qMsg) { qMsg.textContent = 'Offer shown above — but we couldn\u2019t send your details. Please call or text 732-874-3443.'; qMsg.style.color = '#ff2d2d'; }
+          if (btn) { btn.disabled = false; btn.textContent = 'Get My Instant Offer →'; }
+        });
     });
-    var sendBtn = document.getElementById('quoteSendBtn');
-    if (sendBtn) {
-      sendBtn.addEventListener('click', function () {
-        var leadForm = document.querySelector('form.lead[data-type="Car"]:not(#quoteForm)');
-        if (leadForm) { leadForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      });
-    }
   })();
 
   // Make -> Model dropdowns: picking a make fills the model list.
@@ -471,7 +531,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Forms: save the lead AND its photos to the sheet in the background
   // when wired up; otherwise just confirm — never mention the sheet
   // to the visitor.
-  document.querySelectorAll('form.lead:not(#quoteForm)').forEach(function (form) {
+  document.querySelectorAll('form.lead:not(#quoteForm):not(#sellForm)').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('.form-msg');
