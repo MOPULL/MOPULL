@@ -170,6 +170,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         data.photos = good;
         data.photo_filenames = good.map(function (p) { return p.originalFilename; }).join(', ');
+        // ZIP fix: prefix ZIPs with an apostrophe so Google Sheets stores
+        // them as text and keeps leading zeros (07102, not 7102). Sheets
+        // treats a leading apostrophe as a text marker, so it is not shown
+        // in the cell. The Apps Script receiver writes rows with
+        // appendRow (USER_ENTERED), which would otherwise parse "07102"
+        // as the number 7102.
+        ['zip', 'pickup_zip', 'dropoff_zip'].forEach(function (k) {
+          if (data[k]) { data[k] = "'" + String(data[k]); }
+        });
         if (skipped > 0) {
           data.photo_filenames += (data.photo_filenames ? '; ' : '') + skipped + ' photo(s) skipped (too large / too many — max ' + MAX_PHOTOS + ' photos)';
         }
