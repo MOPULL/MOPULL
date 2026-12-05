@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (msg) { msg.textContent = text; msg.style.color = color || '#00e5ff'; }
       }
       function done() {
-        show('Thanks! We got your request and will call or text you back fast at 732-874-3443.');
+        show(form.dataset.successMsg || 'Thanks! We got your request and will call or text you back fast at 732-874-3443.');
         form.reset();
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
       }

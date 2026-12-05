@@ -197,7 +197,7 @@
 }
 </script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a0f1e">
+<meta name="theme-color" content="#eef4fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MoPull">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -213,16 +213,17 @@
 <main>
 
 <section class="page-hero"><h1>Auto Parts</h1><p>Your part. In stock. Delivered today.</p><p><a class="callbtn" href="tel:+17328743443">Call or text 732-874-3443</a></p></section>
-<label for="partSearch"><strong>Search parts</strong> — type a make, model, year or part name:</label>
-<input class="searchbox" id="partSearch" type="search" placeholder="e.g. Camry bumper, Honda headlight, F-150…">
-<table class="parts" id="partsTable">
-<thead><tr><th>Fitment</th><th>Part</th><th>Price</th><th>Condition</th><th>Notes</th></tr></thead>
-<tbody><tr><td>Toyota Camry 2018–2022</td><td>Front bumper</td><td>$180</td><td>Used — Like New</td><td>Fits Camry 2018–2022</td></tr><tr><td>Honda Civic 2016–2021</td><td>Headlight (left)</td><td>$120</td><td>Used — Good</td><td>Fits Civic 2016–2021</td></tr><tr><td>Ford F-150 2015–2020</td><td>Tailgate</td><td>$350</td><td>Used — Good</td><td>Fits F-150 2015–2020</td></tr><tr><td>Chevrolet Silverado 2014–2019</td><td>Alternator</td><td>$95</td><td>Used — Tested</td><td>Fits Silverado 1500</td></tr><tr><td>Nissan Altima 2019–2023</td><td>Front door (right)</td><td>$220</td><td>Used — Like New</td><td>Fits Altima 2019–2023</td></tr><tr><td>BMW 3 Series 2016–2019</td><td>Radiator</td><td>$140</td><td>Used — Tested</td><td>Fits 320i / 330i</td></tr><tr><td>Mercedes-Benz C-Class 2015–2020</td><td>Side mirror (right)</td><td>$110</td><td>Used — Good</td><td>Fits C300</td></tr><tr><td>Audi A4 2017–2020</td><td>Turbocharger</td><td>$280</td><td>Used — Tested</td><td>Fits A4 2.0T</td></tr><tr><td>Hyundai Elantra 2017–2020</td><td>Starter motor</td><td>$75</td><td>Used — Tested</td><td>Fits Elantra 2.0</td></tr><tr><td>Kia Sorento 2016–2020</td><td>Rear bumper</td><td>$160</td><td>Used — Good</td><td>Fits Sorento 2016–2020</td></tr><tr><td>Jeep Wrangler 2018–2023</td><td>Steel wheel 17in</td><td>$85</td><td>Used — Good</td><td>Fits Wrangler JL</td></tr><tr><td>Toyota RAV4 2019–2023</td><td>Engine — 2.5L</td><td>$1,450</td><td>Used — Tested</td><td>Fits RAV4 2019–2023</td></tr><tr><td>Honda Accord 2018–2022</td><td>Transmission — automatic</td><td>$950</td><td>Used — Tested</td><td>Fits Accord 1.5T</td></tr><tr><td>Ford Explorer 2016–2019</td><td>Hood</td><td>$200</td><td>Used — Good</td><td>Fits Explorer 2016–2019</td></tr><tr><td>Chevrolet Malibu 2016–2022</td><td>Front fender (left)</td><td>$90</td><td>Used — Good</td><td>Fits Malibu 2016–2022</td></tr><tr><td>Nissan Rogue 2017–2020</td><td>Grille</td><td>$70</td><td>Used — Good</td><td>Fits Rogue 2017–2020</td></tr><tr><td>Toyota Corolla 2019–2022</td><td>Brake caliper set</td><td>$60</td><td>Used — Tested</td><td>Fits Corolla 2019–2022</td></tr><tr><td>Honda CR-V 2017–2022</td><td>Rear liftgate</td><td>$300</td><td>Used — Good</td><td>Fits CR-V 2017–2022</td></tr><tr><td>Ford Mustang 2015–2020</td><td>Exhaust manifold</td><td>$130</td><td>Used — Tested</td><td>Fits Mustang 2.3 EcoBoost</td></tr><tr><td>Chevrolet Equinox 2018–2021</td><td>Air conditioning compressor</td><td>$105</td><td>Used — Tested</td><td>Fits Equinox 1.5T</td></tr><tr><td>Jeep Cherokee 2014–2019</td><td>Transfer case</td><td>$420</td><td>Used — Tested</td><td>Fits Cherokee 4x4</td></tr><tr><td>BMW X5 2014–2018</td><td>Fuel pump</td><td>$115</td><td>Used — Tested</td><td>Fits X5 xDrive35i</td></tr></tbody>
-</table>
-<p class="notice">Prices are starting prices and can change with condition and availability. Call or text <a href="tel:+17328743443">732-874-3443</a> to confirm a part is in stock before you come.</p>
-<h3>Can't find your part? Request it</h3>
-<form class="lead" data-type="Parts">
+<form class="lead" data-type="Parts" data-success-msg="Thanks! A representative will reach out right away &mdash; within the next 10 minutes &mdash; with availability for your part.">
+  <h3 style="margin-top:0">Find your part</h3>
+  <p>Tell us your car and the part you need &mdash; we check availability and get back to you within 10 minutes.</p>
   <div class="form-row">
+    <div>
+      <label for="p-year">Year</label>
+      <select id="p-year" name="year" required>
+        <option value="">Select year</option>
+        <option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option>
+      </select>
+    </div>
     <div>
       <label for="p-make">Make</label>
       <select id="p-make" name="make" class="make-select" data-model="p-model" data-model-other="p-model-other" required>
@@ -230,6 +231,8 @@
         <option>Toyota</option><option>Honda</option><option>Ford</option><option>Chevrolet</option><option>Nissan</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Hyundai</option><option>Kia</option><option>Jeep</option><option>Other</option>
       </select>
     </div>
+  </div>
+  <div class="form-row">
     <div>
       <label for="p-model">Model</label>
       <select id="p-model" name="model" required>
@@ -237,36 +240,40 @@
       </select>
       <input id="p-model-other" name="model_other" type="text" class="hidden" placeholder="Type the model" style="margin-top:8px">
     </div>
+    <div>
+      <label for="p-part">What part do you need?</label>
+      <select id="p-part" name="part" required>
+        <option value="">Select part</option><optgroup label="Engine & drivetrain"><option>Engine — complete</option><option>Transmission — automatic</option><option>Transmission — manual</option><option>Transfer case</option><option>Differential / rear axle</option><option>Driveshaft / axle shaft</option><option>Turbocharger</option><option>Exhaust manifold</option><option>Catalytic converter</option><option>Muffler</option></optgroup><optgroup label="Body — bumpers, doors & panels"><option>Front bumper</option><option>Rear bumper</option><option>Front bumper cover</option><option>Rear bumper cover</option><option>Hood</option><option>Front fender — left</option><option>Front fender — right</option><option>Rear quarter panel</option><option>Front door — left</option><option>Front door — right</option><option>Rear door — left</option><option>Rear door — right</option><option>Tailgate</option><option>Rear liftgate</option><option>Trunk lid</option><option>Grille</option><option>Roof panel</option></optgroup><optgroup label="Glass"><option>Windshield</option><option>Rear back glass</option><option>Door glass — front left</option><option>Door glass — front right</option><option>Door glass — rear left</option><option>Door glass — rear right</option><option>Quarter glass</option><option>Sliding door glass</option></optgroup><optgroup label="Lights & mirrors"><option>Headlight — left</option><option>Headlight — right</option><option>Taillight — left</option><option>Taillight — right</option><option>Fog light</option><option>Side marker light</option><option>Side mirror — left</option><option>Side mirror — right</option></optgroup><optgroup label="Cooling & electrical"><option>Radiator</option><option>Alternator</option><option>Starter motor</option><option>A/C compressor</option><option>Condenser</option><option>Cooling fan</option><option>Battery</option><option>Fuel pump</option><option>Ignition coil</option></optgroup><optgroup label="Suspension, steering & brakes"><option>Strut / shock absorber</option><option>Control arm</option><option>Steering rack</option><option>Power steering pump</option><option>Brake caliper set</option><option>Brake rotor</option><option>Wheel hub / bearing</option></optgroup><optgroup label="Interior"><option>Seat — driver</option><option>Seat — passenger</option><option>Seat — rear</option><option>Dashboard</option><option>Steering wheel</option><option>Airbag — driver</option><option>Airbag — passenger</option><option>Center console</option><option>Door panel</option></optgroup><optgroup label="Wheels & tires"><option>Wheel / rim — steel</option><option>Wheel / rim — alloy</option><option>Tire</option><option>Spare tire</option></optgroup><optgroup label="Other"><option>Air filter box</option><option>Intake manifold</option><option>Radiator support</option><option>Other part</option></optgroup>
+      </select>
+    </div>
   </div>
   <div class="form-row">
     <div>
-      <label for="p-year">Year</label>
-      <select id="p-year" name="year">
-        <option value="">Select year</option>
-        <option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option>
-      </select>
+      <label for="p-zip">ZIP code</label>
+      <input id="p-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="07102">
     </div>
     <div>
-      <label for="p-part">What part are you looking for?</label>
-      <select id="p-part" name="part" required>
-        <option value="">Select part</option>
-        <option>Engine</option><option>Transmission</option><option>Bumper</option><option>Door</option><option>Wheel</option><option>Headlight</option><option>Taillight</option><option>Mirror</option><option>Alternator</option><option>Starter</option><option>Radiator</option><option>Fender</option><option>Hood</option><option>Trunk</option><option>Seat</option><option>Other</option>
-      </select>
+      <label for="p-name">Your name (optional)</label>
+      <input id="p-name" name="name" type="text" placeholder="Your name">
     </div>
   </div>
-  <label for="p-desc">Description</label><textarea id="p-desc" name="description" rows="3" required placeholder="Tell us more — e.g. front bumper, left side, colour, any damage, or the exact part number if you have it"></textarea>
-  <span class="photo-label">Add a photo of the part you need (optional — helps us match it exactly)</span>
-  <label for="p-photo-camera">Take a photo with your camera</label>
-  <input id="p-photo-camera" name="photo_camera" type="file" accept="image/*" capture="environment">
-  <label for="p-photo-gallery">Or upload from your gallery</label>
-  <input id="p-photo-gallery" name="photo_gallery" type="file" accept="image/*" multiple>
-  <p class="form-hint">Photos are sent with this form and shrunk automatically (max 6 photos).</p>
-  <label for="p-name">Your name</label><input id="p-name" name="name" type="text" required>
-  <label for="p-phone">Phone or Email — at least one required</label><input id="p-phone" name="phone" type="tel">
+  <label for="p-phone">Phone or Email &mdash; at least one required</label><input id="p-phone" name="phone" type="tel" placeholder="732-874-3443">
   <label for="p-email">Email address</label><input id="p-email" name="email" type="email" placeholder="you@example.com">
-  <button class="submit" type="submit">Request This Part &rarr;</button>
+  <span class="photo-label">Add a photo of the part you need (optional &mdash; helps us match it exactly)</span>
+  <input id="p-photo" name="photo" type="file" accept="image/*">
+  <p class="form-hint">Photos are sent with this form and shrunk automatically.</p>
+  <button class="submit" type="submit">Find My Part</button>
   <p class="form-msg"></p>
 </form>
+
+<h2>Parts in stock now</h2>
+<label for="partSearch"><strong>Search parts</strong> &mdash; type a make, model, year or part name:</label>
+<input class="searchbox" id="partSearch" type="search" placeholder="e.g. Camry bumper, Honda headlight, F-150&hellip;">
+<table class="parts" id="partsTable">
+<thead><tr><th>Fitment</th><th>Part</th><th>Price</th><th>Condition</th><th>Notes</th></tr></thead>
+<tbody><tr><td>Toyota Camry 2018–2022</td><td>Front bumper</td><td>$180</td><td>Used — Like New</td><td>Fits Camry 2018–2022</td></tr><tr><td>Honda Civic 2016–2021</td><td>Headlight (left)</td><td>$120</td><td>Used — Good</td><td>Fits Civic 2016–2021</td></tr><tr><td>Ford F-150 2015–2020</td><td>Tailgate</td><td>$350</td><td>Used — Good</td><td>Fits F-150 2015–2020</td></tr><tr><td>Chevrolet Silverado 2014–2019</td><td>Alternator</td><td>$95</td><td>Used — Tested</td><td>Fits Silverado 1500</td></tr><tr><td>Nissan Altima 2019–2023</td><td>Front door (right)</td><td>$220</td><td>Used — Like New</td><td>Fits Altima 2019–2023</td></tr><tr><td>BMW 3 Series 2016–2019</td><td>Radiator</td><td>$140</td><td>Used — Tested</td><td>Fits 320i / 330i</td></tr><tr><td>Mercedes-Benz C-Class 2015–2020</td><td>Side mirror (right)</td><td>$110</td><td>Used — Good</td><td>Fits C300</td></tr><tr><td>Audi A4 2017–2020</td><td>Turbocharger</td><td>$280</td><td>Used — Tested</td><td>Fits A4 2.0T</td></tr><tr><td>Hyundai Elantra 2017–2020</td><td>Starter motor</td><td>$75</td><td>Used — Tested</td><td>Fits Elantra 2.0</td></tr><tr><td>Kia Sorento 2016–2020</td><td>Rear bumper</td><td>$160</td><td>Used — Good</td><td>Fits Sorento 2016–2020</td></tr><tr><td>Jeep Wrangler 2018–2023</td><td>Steel wheel 17in</td><td>$85</td><td>Used — Good</td><td>Fits Wrangler JL</td></tr><tr><td>Toyota RAV4 2019–2023</td><td>Engine — 2.5L</td><td>$1,450</td><td>Used — Tested</td><td>Fits RAV4 2019–2023</td></tr><tr><td>Honda Accord 2018–2022</td><td>Transmission — automatic</td><td>$950</td><td>Used — Tested</td><td>Fits Accord 1.5T</td></tr><tr><td>Ford Explorer 2016–2019</td><td>Hood</td><td>$200</td><td>Used — Good</td><td>Fits Explorer 2016–2019</td></tr><tr><td>Chevrolet Malibu 2016–2022</td><td>Front fender (left)</td><td>$90</td><td>Used — Good</td><td>Fits Malibu 2016–2022</td></tr><tr><td>Nissan Rogue 2017–2020</td><td>Grille</td><td>$70</td><td>Used — Good</td><td>Fits Rogue 2017–2020</td></tr><tr><td>Toyota Corolla 2019–2022</td><td>Brake caliper set</td><td>$60</td><td>Used — Tested</td><td>Fits Corolla 2019–2022</td></tr><tr><td>Honda CR-V 2017–2022</td><td>Rear liftgate</td><td>$300</td><td>Used — Good</td><td>Fits CR-V 2017–2022</td></tr><tr><td>Ford Mustang 2015–2020</td><td>Exhaust manifold</td><td>$130</td><td>Used — Tested</td><td>Fits Mustang 2.3 EcoBoost</td></tr><tr><td>Chevrolet Equinox 2018–2021</td><td>Air conditioning compressor</td><td>$105</td><td>Used — Tested</td><td>Fits Equinox 1.5T</td></tr><tr><td>Jeep Cherokee 2014–2019</td><td>Transfer case</td><td>$420</td><td>Used — Tested</td><td>Fits Cherokee 4x4</td></tr><tr><td>BMW X5 2014–2018</td><td>Fuel pump</td><td>$115</td><td>Used — Tested</td><td>Fits X5 xDrive35i</td></tr></tbody>
+</table>
+<p class="notice">Prices are starting prices and can change with condition and availability. Call or text <a href="tel:+17328743443">732-874-3443</a> to confirm a part is in stock before you come.</p>
 
 </main>
 <footer class="site">

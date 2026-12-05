@@ -1,105 +1,109 @@
-/* MoPull Auto — BRIGHTENED 2026-12-04: lighter slate background (#2b2f3a), hero.jpg brightened +45%, dark overlays lightened, so the junkyard photo and neon stand out. Neon junkyard, MOPULL.COM header,
-   full-bleed hero photo, red CALL NOW pill, big yellow/red headline,
-   glowing rounded button stack, trust strip, bottom nav bar. */
+/* MoPull Auto — BRIGHT SUNNY THEME 2026-12-05: light, daytime, professional.
+   Same layout as before (same header, button order, hero, cards, footer) —
+   only the palette changed: bright sky-white backgrounds, dark navy text,
+   clean white cards, soft shadows, neon accents kept as crisp borders.
+   Hero photo is brightened (see hero.jpg) and overlays are light, not dark. */
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#2b2f3a;color:#fff;font-family:Arial,Helvetica,sans-serif;line-height:1.5;padding-bottom:64px}
-a{color:#00e5ff;text-decoration:none}
+body{background:linear-gradient(180deg,#fdfefe 0%,#eef4fa 55%,#e6eef6 100%);color:#1a2733;font-family:Arial,Helvetica,sans-serif;line-height:1.55;padding-bottom:64px}
+a{color:#007a99;text-decoration:none}
 a:hover{text-decoration:underline}
 
 /* Header: glowing cyan MOPULL.COM left, working menu button right.
-   No search/cart icons — they were dead buttons on the old site. */
-header.site{position:sticky;top:0;z-index:20;background:#232733;border-bottom:2px solid #00e5ff;box-shadow:0 0 18px rgba(0,229,255,.45);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:26px;font-weight:900;color:#00e5ff;letter-spacing:1px;text-shadow:0 0 12px #00e5ff,0 0 30px rgba(0,229,255,.6)}
-.logo span{color:#ff2d2d;text-shadow:0 0 12px #ff2d2d}
-.call-head{background:#ff2d2d;color:#fff;font-weight:900;padding:8px 12px;border-radius:999px;font-size:14px;box-shadow:0 0 14px rgba(255,45,45,.7);margin-left:auto;margin-right:10px;white-space:nowrap}
+   White header, same logo font/size — cyan is deepened so it stays
+   readable on white. No search/cart icons — they were dead buttons. */
+header.site{position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:2px solid #00b8d9;box-shadow:0 2px 14px rgba(0,90,120,.18);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:26px;font-weight:900;color:#0097b2;letter-spacing:1px;text-shadow:0 0 1px rgba(0,151,178,.4)}
+.logo span{color:#e11d2e;text-shadow:0 0 1px rgba(225,29,46,.35)}
+.call-head{background:#e11d2e;color:#fff;font-weight:900;padding:8px 12px;border-radius:999px;font-size:14px;box-shadow:0 2px 10px rgba(225,29,46,.35);margin-left:auto;margin-right:10px;white-space:nowrap}
 .call-head:hover{background:#ff5252;text-decoration:none}
-.menu-btn{background:none;border:2px solid #00e5ff;border-radius:8px;color:#00e5ff;font-size:24px;line-height:1;padding:6px 12px;cursor:pointer;text-shadow:0 0 10px #00e5ff;box-shadow:0 0 12px rgba(0,229,255,.4)}
-.menu-btn:hover{background:#00e5ff;color:#000}
-nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#2b2f3a;border-bottom:2px solid #00e5ff;box-shadow:0 12px 24px rgba(0,0,0,.8);padding:8px 0}
+.menu-btn{background:#fff;border:2px solid #00b8d9;border-radius:8px;color:#0097b2;font-size:24px;line-height:1;padding:6px 12px;cursor:pointer;box-shadow:0 1px 6px rgba(0,151,178,.25)}
+.menu-btn:hover{background:#00b8d9;color:#fff}
+nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#ffffff;border-bottom:2px solid #00b8d9;box-shadow:0 12px 24px rgba(0,40,60,.18);padding:8px 0}
 nav.main.open{display:block}
-nav.main a{display:block;color:#fff;font-weight:700;font-size:17px;padding:12px 20px}
-nav.main a:hover,nav.main a.active{background:#00e5ff;color:#000;text-decoration:none}
-.callbtn{background:#ff2d2d;color:#fff;font-weight:900;padding:12px 18px;border-radius:10px;font-size:15px;box-shadow:0 0 18px rgba(255,45,45,.7);display:inline-block}
-.callbtn:hover{background:#ff5252;text-decoration:none;box-shadow:0 0 26px rgba(255,45,45,.95)}
+nav.main a{display:block;color:#1a2733;font-weight:700;font-size:17px;padding:12px 20px}
+nav.main a:hover,nav.main a.active{background:#00b8d9;color:#fff;text-decoration:none}
+.callbtn{background:#e11d2e;color:#fff;font-weight:900;padding:12px 18px;border-radius:10px;font-size:15px;box-shadow:0 2px 12px rgba(225,29,46,.35);display:inline-block}
+.callbtn:hover{background:#ff5252;text-decoration:none;box-shadow:0 2px 18px rgba(225,29,46,.5)}
 
 main{max-width:1000px;margin:0 auto;padding:0 16px 48px}
 
-/* Full-bleed hero photo, like the screenshot */
-.hero-img{position:relative;margin:0 -16px;height:300px;background:url('hero.jpg') center 35%/cover no-repeat #3a3f4d;filter:brightness(1.15) saturate(1.1);border-bottom:2px solid #00e5ff}
-.junkyard-sign{position:absolute;top:18px;left:16px;background:rgba(0,0,0,.55);border:2px solid #ff2d2d;border-radius:8px;color:#ff5252;font-weight:900;font-size:15px;line-height:1.15;padding:8px 12px;transform:rotate(-3deg);text-shadow:0 0 12px #ff2d2d;box-shadow:0 0 16px rgba(255,45,45,.55)}
-.junkyard-sign span{color:#ffe600;text-shadow:0 0 10px #ffe600;font-size:13px}
+/* Full-bleed hero photo, brightened — light overlay, not dark */
+.hero-img{position:relative;margin:0 -16px;height:300px;background:url('hero.jpg') center 35%/cover no-repeat #dfe9f2;filter:brightness(1.35) saturate(1.18);border-bottom:2px solid #00b8d9}
+.junkyard-sign{position:absolute;top:18px;left:16px;background:rgba(255,255,255,.92);border:2px solid #e11d2e;border-radius:8px;color:#e11d2e;font-weight:900;font-size:15px;line-height:1.15;padding:8px 12px;transform:rotate(-3deg);box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.junkyard-sign span{color:#b45309;font-size:13px}
 .hero-copy{text-align:center;padding:20px 0 8px}
-.call-pill{display:inline-block;background:#ff2d2d;color:#fff;font-weight:900;font-size:19px;padding:13px 26px;border-radius:999px;box-shadow:0 0 22px rgba(255,45,45,.8);margin:4px 0 18px}
-.call-pill:hover{background:#ff5252;text-decoration:none;box-shadow:0 0 32px rgba(255,45,45,1)}
-.hero-copy h1,.hero h1{font-size:54px;line-height:1.02;color:#ffe600;text-transform:uppercase;text-shadow:0 0 16px rgba(255,230,0,.85),0 0 42px rgba(255,45,45,.6)}
-.hero-copy h1 .red,.hero h1 .red{color:#ff2d2d;text-shadow:0 0 16px #ff2d2d}
-.hero-copy p.sub,.hero p.sub{font-size:20px;margin:14px 0 4px;color:#00e5ff;font-weight:700;text-shadow:0 0 12px rgba(0,229,255,.7)}
+.call-pill{display:inline-block;background:#e11d2e;color:#fff;font-weight:900;font-size:19px;padding:13px 26px;border-radius:999px;box-shadow:0 2px 14px rgba(225,29,46,.4);margin:4px 0 18px}
+.call-pill:hover{background:#ff5252;text-decoration:none;box-shadow:0 2px 20px rgba(225,29,46,.55)}
+.hero-copy h1,.hero h1{font-size:54px;line-height:1.02;color:#eab308;text-transform:uppercase;text-shadow:0 2px 0 #7a5b00,0 0 22px rgba(0,0,0,.35)}
+.hero-copy h1 .red,.hero h1 .red{color:#e11d2e;text-shadow:0 2px 0 #7a0d16,0 0 22px rgba(0,0,0,.3)}
+.hero-copy p.sub,.hero p.sub{font-size:20px;margin:14px 0 4px;color:#007a99;font-weight:700}
 
 /* Old .hero kept for compatibility: same look, image behind the copy */
-.hero{position:relative;text-align:center;padding:64px 16px 40px;margin:0 -16px 8px;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45)),url('hero.jpg') center/cover no-repeat #3a3f4d;border-bottom:2px solid #00e5ff;box-shadow:0 0 30px rgba(0,229,255,.35)}
+.hero{position:relative;text-align:center;padding:64px 16px 40px;margin:0 -16px 8px;background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.22)),url('hero.jpg') center/cover no-repeat #dfe9f2;border-bottom:2px solid #00b8d9;box-shadow:0 2px 16px rgba(0,90,120,.15)}
 .hero .cta-row{margin:18px 0 6px}
-.page-hero{position:relative;text-align:center;padding:56px 16px 36px;margin:0 -16px 20px;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.5)),url('hero.jpg') center/cover no-repeat #3a3f4d;border-bottom:2px solid #00e5ff;box-shadow:0 0 30px rgba(0,229,255,.35)}
-.page-hero h1{font-size:44px;line-height:1.05;color:#ffe600;text-transform:uppercase;text-shadow:0 0 16px rgba(255,230,0,.85),0 0 42px rgba(0,229,255,.5)}
-.page-hero p{font-size:19px;margin:12px 0;color:#00e5ff;font-weight:700;text-shadow:0 0 10px #000}
+.page-hero{position:relative;text-align:center;padding:56px 16px 36px;margin:0 -16px 20px;background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.25)),url('hero.jpg') center/cover no-repeat #dfe9f2;filter:brightness(1.12) saturate(1.1);border-bottom:2px solid #00b8d9;box-shadow:0 2px 16px rgba(0,90,120,.15)}
+.page-hero h1{font-size:44px;line-height:1.05;color:#eab308;text-transform:uppercase;text-shadow:0 2px 0 #7a5b00,0 0 22px rgba(0,0,0,.4)}
+.page-hero p{font-size:19px;margin:12px 0;color:#0b4b5c;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.7)}
 
-/* Button stack: large rounded neon-outline buttons, one per line */
+/* Button stack: large rounded buttons, one per line — white cards with
+   crisp neon-color borders and dark text on the bright background */
 .btn-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:22px auto;max-width:640px}
-.btn{display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(43,47,58,.95);border:3px solid #00e5ff;color:#fff;font-weight:900;font-size:22px;padding:20px 14px;border-radius:16px;text-transform:uppercase;box-shadow:0 0 18px rgba(0,229,255,.5)}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;background:#ffffff;border:3px solid #00b8d9;color:#10202e;font-weight:900;font-size:22px;padding:20px 14px;border-radius:16px;text-transform:uppercase;box-shadow:0 4px 16px rgba(0,60,90,.14)}
 .btn .ic{font-size:24px}
-.btn small{display:block;font-size:13px;font-weight:700;color:#00e5ff;margin-top:4px;text-transform:none}
-.btn:hover{background:#00e5ff;color:#000;text-decoration:none;box-shadow:0 0 32px #00e5ff}
-.btn:hover small{color:#000}
-.btn.c-red{border-color:#ff2d2d;box-shadow:0 0 18px rgba(255,45,45,.55)}
-.btn.c-red:hover{background:#ff2d2d;color:#fff;box-shadow:0 0 32px #ff2d2d}
-.btn.c-red small{color:#ff8080}
+.btn small{display:block;font-size:13px;font-weight:700;color:#007a99;margin-top:4px;text-transform:none}
+.btn:hover{background:#00b8d9;color:#fff;text-decoration:none;box-shadow:0 4px 22px rgba(0,151,178,.45)}
+.btn:hover small{color:#fff}
+.btn.c-red{border-color:#e11d2e;box-shadow:0 4px 16px rgba(225,29,46,.16)}
+.btn.c-red:hover{background:#e11d2e;color:#fff;box-shadow:0 4px 22px rgba(225,29,46,.45)}
+.btn.c-red small{color:#c0392b}
 .btn.c-red:hover small{color:#fff}
-.btn.c-cyan{border-color:#00e5ff;box-shadow:0 0 18px rgba(0,229,255,.5)}
-.btn.c-yellow{border-color:#ffe600;box-shadow:0 0 18px rgba(255,230,0,.5)}
-.btn.c-yellow:hover{background:#ffe600;color:#000;box-shadow:0 0 32px #ffe600}
-.btn.c-yellow small{color:#ffe600}
-.btn.c-yellow:hover small{color:#000}
-.btn.c-orange{border-color:#ff7a00;box-shadow:0 0 18px rgba(255,122,0,.55)}
-.btn.c-orange:hover{background:#ff7a00;color:#000;box-shadow:0 0 32px #ff7a00}
-.btn.c-orange small{color:#ffb066}
-.btn.c-orange:hover small{color:#000}
-.btn.red{border-color:#ff2d2d;box-shadow:0 0 18px rgba(255,45,45,.55)}
-.btn.yellow{border-color:#ffe600;box-shadow:0 0 18px rgba(255,230,0,.5)}
-.btn.orange{border-color:#ff7a00;box-shadow:0 0 18px rgba(255,122,0,.55)}
-.badge{display:inline-block;background:#ff7a00;color:#000;font-size:12px;font-weight:900;padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:6px}
+.btn.c-cyan{border-color:#00b8d9;box-shadow:0 4px 16px rgba(0,151,178,.16)}
+.btn.c-yellow{border-color:#eab308;box-shadow:0 4px 16px rgba(234,179,8,.2)}
+.btn.c-yellow:hover{background:#eab308;color:#1a2733;box-shadow:0 4px 22px rgba(234,179,8,.45)}
+.btn.c-yellow small{color:#8a6d00}
+.btn.c-yellow:hover small{color:#1a2733}
+.btn.c-orange{border-color:#ff7a00;box-shadow:0 4px 16px rgba(255,122,0,.18)}
+.btn.c-orange:hover{background:#ff7a00;color:#fff;box-shadow:0 4px 22px rgba(255,122,0,.45)}
+.btn.c-orange small{color:#c25e00}
+.btn.c-orange:hover small{color:#fff}
+.btn.red{border-color:#e11d2e;box-shadow:0 4px 16px rgba(225,29,46,.16)}
+.btn.yellow{border-color:#eab308;box-shadow:0 4px 16px rgba(234,179,8,.2)}
+.btn.orange{border-color:#ff7a00;box-shadow:0 4px 16px rgba(255,122,0,.18)}
+.badge{display:inline-block;background:#ff7a00;color:#fff;font-size:12px;font-weight:900;padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:6px}
 
-/* Trust strip, exactly as in the screenshot */
-.trust{text-align:center;background:rgba(43,47,58,.95);border:1px solid #333;border-radius:12px;padding:16px 8px;margin:22px auto;color:#ffe600;font-weight:700;font-size:14px;line-height:1.7;text-shadow:0 0 10px rgba(255,230,0,.5);max-width:640px}
-h2{color:#00e5ff;margin:28px 0 12px;font-size:28px;text-shadow:0 0 12px rgba(0,229,255,.6)}
-h3{color:#ffe600;margin:18px 0 8px}
+/* Trust strip */
+.trust{text-align:center;background:#ffffff;border:1px solid #d7e3ee;border-radius:12px;padding:16px 8px;margin:22px auto;color:#8a6d00;font-weight:700;font-size:14px;line-height:1.7;box-shadow:0 2px 10px rgba(0,60,90,.08);max-width:640px}
+h2{color:#007a99;margin:28px 0 12px;font-size:28px}
+h3{color:#1a2733;margin:18px 0 8px}
 p,li{margin-bottom:8px}
 ul,ol{padding-left:22px}
-.card{background:#3a3f4d;border:1px solid #00e5ff;border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 0 14px rgba(0,229,255,.25)}
+.card{background:#ffffff;border:1px solid #d7e3ee;border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 3px 14px rgba(0,60,90,.1)}
 .card h3{margin-top:0}
-.price{color:#ffe600;font-size:22px;font-weight:900;text-shadow:0 0 10px rgba(255,230,0,.5)}
-.tag{display:inline-block;background:#222;border:1px solid #00e5ff;color:#00e5ff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0}
+.price{color:#c2410c;font-size:22px;font-weight:900}
+.tag{display:inline-block;background:#e8f4f8;border:1px solid #00b8d9;color:#007a99;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin:2px 4px 2px 0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
-.step{background:#3a3f4d;border:1px solid #ff2d2d;border-radius:12px;padding:18px;box-shadow:0 0 14px rgba(255,45,45,.3)}
-.step .num{font-size:32px;font-weight:900;color:#ff2d2d;text-shadow:0 0 12px #ff2d2d}
-form.lead{background:#3a3f4d;border:2px solid #00e5ff;border-radius:12px;padding:20px;margin:20px 0;box-shadow:0 0 18px rgba(0,229,255,.3)}
-label{display:block;font-weight:700;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #888;background:#262a33;color:#fff;font-size:16px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#00e5ff;box-shadow:0 0 12px rgba(0,229,255,.6)}
-button.submit{background:#ff2d2d;color:#fff;border:none;font-weight:900;font-size:19px;padding:15px 20px;border-radius:10px;cursor:pointer;width:100%;margin-top:16px;box-shadow:0 0 18px rgba(255,45,45,.7)}
-button.submit:hover{background:#ff5252;box-shadow:0 0 28px rgba(255,45,45,.95)}
+.step{background:#ffffff;border:1px solid #e11d2e;border-radius:12px;padding:18px;box-shadow:0 3px 14px rgba(225,29,46,.1)}
+.step .num{font-size:32px;font-weight:900;color:#e11d2e}
+form.lead{background:#ffffff;border:2px solid #00b8d9;border-radius:14px;padding:20px;margin:20px 0;box-shadow:0 4px 18px rgba(0,90,120,.14)}
+label{display:block;font-weight:700;margin:12px 0 4px;color:#1a2733}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #b9c9d6;background:#ffffff;color:#1a2733;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#00b8d9;box-shadow:0 0 0 3px rgba(0,184,217,.25)}
+button.submit{background:#e11d2e;color:#fff;border:none;font-weight:900;font-size:19px;padding:15px 20px;border-radius:10px;cursor:pointer;width:100%;margin-top:16px;box-shadow:0 2px 12px rgba(225,29,46,.35)}
+button.submit:hover{background:#ff5252;box-shadow:0 2px 18px rgba(225,29,46,.5)}
 .form-msg{margin-top:12px;font-weight:700}
-.searchbox{width:100%;padding:14px;font-size:17px;border-radius:8px;border:2px solid #00e5ff;background:#262a33;color:#fff;margin:12px 0}
-table.parts{width:100%;border-collapse:collapse;margin:12px 0}
-table.parts th,table.parts td{border:1px solid #333;padding:10px;text-align:left;font-size:15px}
-table.parts th{background:#3a3f4d;color:#00e5ff}
-footer.site{background:#232733;border-top:2px solid #00e5ff;box-shadow:0 0 18px rgba(0,229,255,.35);padding:28px 16px 20px;text-align:center;color:#e8e8e8}
-footer.site a{color:#00e5ff}
+.searchbox{width:100%;padding:14px;font-size:17px;border-radius:8px;border:2px solid #00b8d9;background:#ffffff;color:#1a2733;margin:12px 0}
+table.parts{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,60,90,.08)}
+table.parts th,table.parts td{border:1px solid #d7e3ee;padding:10px;text-align:left;font-size:15px}
+table.parts th{background:#e8f4f8;color:#007a99}
+footer.site{background:#e9f1f7;border-top:2px solid #00b8d9;box-shadow:0 -2px 14px rgba(0,90,120,.1);padding:28px 16px 20px;text-align:center;color:#33475b}
+footer.site a{color:#007a99}
 footer.site .footgrid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:left}
-.notice{background:#221a00;border:1px solid #ffe600;color:#ffe600;border-radius:8px;padding:12px;margin:16px 0}
+.notice{background:#fff8e1;border:1px solid #eab308;color:#7a5b00;border-radius:8px;padding:12px;margin:16px 0}
 
-/* Bottom nav bar, like the screenshot: Home / Explore / Contact */
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#232733;border-top:2px solid #00e5ff;display:flex;box-shadow:0 0 18px rgba(0,229,255,.4)}
-.bottomnav a{flex:1;text-align:center;color:#fff;font-weight:700;font-size:15px;padding:14px 4px}
-.bottomnav a:hover,.bottomnav a.active{color:#00e5ff;text-decoration:none;background:#3a3f4d}
+/* Bottom nav bar: Home / Explore / Contact */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#ffffff;border-top:2px solid #00b8d9;display:flex;box-shadow:0 -2px 14px rgba(0,90,120,.14)}
+.bottomnav a{flex:1;text-align:center;color:#1a2733;font-weight:700;font-size:15px;padding:14px 4px}
+.bottomnav a:hover,.bottomnav a.active{color:#007a99;text-decoration:none;background:#e8f4f8}
 /* First screen: compress the hero so all six action buttons fit without
    scrolling on a phone. Header + hero + headline + buttons = first screen. */
 .hero-img{height:170px}
@@ -116,18 +120,18 @@ footer.site .footgrid{max-width:1000px;margin:0 auto;display:grid;grid-template-
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .vin-row{display:flex;gap:10px;align-items:stretch}
 .vin-row input{flex:1}
-button.vin-scan{background:#00e5ff;color:#0a0f1e;border:none;font-weight:900;font-size:16px;padding:12px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(0,229,255,.5)}
+button.vin-scan{background:#00b8d9;color:#fff;border:none;font-weight:900;font-size:16px;padding:12px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 10px rgba(0,151,178,.35)}
 button.vin-scan:disabled{opacity:.6;cursor:wait}
 @media(max-width:640px){.form-row{grid-template-columns:1fr}}
-input[type=file]{padding:8px;background:#262a33}
+input[type=file]{padding:8px;background:#fff}
 .photo-label{font-weight:700;margin:12px 0 4px;display:block}
 /* Instant offer calculator (buy.html) */
-.quote-result{background:#262a33;border:2px solid #ffe600;border-radius:12px;padding:18px;margin-top:16px}
-.quote-label{font-weight:700;color:#00e5ff;margin-bottom:0}
-.quote-price{color:#ffe600;font-size:40px;font-weight:900;text-shadow:0 0 14px rgba(255,230,0,.6);margin:4px 0 8px}
+.quote-result{background:#fffbe6;border:2px solid #eab308;border-radius:12px;padding:18px;margin-top:16px}
+.quote-label{font-weight:700;color:#007a99;margin-bottom:0}
+.quote-price{color:#c2410c;font-size:40px;font-weight:900;margin:4px 0 8px}
 .quote-breakdown{list-style:none;padding-left:0;margin:8px 0}
-.quote-breakdown li{padding:4px 0;border-bottom:1px solid #3a3f4d}
+.quote-breakdown li{padding:4px 0;border-bottom:1px solid #e8eef4}
 .check-label{display:flex;gap:10px;align-items:center;font-weight:700;margin:14px 0 4px}
 .check-label input{width:auto;padding:0;transform:scale(1.4)}
 .hidden{display:none}
-.form-hint{font-size:14px;color:#e8e8e8;margin:4px 0 0}
+.form-hint{font-size:14px;color:#5b6b7a;margin:4px 0 0}
