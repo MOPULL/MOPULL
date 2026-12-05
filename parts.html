@@ -71,7 +71,8 @@
   <input id="p-photo-gallery" name="photo_gallery" type="file" accept="image/*" multiple>
   <p class="form-hint">Photos are sent with this form and shrunk automatically (max 6 photos).</p>
   <label for="p-name">Your name</label><input id="p-name" name="name" type="text" required>
-  <label for="p-phone">Phone number</label><input id="p-phone" name="phone" type="tel" required>
+  <label for="p-phone">Phone or Email — at least one required</label><input id="p-phone" name="phone" type="tel">
+  <label for="p-email">Email address</label><input id="p-email" name="email" type="email" placeholder="you@example.com">
   <button class="submit" type="submit">Request This Part &rarr;</button>
   <p class="form-msg"></p>
 </form>

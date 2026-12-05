@@ -249,6 +249,14 @@ function computeQuote(inp) {
 if (typeof window !== 'undefined') { window.MoPullQuote = { compute: computeQuote, EST: EST }; }
 
 document.addEventListener('DOMContentLoaded', function () {
+  // Contact rule for every form: a phone number OR an email address
+  // must be given — at least one, not both, not neither.
+  function hasValidContact(phone, email) {
+    var digits = (phone || '').replace(/\D/g, '');
+    var em = (email || '').trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+    return digits.length >= 7 || emailOk;
+  }
   // Installable web app: register the service worker + show an "Add to Home Screen" button when the phone offers it.
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -295,6 +303,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var qTitle = document.getElementById('q-title');
     var qParts = document.getElementById('q-original-parts');
     var qPhone = document.getElementById('q-phone');
+    var qEmail = document.getElementById('q-email');
     var qName = document.getElementById('q-name');
     var qMsg = document.getElementById('quoteMsg');
     var qResult = document.getElementById('quoteResult');
@@ -317,9 +326,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function fmt(n) { return '$' + n.toLocaleString('en-US'); }
     qForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var phoneDigits = (qPhone.value || '').replace(/\D/g, '');
-      if (phoneDigits.length < 7) {
-        if (qMsg) { qMsg.textContent = 'Enter your phone number to see your instant quote — we call or text you with the offer.'; qMsg.style.color = '#ff2d2d'; }
+      if (!hasValidContact(qPhone.value, qEmail ? qEmail.value : '')) {
+        if (qMsg) { qMsg.textContent = 'Enter your phone number or email address to see your instant quote — we call or text you with the offer.'; qMsg.style.color = '#ff2d2d'; }
         qPhone.focus();
         return;
       }
@@ -336,7 +344,7 @@ document.addEventListener('DOMContentLoaded', function () {
       window._mopullQuote = {
         price: res.price, car: carLabel, year: qYear.value, make: qMake.value, model: qModel.value,
         type: qType.value, mileage: qMileage.value, condition: qCond.value, running: qRun.value,
-        title: qTitle.value, zip: qZip.value, phone: qPhone.value, name: qName.value || '',
+        title: qTitle.value, zip: qZip.value, phone: qPhone.value, email: qEmail ? qEmail.value : '', name: qName.value || '',
         originalParts: partsAnswer, basis: res.basis, floored: res.floored
       };
       if (qMsg) { qMsg.textContent = ''; }
@@ -370,6 +378,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (leadZip) { leadZip.value = qZip.value; }
         var leadPhone = leadForm.querySelector('#phone');
         if (leadPhone) { leadPhone.value = qPhone.value; }
+        var leadEmail = leadForm.querySelector('#email');
+        if (leadEmail) { leadEmail.value = qEmail ? qEmail.value : ''; }
         var leadName = leadForm.querySelector('#name');
         if (leadName) { leadName.value = qName.value; }
         var leadModel = document.getElementById('leadModel');
@@ -482,7 +492,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var data = {
         type: form.dataset.type || 'General',
         submittedAt: new Date().toISOString(),
-        name: '', phone: '', make: '', model: '', model_other: '',
+        name: '', phone: '', email: '', make: '', model: '', model_other: '',
         year: '', vehicle_type: '', part: '', description: '', message: '',
         condition: '', mileage: '', vin: '', title: '', title_status: '',
         pickup_address: '', pickup_zip: '', zip: '',
@@ -502,6 +512,13 @@ document.addEventListener('DOMContentLoaded', function () {
       // 'title' and 'title_status' are the same field on the car form.
       if (data.title && !data.title_status) { data.title_status = data.title; }
       if (data.zip && !data.pickup_zip) { data.pickup_zip = data.zip; }
+
+      // Phone or email: at least one is required so we can reach the customer back.
+      if (!hasValidContact(data.phone, data.email)) {
+        show('Please give us a phone number or an email address so we can reach you back.', '#ff2d2d');
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnText; }
+        return;
+      }
 
       // Photos: compress (max 6, max ~1200px, JPEG 0.8), then send.
       var photoList = files.slice(0, MAX_PHOTOS);
@@ -527,7 +544,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ['zip', 'pickup_zip', 'dropoff_zip'].forEach(function (k) {
           if (data[k]) { data[k] = "'" + String(data[k]); }
         });
-        // Name is optional on the We Buy Cars page; phone is the required contact.
+        // Name is optional on the We Buy Cars page; phone or email is the required contact.
         if (!data.name) { data.name = 'Not provided'; }
         // Instant offer: if a quote was shown, put the price and the
         // original-parts answer in NOTES (via the message field).

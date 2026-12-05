@@ -29,7 +29,8 @@
 <form class="lead" data-type="Cars">
   <label for="car-interest">Which car are you interested in?</label><select id="car-interest" name="car" required><option value="">Select a car</option><option>2019 Nissan Altima SV — $8,500</option><option>2018 Toyota Camry SE — $8,900</option><option>2016 Honda Civic EX — $7,400</option><option>2015 Ford F-150 XLT — $11,500</option><option>2017 Nissan Altima SV — $6,800</option><option>2014 Chevrolet Silverado 1500 — $9,200</option><option>2019 Hyundai Elantra SEL — $7,900</option><option>Other / not sure yet</option></select>
   <label for="car-name">Your name</label><input id="car-name" name="name" type="text" required>
-  <label for="car-phone">Phone number</label><input id="car-phone" name="phone" type="tel" required>
+  <label for="car-phone">Phone or Email — at least one required</label><input id="car-phone" name="phone" type="tel">
+  <label for="car-email">Email address</label><input id="car-email" name="email" type="email" placeholder="you@example.com">
   <label for="car-message">Anything else?</label><textarea id="car-message" name="message" rows="3" placeholder="Questions about condition, title, pickup…"></textarea>
   <button class="submit" type="submit">Ask About This Car &rarr;</button>
   <p class="form-msg"></p>

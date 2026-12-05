@@ -26,7 +26,7 @@
 
 <section class="card" id="instantQuote">
   <h2 style="margin-top:0">Get Your Instant Offer</h2>
-  <p>Enter your car and your phone number and see your cash offer right away. Your phone number is required to get a quote — we call or text you with the offer. Your name is optional.</p>
+  <p>Enter your car and your phone number or email address and see your cash offer right away. A phone number or email address is required to get a quote — we call or text you with the offer. Your name is optional.</p>
   <form class="lead" id="quoteForm" data-type="Car" novalidate>
     <div class="form-row">
       <div><label for="q-year">Year</label><select id="q-year" required><option value="">Select year</option></select></div>
@@ -47,9 +47,10 @@
     <label for="q-title">Title status</label><select id="q-title"><option value="clean">Clean title</option><option value="salvage">Salvage / Rebuilt title</option><option value="notitle">No title</option></select>
     <label class="check-label"><input type="checkbox" id="q-original-parts"> Does the car have all the original parts installed?</label>
     <div class="form-row">
-      <div><label for="q-phone">Phone number (required for your quote)</label><input id="q-phone" type="tel" required placeholder="Your phone number"></div>
-      <div><label for="q-name">Your name (optional)</label><input id="q-name" type="text" placeholder="Your name (optional)"></div>
+      <div><label for="q-phone">Phone or Email — at least one required</label><input id="q-phone" type="tel" placeholder="Your phone number"></div>
+      <div><label for="q-email">Email address</label><input id="q-email" type="email" placeholder="you@example.com"></div>
     </div>
+    <label for="q-name">Your name (optional)</label><input id="q-name" type="text" placeholder="Your name (optional)">
     <button class="submit" type="submit">Get My Instant Offer &rarr;</button>
     <p class="form-msg" id="quoteMsg"></p>
   </form>
@@ -80,7 +81,8 @@
   <label for="vin">VIN (optional)</label><input id="vin" name="vin" type="text" placeholder="Optional">
   <label for="title">Title status</label><select id="title" name="title"><option>Have title</option><option>No title</option><option>Lost title</option><option>Not sure</option></select>
   <label for="name">Your name (optional)</label><input id="name" name="name" type="text" placeholder="Your name (optional)">
-  <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required placeholder="Your phone number">
+  <label for="phone">Phone or Email — at least one required</label><input id="phone" name="phone" type="tel" placeholder="Your phone number">
+  <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com">
   <label for="pickup">Pickup address</label><input id="pickup" name="pickup_address" type="text" required placeholder="Street address, town, NJ">
   <label for="zip">ZIP code</label><input id="zip" name="zip" type="text" inputmode="numeric" placeholder="ZIP code">
   <label for="message">Anything else? (damage, missing parts, etc.)</label><textarea id="message" name="message" rows="3"></textarea>

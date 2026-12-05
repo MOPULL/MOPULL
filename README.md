@@ -37,9 +37,9 @@ const SHEET_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
 Your lead sheet for this website already exists: **"MoPull Website Leads"**
 (spreadsheet ID `1xEPVR3mI2Rg6rymLP5WEte_FMNLEQRkrwypXohFM0aY`), tab
 **"Sheet1"**, with headers
-`DATE | TYPE | NAME | PHONE | ZIP | VEHICLE | MAKE | MODEL | YEAR | PART | PICKUP ZIP | DROPOFF ZIP | PHOTOS | NOTES | STATUS`
+`DATE | TYPE | NAME | PHONE | EMAIL | ZIP | VEHICLE | MAKE | MODEL | YEAR | PART | PICKUP ZIP | DROPOFF ZIP | PHOTOS | NOTES | STATUS`
 (no rows yet). The script below is written to that sheet exactly — it
-writes by header name, so it fills those 15 columns, and puts "New" in
+writes by header name, so it fills those 16 columns, and puts "New" in
 STATUS for every fresh lead. (There is also an older sheet called
 "MOPULL - LEADS" with different headers — do NOT bind the script to
 that one; "MoPull Website Leads" is the one the website forms feed.
@@ -106,6 +106,7 @@ function doPost(e) {
       'TYPE': data.type || '',
       'NAME': data.name || '',
       'PHONE': data.phone || '',
+      'EMAIL': data.email || '',
       'ZIP': data.pickup_zip || data.zip || data.dropoff_zip || '',
       'VEHICLE': vehicle,
       'MAKE': data.make || '',
