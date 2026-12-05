@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mopull.com/</loc></url>
-  <url><loc>https://mopull.com/buy.html</loc></url>
-  <url><loc>https://mopull.com/parts.html</loc></url>
-  <url><loc>https://mopull.com/cars.html</loc></url>
-  <url><loc>https://mopull.com/towing.html</loc></url>
-  <url><loc>https://mopull.com/body.html</loc></url>
-  <url><loc>https://mopull.com/scrap.html</loc></url>
-  <url><loc>https://mopull.com/contact.html</loc></url>
-  <url><loc>https://mopull.com/about.html</loc></url>
+  <url><loc>https://www.mopull.com/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.mopull.com/buy.html</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.mopull.com/parts.html</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.mopull.com/cars.html</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mopull.com/towing.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mopull.com/body.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mopull.com/scrap.html</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.mopull.com/contact.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.mopull.com/about.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
