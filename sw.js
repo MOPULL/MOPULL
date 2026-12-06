@@ -1,5 +1,5 @@
 /* MoPull service worker — caches the site shell so it opens fast and works offline-ish */
-const CACHE = 'mopull-v11';
+const CACHE = 'mopull-v12';
 const CORE = ['index.html','buy.html','parts.html','cars.html','towing.html','body.html','scrap.html','contact.html','about.html','yard.html','styles.css','main.js','manifest.webmanifest','icon-192.jpg','icon-512.jpg','hero.jpg','int-001-1.jpg','int-002-1.jpg','int-003-1.jpg','int-004-1.jpg','int-006-1.jpg','int-007-1.jpg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

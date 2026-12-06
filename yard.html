@@ -196,6 +196,99 @@ var LEAD_STATUSES = [
 var SESSION_KEY = 'mopull-yard-session';
 var CURRENT_YARD = null;
 
+/* ================================================================
+   YARD LIVE SYNC — client side.
+   POSTs every yard change to the Apps Script web app
+   (type 'yardSync'), so MoPull's sheet stays in step with the yard.
+   GET ?action=yardCars is used by cars.html; GET ?action=yardLeads
+   (below) pulls this yard's leads into the Sales Leads view.
+   If the server is not reachable / not yet updated, the op is
+   QUEUED in localStorage ('mopull-yard-queue-<code>') and flushed
+   on the next login / page load — the yard always sees their change
+   instantly from localStorage, so a failed sync is "queued, not
+   failed". No price is ever sent to the sheet (no price column).
+   ================================================================ */
+var YARD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbw0EkSo_QzC0YukRPEQ_qjjhbGORjZ5sQx8ZbPqiGAQpzvWHnTk3waOLMTEaupHHu23bg/exec';
+function yardQueueKey(code){ return 'mopull-yard-queue-' + code; }
+function yardQueueGet(code){
+  try { return JSON.parse(lsGet(yardQueueKey(code)) || '[]'); } catch(e){ return []; }
+}
+function yardQueueSave(code, list){ lsSet(yardQueueKey(code), JSON.stringify(list)); }
+function yardQueueAdd(code, op){
+  var q = yardQueueGet(code); q.push(op); yardQueueSave(code, q);
+}
+function yardSync(action, payload){
+  var code = CURRENT_YARD;
+  if (!code) return Promise.resolve(false);
+  var body = { type: 'yardSync', code: code, pin: YARDS[code].pin, action: action };
+  if (payload && payload.car) body.car = payload.car;
+  if (payload && payload.lead) body.lead = payload.lead;
+  return fetch(YARD_SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function (r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text().then(function (t){
+        try {
+          var j = JSON.parse(t);
+          if (j && (j.ok === false || j.error)) throw new Error('server error');
+        } catch (e) {
+          if (e && e.message === 'server error') throw e;
+          /* Non-JSON response: Apps Script may answer with text/HTML.
+             A 200 response means it was received — treat as delivered. */
+        }
+        return true;
+      });
+    })
+    .catch(function (){
+      yardQueueAdd(code, body); /* queued, not failed */
+      return false;
+    });
+}
+function flushYardQueue(code){
+  var q = yardQueueGet(code);
+  if (!q.length || !YARDS[code]) return Promise.resolve();
+  var next = function (i){
+    if (i >= q.length) { yardQueueSave(code, []); return Promise.resolve(); }
+    var op = q[i];
+    return fetch(YARD_SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(op) })
+      .then(function (r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (){ return next(i + 1); })
+      .catch(function (){ yardQueueSave(code, q.slice(i)); return Promise.resolve(); });
+  };
+  return next(0);
+}
+function todayISO(){
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+/* Pull this yard's leads from the server into YARD_LEADS[code].
+   Keeps the empty-state message if the fetch fails or returns none. */
+function fetchYardLeads(code){
+  if (!code || !YARDS[code]) return;
+  var url = YARD_SYNC_URL + '?action=yardLeads&code=' + encodeURIComponent(code) + '&pin=' + encodeURIComponent(YARDS[code].pin);
+  fetch(url).then(function (r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data){
+      var leads = data && Array.isArray(data.leads) ? data.leads : null;
+      if (!leads || !leads.length) return;
+      YARD_LEADS[code] = leads.map(function (l){
+        return {
+          date: l.date || '', stock: l.stock || '',
+          name: l.customer || l.name || '', customer: l.customer || l.name || '',
+          part: l.part || '', phone: l.phone || ''
+        };
+      });
+      YARD_LEADS[code].forEach(function (l, i){
+        var id = leadId(code, i, l);
+        var st = leadState(id);
+        var srvStatus = (leads[i] && leads[i].status) || '';
+        var srvNotes = (leads[i] && leads[i].notes) || '';
+        if ((srvStatus || srvNotes) && !st.status && !st.notes) setLeadState(id, { status: srvStatus, notes: srvNotes });
+      });
+      if (CURRENT_YARD === code && document.getElementById('viewLeads').style.display !== 'none') renderLeads(code);
+    })
+    .catch(function (){ /* server not ready / offline — keep local leads + empty state */ });
+}
+
+
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
@@ -255,7 +348,7 @@ function showView(name){
   document.getElementById('viewAddCar').style.display = (name === 'add') ? '' : 'none';
   document.getElementById('viewLeads').style.display = (name === 'leads') ? '' : 'none';
   if (name === 'inventory') renderCars(CURRENT_YARD);
-  if (name === 'leads') renderLeads(CURRENT_YARD);
+  if (name === 'leads') { renderLeads(CURRENT_YARD); fetchYardLeads(CURRENT_YARD); }
 }
 
 function renderCars(code){
@@ -300,7 +393,10 @@ function renderCars(code){
   }).join('') : '';
   box.querySelectorAll('.status-btns button').forEach(function(b){
     b.addEventListener('click', function(){
-      setCarStatus(b.getAttribute('data-stock'), b.getAttribute('data-status'));
+      var stStock = b.getAttribute('data-stock');
+      var stStatus = b.getAttribute('data-status');
+      setCarStatus(stStock, stStatus);
+      yardSync('updateCar', { car: { stock: stStock, status: stStatus } });
       renderCars(code);
     });
   });
@@ -308,7 +404,9 @@ function renderCars(code){
     b.addEventListener('click', function(){
       var stock = b.getAttribute('data-save-note');
       var ta = document.getElementById('note-' + stock);
-      setCarNote(stock, ta ? ta.value : '');
+      var noteVal = ta ? ta.value : '';
+      setCarNote(stock, noteVal);
+      yardSync('updateCar', { car: { stock: stock, yardNotes: noteVal } });
       var m = document.getElementById('noteMsg-' + stock);
       if (m) { m.textContent = 'Note saved.'; m.style.color = '#16a34a'; }
     });
@@ -322,12 +420,15 @@ function renderCars(code){
         if (!window.confirm('Mark ' + stock + ' as no longer here? It will come off your inventory and MoPull will mark it sold on Marketplace.')) return;
       }
       markCarGone(code, stock);
+      yardSync('updateCar', { car: { stock: stock, status: 'Removed \u2014 no longer here' } });
       renderCars(code);
     });
   });
   removedBox.querySelectorAll('[data-undo-gone]').forEach(function(b){
     b.addEventListener('click', function(){
-      unmarkCarGone(code, b.getAttribute('data-undo-gone'));
+      var undoStock = b.getAttribute('data-undo-gone');
+      unmarkCarGone(code, undoStock);
+      yardSync('updateCar', { car: { stock: undoStock, status: carStatus(undoStock) || 'Still have it / Available' } });
       renderCars(code);
     });
   });
@@ -374,6 +475,17 @@ function renderLeads(code){
       if (warn) warn.textContent = '';
       if (ta) ta.classList.remove('need-note');
       setLeadState(id, { status: status, notes: notes });
+      var leadEntry = null;
+      (YARD_LEADS[CURRENT_YARD] || []).forEach(function (l, li){
+        if (leadId(CURRENT_YARD, li, l) === id) leadEntry = l;
+      });
+      if (leadEntry) {
+        yardSync('updateLead', { lead: {
+          date: leadEntry.date || '', stock: leadEntry.stock || '',
+          customer: leadEntry.customer || leadEntry.name || '',
+          part: leadEntry.part || '', phone: leadEntry.phone || '',
+          status: status, notes: notes } });
+      }
       if (msg) { msg.textContent = 'Status saved.'; msg.style.color = '#16a34a'; }
     });
   });
@@ -440,6 +552,11 @@ document.getElementById('yardAddCarForm').addEventListener('submit', function(e)
     var list = addedCars(code);
     list.push(car);
     saveAddedCars(code, list);
+    yardSync('addCar', { car: {
+      date: todayISO(), stock: stock, vin: vin,
+      year: year, make: make, model: model,
+      notes: notes, status: 'For parts \u2014 listed',
+      photos: (photos || []).slice(0, 3) } });
     bumpNextStock(code);
     document.getElementById('yardNext').textContent = nextStock(code);
     document.getElementById('yardExampleStock').textContent = nextStock(code);
@@ -473,6 +590,7 @@ document.getElementById('yardLoginForm').addEventListener('submit', function(e){
   msg.textContent = '';
   try { localStorage.setItem(SESSION_KEY, code); } catch(e){}
   showDash(code);
+  flushYardQueue(code);
 });
 document.getElementById('yardLogout').addEventListener('click', function(){
   try { localStorage.removeItem(SESSION_KEY); } catch(e){}
@@ -481,7 +599,7 @@ document.getElementById('yardLogout').addEventListener('click', function(){
 (function(){
   var saved = null;
   try { saved = localStorage.getItem(SESSION_KEY); } catch(e){}
-  if (saved && YARDS[saved]) { showDash(saved); }
+  if (saved && YARDS[saved]) { showDash(saved); flushYardQueue(saved); }
 })();
 </script>
 </body>
