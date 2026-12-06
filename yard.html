@@ -1,1 +1,488 @@
-PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAiPgo8dGl0bGU+WWFyZCBMb2dpbiDigJQgTU9QVUxMPC90aXRsZT4KPG1ldGEgbmFtZT0iZGVzY3JpcHRpb24iIGNvbnRlbnQ9IllhcmQgbG9naW4gZm9yIE1vUHVsbCBBdXRvIHBhcnRuZXIgeWFyZHMuIEVudGVyIHlvdXIgeWFyZCBjb2RlIGFuZCBQSU4gdG8gc2VlIG9ubHkgeW91ciBjYXJzLCBwaWN0dXJlcyBhbmQgbGVhZHMuIj4KPG1ldGEgbmFtZT0icm9ib3RzIiBjb250ZW50PSJub2luZGV4LCBub2ZvbGxvdyI+CjxsaW5rIHJlbD0iY2Fub25pY2FsIiBocmVmPSJodHRwczovL3d3dy5tb3B1bGwuY29tL3lhcmQuaHRtbCI+CjxsaW5rIHJlbD0ibWFuaWZlc3QiIGhyZWY9Im1hbmlmZXN0LndlYm1hbmlmZXN0Ij4KPG1ldGEgbmFtZT0idGhlbWUtY29sb3IiIGNvbnRlbnQ9IiNlZWY0ZmEiPgo8bWV0YSBuYW1lPSJhcHBsZS1tb2JpbGUtd2ViLWFwcC1jYXBhYmxlIiBjb250ZW50PSJ5ZXMiPgo8bWV0YSBuYW1lPSJhcHBsZS1tb2JpbGUtd2ViLWFwcC10aXRsZSIgY29udGVudD0iTW9QdWxsIFlhcmQiPgo8bGluayByZWw9ImFwcGxlLXRvdWNoLWljb24iIGhyZWY9ImFwcGxlLXRvdWNoLWljb24ucG5nIj4KPGxpbmsgcmVsPSJwcmVjb25uZWN0IiBocmVmPSJodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tIj4KPGxpbmsgcmVsPSJwcmVjb25uZWN0IiBocmVmPSJodHRwczovL2ZvbnRzLmdzdGF0aWMuY29tIiBjcm9zc29yaWdpbj4KPGxpbmsgaHJlZj0iaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1BcmNoaXZvK0JsYWNrJmZhbWlseT1JbnRlcjp3Z2h0QDQwMDs2MDA7NzAwOzkwMCZkaXNwbGF5PXN3YXAiIHJlbD0ic3R5bGVzaGVldCI+CjxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj0ic3R5bGVzLmNzcyI+CjxzdHlsZT4KLnlhcmQtY29kZXtmb250LWZhbWlseTonQXJjaGl2byBCbGFjaycsc2Fucy1zZXJpZjtsZXR0ZXItc3BhY2luZzoycHg7dGV4dC10cmFuc2Zvcm06dXBwZXJjYXNlfQouc3RhdHVzLWJ0bnN7ZGlzcGxheTpmbGV4O2ZsZXgtd3JhcDp3cmFwO2dhcDo4cHg7bWFyZ2luOjEwcHggMH0KLnN0YXR1cy1idG5zIGJ1dHRvbntib3JkZXI6MnB4IHNvbGlkICMwMGI4ZDk7YmFja2dyb3VuZDojZmZmO2NvbG9yOiMwMDdhOTk7Zm9udC13ZWlnaHQ6NzAwO2ZvbnQtc2l6ZToxNHB4O3BhZGRpbmc6OHB4IDEycHg7Ym9yZGVyLXJhZGl1czoyMHB4O2N1cnNvcjpwb2ludGVyfQouc3RhdHVzLWJ0bnMgYnV0dG9uLm9ue2JhY2tncm91bmQ6IzAwYjhkOTtjb2xvcjojZmZmfQouc3RhdHVzLWJ0bnMgYnV0dG9uLmRvbmV7YmFja2dyb3VuZDojMTZhMzRhO2JvcmRlci1jb2xvcjojMTZhMzRhO2NvbG9yOiNmZmZ9Ci55YXJkLWxlYWRze3dpZHRoOjEwMCU7Ym9yZGVyLWNvbGxhcHNlOmNvbGxhcHNlO21hcmdpbjoxMHB4IDB9Ci55YXJkLWxlYWRzIHRoLC55YXJkLWxlYWRzIHRke2JvcmRlcjoxcHggc29saWQgI2Q3ZTNlZTtwYWRkaW5nOjhweDt0ZXh0LWFsaWduOmxlZnQ7Zm9udC1zaXplOjE0cHh9Ci55YXJkLWxlYWRzIHRoe2JhY2tncm91bmQ6I2U4ZjRmODtjb2xvcjojMDA3YTk5fQoueWFyZC10aHVtYnMgaW1ne3dpZHRoOjMyJTtib3JkZXItcmFkaXVzOjhweDttYXJnaW46MnB4fQoubG9nb3V0LWJ0bntib3JkZXI6MnB4IHNvbGlkICNlMTFkMmU7YmFja2dyb3VuZDojZmZmO2NvbG9yOiNlMTFkMmU7Zm9udC13ZWlnaHQ6NzAwO3BhZGRpbmc6OHB4IDE2cHg7Ym9yZGVyLXJhZGl1czoyMHB4O2N1cnNvcjpwb2ludGVyfQo8L3N0eWxlPgo8L2hlYWQ+Cjxib2R5Pgo8aGVhZGVyIGNsYXNzPSJzaXRlIj4KICA8YSBjbGFzcz0ibG9nbyIgaHJlZj0iaW5kZXguaHRtbCI+TU9QVUxMPHNwYW4+LkNPTTwvc3Bhbj48L2E+CiAgPGEgY2xhc3M9ImNhbGwtaGVhZCIgaHJlZj0idGVsOisxNzMyODc0MzQ0MyI+JiMxMjgyMjI7IENBTEwgTk9XPC9hPgogIDxidXR0b24gY2xhc3M9Im1lbnUtYnRuIiBpZD0ibWVudUJ0biIgYXJpYS1sYWJlbD0iTWVudSIgYXJpYS1leHBhbmRlZD0iZmFsc2UiPiYjOTc3Njs8L2J1dHRvbj4KICA8bmF2IGNsYXNzPSJtYWluIiBpZD0ibWFpbk5hdiI+PGEgaHJlZj0iaW5kZXguaHRtbCI+SG9tZTwvYT48YSBocmVmPSJidXkuaHRtbCI+V2UgQnV5IENhcnM8L2E+PGEgaHJlZj0icGFydHMuaHRtbCI+QXV0byBQYXJ0czwvYT48YSBocmVmPSJib2R5Lmh0bWwiPkNvbGxpc2lvbiBSZXBhaXI8L2E+PGEgaHJlZj0iY2Fycy5odG1sIj5DYXJzIEZvciBTYWxlPC9hPjxhIGhyZWY9InRvd2luZy5odG1sIj5BdXRvIFRyYW5zcG9ydDwvYT48YSBocmVmPSJzY3JhcC5odG1sIj5XZSBCdXkgU2NyYXA8L2E+PGEgaHJlZj0iYWJvdXQuaHRtbCI+QWJvdXQ8L2E+PGEgaHJlZj0iY29udGFjdC5odG1sIj5Db250YWN0PC9hPjxhIGhyZWY9InlhcmQuaHRtbCIgY2xhc3M9ImFjdGl2ZSI+WWFyZCBMb2dpbjwvYT48L25hdj4KPC9oZWFkZXI+CjxtYWluPgoKPHNlY3Rpb24gY2xhc3M9InBhZ2UtaGVybyI+PGgxPllhcmQgTG9naW48L2gxPjxwPkZvciBNb1B1bGwgcGFydG5lciB5YXJkcyDigJQgc2VlIG9ubHkgeW91ciBjYXJzLCBwaWN0dXJlcyBhbmQgbGVhZHMuPC9wPjxwPjxhIGNsYXNzPSJjYWxsYnRuIiBocmVmPSJ0ZWw6KzE3MzI4NzQzNDQzIj5DYWxsIG9yIHRleHQgNzMyLTg3NC0zNDQzPC9hPjwvcD48L3NlY3Rpb24+Cgo8IS0tID09PT09PT09PT09PSBMT0dJTiA9PT09PT09PT09PT0gLS0+CjxkaXYgaWQ9InlhcmRMb2dpbiI+CiAgPGZvcm0gY2xhc3M9ImxlYWQiIGlkPSJ5YXJkTG9naW5Gb3JtIj4KICAgIDxoMyBzdHlsZT0ibWFyZ2luLXRvcDowIj5Mb2cgaW4gdG8geW91ciB5YXJkPC9oMz4KICAgIDxwPkVudGVyIHRoZSA8c3Ryb25nPjMtbGV0dGVyIHlhcmQgY29kZTwvc3Ryb25nPiBhbmQgdGhlIDxzdHJvbmc+NC1udW1iZXIgUElOPC9zdHJvbmc+IE1vUHVsbCBzZW50IHlvdS48L3A+CiAgICA8bGFiZWwgZm9yPSJ5YXJkQ29kZSI+WWFyZCBDb2RlICgzIGxldHRlcnMpPC9sYWJlbD4KICAgIDxpbnB1dCBpZD0ieWFyZENvZGUiIG5hbWU9ImNvZGUiIHR5cGU9InRleHQiIG1heGxlbmd0aD0iMyIgYXV0b2NvbXBsZXRlPSJvZmYiIHBsYWNlaG9sZGVyPSJJTlQiIHN0eWxlPSJ0ZXh0LXRyYW5zZm9ybTp1cHBlcmNhc2UiIHJlcXVpcmVkPgogICAgPGxhYmVsIGZvcj0ieWFyZFBpbiI+WWFyZCBQSU4gKDQgbnVtYmVycyk8L2xhYmVsPgogICAgPGlucHV0IGlkPSJ5YXJkUGluIiBuYW1lPSJwaW4iIHR5cGU9InBhc3N3b3JkIiBpbnB1dG1vZGU9Im51bWVyaWMiIG1heGxlbmd0aD0iNCIgYXV0b2NvbXBsZXRlPSJvZmYiIHBsYWNlaG9sZGVyPSLigKLigKLigKLigKIiIHJlcXVpcmVkPgogICAgPGJ1dHRvbiBjbGFzcz0ic3VibWl0IiB0eXBlPSJzdWJtaXQiPkxvZyBJbiAmcmFycjs8L2J1dHRvbj4KICAgIDxwIGNsYXNzPSJmb3JtLW1zZyIgaWQ9InlhcmRMb2dpbk1zZyI+PC9wPgogICAgPHAgc3R5bGU9ImZvbnQtc2l6ZToxNHB4Ij5UaXA6IGFkZCB0aGlzIHBhZ2UgdG8geW91ciBwaG9uZSdzIGhvbWUgc2NyZWVuIChicm93c2VyIG1lbnUgJnJhcnI7IEFkZCB0byBIb21lIHNjcmVlbikgZm9yIG9uZS10YXAgbG9naW4uIFlvdSBzdGF5IGxvZ2dlZCBpbiBvbiB0aGlzIHBob25lIHVudGlsIHlvdSBsb2cgb3V0LjwvcD4KICA8L2Zvcm0+CjwvZGl2PgoKPCEtLSA9PT09PT09PT09PT0gREFTSEJPQVJEIChoaWRkZW4gdW50aWwgbG9naW4pID09PT09PT09PT09PSAtLT4KPGRpdiBpZD0ieWFyZERhc2giIHN0eWxlPSJkaXNwbGF5Om5vbmUiPgogIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgPGgzIHN0eWxlPSJtYXJnaW4tdG9wOjAiPldlbGNvbWUgPHNwYW4gaWQ9InlhcmROYW1lIj48L3NwYW4+PC9oMz4KICAgIDxwIHN0eWxlPSJmb250LXNpemU6MThweDtmb250LXdlaWdodDo3MDA7Y29sb3I6IzAwN2E5OTttYXJnaW46NHB4IDAgMTJweCI+TGV0J3MgbWFrZSB0b2RheSBhIGdyZWF0IG9uZSE8L3A+CiAgICA8cD5ZYXJkIGNvZGU6IDxzdHJvbmcgY2xhc3M9InlhcmQtY29kZSIgaWQ9InlhcmRDb2RlTGFiZWwiPjwvc3Ryb25nPiAmbmJzcDvigKImbmJzcDsgTmV4dCBzdG9jayBudW1iZXI6IDxzdHJvbmcgaWQ9InlhcmROZXh0Ij48L3N0cm9uZz48L3A+CiAgICA8cCBzdHlsZT0iZm9udC1zaXplOjE0cHgiPllvdSBzZWUgb25seSB5b3VyIHlhcmQncyBjYXJzLCBwaWN0dXJlcyBhbmQgbGVhZHMuIEFueXRoaW5nIHlvdSBuZWVkIGNoYW5nZWQsIGNhbGwgb3IgdGV4dCBNb1B1bGwgYXQgNzMyLTg3NC0zNDQzLjwvcD4KICAgIDxidXR0b24gY2xhc3M9ImxvZ291dC1idG4iIHR5cGU9ImJ1dHRvbiIgaWQ9InlhcmRMb2dvdXQiPkxvZyBPdXQ8L2J1dHRvbj4KICA8L2Rpdj4KCiAgPGgyPllvdXIgY2FyczwvaDI+CiAgPGRpdiBpZD0ieWFyZENhcnMiPjwvZGl2PgoKICA8aDI+WW91ciBsZWFkcyDigJQgeW91ciBzaGVldDwvaDI+CiAgPHA+TGVhZHMgdGhhdCBjb21lIGluIGZvciB5b3VyIGNhcnMsIGZyb20gTW9QdWxsLiBPbmx5IHlvdXIgeWFyZCdzIGxlYWRzIGFyZSBzaG93biBoZXJlIOKAlCBub3RoaW5nIGZyb20gYW55IG90aGVyIHlhcmQuPC9wPgogIDxkaXYgaWQ9InlhcmRMZWFkcyI+PC9kaXY+CiAgPHAgc3R5bGU9ImZvbnQtc2l6ZToxNHB4Ij5OZXcgbGVhZHMgZnJvbSBtb3B1bGwuY29tIGFyZSBhZGRlZCB0byB5b3VyIHNoZWV0IGJ5IE1vUHVsbCBhbmQgd2lsbCBzaG93IHVwIGhlcmUuIElmIGEgY3VzdG9tZXIgY2FsbHMgYWJvdXQgb25lIG9mIHlvdXIgY2FycywgdGVsbCBNb1B1bGwgdGhlIHN0b2NrIG51bWJlciAoZm9yIGV4YW1wbGUgPHNwYW4gaWQ9InlhcmRFeGFtcGxlU3RvY2siPjwvc3Bhbj4pIHNvIHRoZSBsZWFkIGdvZXMgdG8geW91ciBzaGVldC48L3A+CjwvZGl2PgoKPC9tYWluPgo8Zm9vdGVyIGNsYXNzPSJzaXRlIj4KICA8ZGl2IGNsYXNzPSJmb290Z3JpZCI+CiAgICA8ZGl2PjxzdHJvbmcgc3R5bGU9ImNvbG9yOiMwMGU1ZmYiPk1PUFVMTC5DT008L3N0cm9uZz48YnI+TkogYXV0byBwYXJ0cywgcmVwYWlycywgY2FzaCBmb3IgY2Fycywgc2NyYXAgbWV0YWwgJmFtcDsgZXhwb3J0cy48YnI+TmV3YXJrLCBOSiBhcmVhPC9kaXY+CiAgICA8ZGl2PjxzdHJvbmc+Q29udGFjdCBNb1B1bGw8L3N0cm9uZz48YnI+Q2FsbCBvciB0ZXh0IDxhIGhyZWY9InRlbDorMTczMjg3NDM0NDMiPjczMi04NzQtMzQ0MzwvYT48YnI+T3BlbiAyNC83IG9ubGluZTxicj5QaWNrdXA6IDI0Lzc8L2Rpdj4KICA8L2Rpdj4KICA8cCBzdHlsZT0ibWFyZ2luLXRvcDoxOHB4Ij5GcmVlIHRvd2luZyBpbmNsdWRlZCAmYnVsbDsgV2UgYWNjZXB0IGFueSBjb25kaXRpb24gJmJ1bGw7IFNhbWUtZGF5IGRlbGl2ZXJ5IG9uIG1vc3QgcGFydHMgJmJ1bGw7IExpY2Vuc2VkICZhbXA7IGluc3VyZWQ8YnI+JmNvcHk7IDIwMjYgTW9QdWxsIEF1dG8g4oCUIE1PUFVMTC5DT008L3A+CjwvZm9vdGVyPgoKPG5hdiBjbGFzcz0iYm90dG9tbmF2Ij48YSBocmVmPSJpbmRleC5odG1sIj4mIzg5NjI7IEhvbWU8L2E+PGEgaHJlZj0iaW5kZXguaHRtbCNzZXJ2aWNlcyI+RXhwbG9yZTwvYT48YSBocmVmPSJjb250YWN0Lmh0bWwiPkNvbnRhY3Q8L2E+PC9uYXY+CjxzY3JpcHQgc3JjPSJtYWluLmpzIj48L3NjcmlwdD4KPHNjcmlwdD4KLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICBZQVJEIExPR0lOIENPTkZJRyDigJQgREVGQVVMVCBQSU5zLgogICBDYXIgaGFzIE5PVCBjaG9zZW4gdGhlc2UgUElOcyDigJQgdGhleSBhcmUgZGVmYXVsdHMgZm9yIGhpbSB0bwogICBzZW5kIHRvIHRoZSB5YXJkcyBhbmQgY2hhbmdlIGFueSB0aW1lLiBDaGFuZ2UgYSBQSU4gaGVyZSBhbmQKICAgcmVkZXBsb3k7IHRoZSB5YXJkJ3Mgb2xkIFBJTiBzdG9wcyB3b3JraW5nLgogICBZYXJkIGNvZGUgKDMgbGV0dGVycykgKyA0LW51bWJlciBQSU4gPSBob3cgZWFjaCB5YXJkIGxvZ3MgaW4uCiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KdmFyIFlBUkRTID0gewogIElOVDogeyBwaW46ICcxMzU3JywgbmFtZTogJ0ludGVybmF0aW9uYWwgVXNlZCBBdXRvIFBhcnRzJywgY2l0eTogJ05ld2FyaywgTkonLCBuZXh0OiAnSU5ULTAwOCcgfSwKICBUTkU6IHsgcGluOiAnMzU3OScsIG5hbWU6ICdUJkUgQXV0byBXcmVja2VycycsICAgICAgICAgICAgICBjaXR5OiAnQXZlbmVsLCBOSicsIG5leHQ6ICdUTkUtMDAxJyB9LAogIE5LTTogeyBwaW46ICc4NjQyJywgbmFtZTogJ05ld2FyayBNb3RvcnMnLCAgICAgICAgICAgICAgICAgY2l0eTogJ05ld2FyaywgTkonLCBuZXh0OiAnTktNLTAwMScgfQp9OwoKLyogQ2FycyBzZWVkZWQgZnJvbSB0aGUgbGl2ZSBDYXJzIEZvciBTYWxlIHBhZ2UgKGNhcnMuaHRtbCkuCiAgIElOVCBjYXJzIGFyZSB0aGUgcmVhbCBsaXN0aW5ncyBhbHJlYWR5IG9uIHRoZSBzaXRlOyBUTkUgYW5kIE5LTQogICBoYXZlIG5vIGNhcnMgb24gdGhlIHNpdGUgeWV0LCBzbyB0aGVpciBkYXNoYm9hcmRzIHN0YXJ0IGVtcHR5CiAgIGF0IFRORS0wMDEgLyBOS00tMDAxLiBObyBvdGhlciB5YXJkJ3MgY2FycyBhcmUgZXZlciBzaG93bi4gKi8KdmFyIFlBUkRfQ0FSUyA9IHsKICBJTlQ6IFsKICAgIHsgc3RvY2s6ICdJTlQtMDAxJywgdGl0bGU6ICcyMDAxIFRveW90YSA0UnVubmVyIFNSNSA0V0QnLCBzcGVjOiAnU2lsdmVyIOKAoiAzLjRMIFY2IGF1dG9tYXRpYyDigKIgNFdEIOKAoiBHcmF5IGNsb3RoIGludGVyaW9yIOKAoiBCdWlsdCAwNi8wMSwgSmFwYW4nLCBwcmljZTogJyQxLDIzNCcsIG5vdGVzOiAnRnJvbnQgbGVmdCBoZWFkbGlnaHQgYXJlYSBkYW1hZ2VkLCBob29kIHBhaW50IHdlYXIsIHJlYXIgYnVtcGVyIGRlbnQuJywgcGhvdG9zOiBbJ2ludC0wMDEtMS5qcGcnLCdpbnQtMDAxLTIuanBnJywnaW50LTAwMS0zLmpwZycsJ2ludC0wMDEtNC5qcGcnLCdpbnQtMDAxLTUuanBnJywnaW50LTAwMS02LmpwZycsJ2ludC0wMDEtNy5qcGcnLCdpbnQtMDAxLTguanBnJywnaW50LTAwMS05LmpwZycsJ2ludC0wMDEtMTAuanBnJ10gfSwKICAgIHsgc3RvY2s6ICdJTlQtMDAyJywgdGl0bGU6ICcyMDExIEhvbmRhIENSLVogSHlicmlkJywgc3BlYzogJ0JsYWNrIOKAoiAxLjVMIElNQSBoeWJyaWQsIG1hbnVhbCB0cmFuc21pc3Npb24g4oCiIEdyYXkgY2xvdGggaW50ZXJpb3Ig4oCiIEJ1aWx0IDEwLzEwLCBKYXBhbicsIHByaWNlOiAnJDEsMjM0Jywgbm90ZXM6ICdGcm9udCByaWdodCBoZWFkbGlnaHQgbWlzc2luZywgZnJvbnQgcmlnaHQgZmVuZGVyIGNydXNoZWQsIGhvb2QgcnVzdCBhdCBlZGdlLicsIHBob3RvczogWydpbnQtMDAyLTEuanBnJywnaW50LTAwMi0yLmpwZycsJ2ludC0wMDItMy5qcGcnLCdpbnQtMDAyLTQuanBnJywnaW50LTAwMi01LmpwZycsJ2ludC0wMDItNi5qcGcnLCdpbnQtMDAyLTcuanBnJywnaW50LTAwMi04LmpwZycsJ2ludC0wMDItOS5qcGcnLCdpbnQtMDAyLTEwLmpwZyddIH0sCiAgICB7IHN0b2NrOiAnSU5ULTAwMycsIHRpdGxlOiAnMjAxMCBIb25kYSBDaXZpYyBTZWRhbicsIHNwZWM6ICdHcmF5IOKAoiAxLjhMIOKAoiBCbGFjayBsZWF0aGVyIGludGVyaW9yIOKAoiBCdWlsdCAwNi8xMCwgQ2FuYWRhJywgcHJpY2U6ICckMSwyMzQnLCBub3RlczogJ0Zyb250IGxlZnQgaG9vZCwgZmVuZGVyIGFuZCBidW1wZXIgY3J1c2hlZCwgZHJpdmVyIGFpcmJhZyBkZXBsb3llZC4nLCBwaG90b3M6IFsnaW50LTAwMy0xLmpwZycsJ2ludC0wMDMtMi5qcGcnLCdpbnQtMDAzLTMuanBnJywnaW50LTAwMy00LmpwZycsJ2ludC0wMDMtNS5qcGcnLCdpbnQtMDAzLTYuanBnJ10gfSwKICAgIHsgc3RvY2s6ICdJTlQtMDA0JywgdGl0bGU6ICcyMDE0IE5pc3NhbiBTZW50cmEgU1YnLCBzcGVjOiAnRGFyayBncmF5IOKAoiAxLjhMJywgcHJpY2U6ICckMSwyMzQnLCBub3RlczogJ0Zyb250IGJ1bXBlciBzY3VmZmVkLCBob29kIHBhaW50IHBlZWxpbmcuJywgcGhvdG9zOiBbJ2ludC0wMDQtMS5qcGcnLCdpbnQtMDA0LTIuanBnJywnaW50LTAwNC0zLmpwZycsJ2ludC0wMDQtNC5qcGcnXSB9LAogICAgeyBzdG9jazogJ0lOVC0wMDYnLCB0aXRsZTogJzIwMTUgVm9sa3N3YWdlbiBQYXNzYXQnLCBzcGVjOiAnR3JheSDigKIgMS44VCDigKIgQnVpbHQgMTAvMjAxNCcsIHByaWNlOiAnJDEsMjM0Jywgbm90ZXM6ICdGcm9udCBidW1wZXIgZGV0YWNoZWQsIGRyaXZlciBkb29yIG1pc3NpbmcsIHJlYXIgdHJ1bmsgZGFtYWdlZCwgcmlnaHQgcmVhciB0YWlsbGlnaHQgbWlzc2luZy4nLCBwaG90b3M6IFsnaW50LTAwNi0xLmpwZycsJ2ludC0wMDYtMi5qcGcnLCdpbnQtMDA2LTMuanBnJywnaW50LTAwNi00LmpwZycsJ2ludC0wMDYtNS5qcGcnLCdpbnQtMDA2LTYuanBnJywnaW50LTAwNi03LmpwZyddIH0sCiAgICB7IHN0b2NrOiAnSU5ULTAwNycsIHRpdGxlOiAnMjAxNSBKZWVwIEdyYW5kIENoZXJva2VlIDR4NCcsIHNwZWM6ICdXaGl0ZSDigKIgMy42TCBWNiDigKIgNHg0JywgcHJpY2U6ICckMSwyMzQnLCBub3RlczogJ0Zyb250IGVuZCBzbWFzaGVkLCBkcml2ZXIgZG9vciBvZmYsIHdpbmRzaGllbGQgY3JhY2tlZC4nLCBwaG90b3M6IFsnaW50LTAwNy0xLmpwZycsJ2ludC0wMDctMi5qcGcnLCdpbnQtMDA3LTMuanBnJ10gfQogIF0sCiAgVE5FOiBbXSwKICBOS006IFtdCn07CgovKiBMZWFkcyBwZXIgeWFyZCDigJQgdGhpcyBpcyBZT1VSIHlhcmQncyBzaGVldCB2aWV3LCBmaWx0ZXJlZCB0byB5b3VyCiAgIHlhcmQgb25seS4gTm8gbGVhZHMgaGF2ZSBiZWVuIHJlY29yZGVkIGluIHRoZSBwb3J0YWwgZm9yIGFueSB5YXJkCiAgIHlldCwgc28gZXZlcnkgeWFyZCBzdGFydHMgd2l0aCBhbiBlbXB0eSBzaGVldC4gTmV3IGxlYWRzIHRoYXQgY29tZQogICBpbiBmb3IgYSB5YXJkJ3Mgc3RvY2sgbnVtYmVycyBhcmUgYWRkZWQgdG8gdGhhdCB5YXJkJ3Mgc2hlZXQgYnkKICAgTW9QdWxsLiAoTGl2ZSBzeW5jIGZyb20gTW9QdWxsJ3MgaW50ZXJuYWwgbGVhZCBzaGVldCBuZWVkcyBhCiAgIHNtYWxsIGJhY2tlbmQgc3RlcCDigJQgc2VlIHRoZSBidWlsZCByZXBvcnQuKSAqLwp2YXIgWUFSRF9MRUFEUyA9IHsgSU5UOiBbXSwgVE5FOiBbXSwgTktNOiBbXSB9OwoKdmFyIFNUQVRVU0VTID0gWydTdGlsbCBoYXZlIGl0IC8gQXZhaWxhYmxlJywgJ091dCBhbmQgcmVhZHkgZm9yIHBpY2t1cCcsICdPdXQgb24gZGVsaXZlcnkgdHJ1Y2snLCAnRGVsaXZlcmVkIC8gUGlja2VkIHVwIOKAlCBDb21wbGV0ZWQnXTsKdmFyIFNFU1NJT05fS0VZID0gJ21vcHVsbC15YXJkLXNlc3Npb24nOwoKZnVuY3Rpb24gZXNjKHMpeyByZXR1cm4gU3RyaW5nKHMpLnJlcGxhY2UoLyYvZywnJmFtcDsnKS5yZXBsYWNlKC88L2csJyZsdDsnKS5yZXBsYWNlKC8+L2csJyZndDsnKS5yZXBsYWNlKC8iL2csJyZxdW90OycpOyB9CmZ1bmN0aW9uIGNhclN0YXR1cyhzdG9jayl7CiAgdHJ5IHsgcmV0dXJuIGxvY2FsU3RvcmFnZS5nZXRJdGVtKCdtb3B1bGwteWFyZC1zdGF0dXMtJyArIHN0b2NrKSB8fCBTVEFUVVNFU1swXTsgfSBjYXRjaChlKXsgcmV0dXJuIFNUQVRVU0VTWzBdOyB9Cn0KZnVuY3Rpb24gc2V0Q2FyU3RhdHVzKHN0b2NrLCBzdGF0dXMpewogIHRyeSB7IGxvY2FsU3RvcmFnZS5zZXRJdGVtKCdtb3B1bGwteWFyZC1zdGF0dXMtJyArIHN0b2NrLCBzdGF0dXMpOyB9IGNhdGNoKGUpe30KfQpmdW5jdGlvbiByZW5kZXJDYXJzKGNvZGUpewogIHZhciBib3ggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgneWFyZENhcnMnKTsKICB2YXIgY2FycyA9IFlBUkRfQ0FSU1tjb2RlXSB8fCBbXTsKICBpZiAoIWNhcnMubGVuZ3RoKXsKICAgIGJveC5pbm5lckhUTUwgPSAnPGRpdiBjbGFzcz0iY2FyZCI+PHA+PHN0cm9uZz5ObyBjYXJzIHlldC48L3N0cm9uZz48L3A+PHA+WW91ciBmaXJzdCBjYXIgd2lsbCBiZSBzdG9jayBudW1iZXIgPHN0cm9uZz4nICsgZXNjKFlBUkRTW2NvZGVdLm5leHQpICsgJzwvc3Ryb25nPi4gQ2FycyBNb1B1bGwgbGlzdHMgZnJvbSB5b3VyIHlhcmQgd2lsbCBzaG93IHVwIGhlcmUgd2l0aCB0aGVpciBwaWN0dXJlcy48L3A+PC9kaXY+JzsKICAgIHJldHVybjsKICB9CiAgYm94LmlubmVySFRNTCA9IGNhcnMubWFwKGZ1bmN0aW9uKGMpewogICAgdmFyIHN0ID0gY2FyU3RhdHVzKGMuc3RvY2spOwogICAgdmFyIHRodW1icyA9IGMucGhvdG9zLm1hcChmdW5jdGlvbihwLGkpewogICAgICByZXR1cm4gJzxpbWcgc3JjPSInICsgZXNjKHApICsgJyIgYWx0PSInICsgZXNjKGMudGl0bGUpICsgJyDigJQgJyArIGVzYyhjLnN0b2NrKSArICcsIHBob3RvICcgKyAoaSsxKSArICciIGxvYWRpbmc9ImxhenkiPic7CiAgICB9KS5qb2luKCcnKTsKICAgIHZhciBidG5zID0gU1RBVFVTRVMubWFwKGZ1bmN0aW9uKHMpewogICAgICB2YXIgY2xzID0gKHMgPT09IHN0KSA/ICdvbicgKyAocy5pbmRleE9mKCdEZWxpdmVyZWQnKSA9PT0gMCA/ICcgZG9uZScgOiAnJykgOiAnJzsKICAgICAgcmV0dXJuICc8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9IicgKyBjbHMgKyAnIiBkYXRhLXN0b2NrPSInICsgZXNjKGMuc3RvY2spICsgJyIgZGF0YS1zdGF0dXM9IicgKyBlc2MocykgKyAnIj4nICsgZXNjKHMpICsgJzwvYnV0dG9uPic7CiAgICB9KS5qb2luKCcnKTsKICAgIHJldHVybiAnPGRpdiBjbGFzcz0iY2FyZCI+PGltZyBzcmM9IicgKyBlc2MoYy5waG90b3NbMF0pICsgJyIgYWx0PSInICsgZXNjKGMudGl0bGUpICsgJyDigJQgJyArIGVzYyhjLnN0b2NrKSArICcsIGZyb250IHZpZXciIHN0eWxlPSJ3aWR0aDoxMDAlO2JvcmRlci1yYWRpdXM6MTBweDttYXJnaW4tYm90dG9tOjEwcHgiIGxvYWRpbmc9ImxhenkiPicKICAgICAgKyAnPGgzPicgKyBlc2MoYy50aXRsZSkgKyAnIOKAlCBQYXJ0aW5nIE91dCDigJQgJyArIGVzYyhjLnN0b2NrKSArICc8L2gzPicKICAgICAgKyAnPHAgY2xhc3M9InByaWNlIj4nICsgZXNjKGMucHJpY2UpICsgJzwvcD4nCiAgICAgICsgJzxwPjxzdHJvbmc+U3RvY2sgJyArIGVzYyhjLnN0b2NrKSArICc8L3N0cm9uZz4g4oCiICcgKyBlc2MoYy5zcGVjKSArICc8L3A+JwogICAgICArICc8cD48c3Ryb25nPlBhcnRpbmcgb3V0IG9ubHkuIEZPUiBQQVJUUyBPTkxZIOKAlCBOTyBUSVRMRS48L3N0cm9uZz4gJyArIGVzYyhjLm5vdGVzKSArICc8L3A+JwogICAgICArICc8cCBjbGFzcz0ieWFyZC10aHVtYnMiPicgKyB0aHVtYnMgKyAnPC9wPicKICAgICAgKyAnPHA+PHN0cm9uZz5TdGF0dXM6PC9zdHJvbmc+ICcgKyBlc2Moc3QpICsgJzwvcD4nCiAgICAgICsgJzxkaXYgY2xhc3M9InN0YXR1cy1idG5zIj4nICsgYnRucyArICc8L2Rpdj4nCiAgICAgICsgJzxzcGFuIGNsYXNzPSJ0YWciPk5ld2FyaywgTko8L3NwYW4+IDxzcGFuIGNsYXNzPSJ0YWciPicgKyBlc2MoYy5zdG9jaykgKyAnPC9zcGFuPjwvZGl2Pic7CiAgfSkuam9pbignJyk7CiAgYm94LnF1ZXJ5U2VsZWN0b3JBbGwoJy5zdGF0dXMtYnRucyBidXR0b24nKS5mb3JFYWNoKGZ1bmN0aW9uKGIpewogICAgYi5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGZ1bmN0aW9uKCl7CiAgICAgIHNldENhclN0YXR1cyhiLmdldEF0dHJpYnV0ZSgnZGF0YS1zdG9jaycpLCBiLmdldEF0dHJpYnV0ZSgnZGF0YS1zdGF0dXMnKSk7CiAgICAgIHJlbmRlckNhcnMoY29kZSk7CiAgICB9KTsKICB9KTsKfQpmdW5jdGlvbiByZW5kZXJMZWFkcyhjb2RlKXsKICB2YXIgYm94ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3lhcmRMZWFkcycpOwogIHZhciBsZWFkcyA9IFlBUkRfTEVBRFNbY29kZV0gfHwgW107CiAgaWYgKCFsZWFkcy5sZW5ndGgpewogICAgYm94LmlubmVySFRNTCA9ICc8ZGl2IGNsYXNzPSJjYXJkIj48cD48c3Ryb25nPk5vIGxlYWRzIHlldCBmb3IgeW91ciBjYXJzLjwvc3Ryb25nPjwvcD48cD5XaGVuIGEgY3VzdG9tZXIgYXNrcyBhYm91dCBvbmUgb2YgeW91ciBjYXJzLCB0aGUgbGVhZCBnb2VzIHRvIHlvdXIgc2hlZXQgaGVyZSDigJQgZGF0ZSwgc3RvY2sgbnVtYmVyLCBjdXN0b21lciwgcGFydCB3YW50ZWQsIGFuZCBwaG9uZSDigJQgYW5kIE1vUHVsbCB3aWxsIGxldCB5b3Uga25vdy4gWW91ciBzaGVldCBzaG93cyBvbmx5IHlvdXIgeWFyZC48L3A+PC9kaXY+JzsKICAgIHJldHVybjsKICB9CiAgdmFyIHJvd3MgPSBsZWFkcy5tYXAoZnVuY3Rpb24obCl7CiAgICByZXR1cm4gJzx0cj48dGQ+JyArIGVzYyhsLmRhdGUpICsgJzwvdGQ+PHRkPicgKyBlc2MobC5zdG9jaykgKyAnPC90ZD48dGQ+JyArIGVzYyhsLm5hbWUpICsgJzwvdGQ+PHRkPicgKyBlc2MobC5wYXJ0KSArICc8L3RkPjx0ZD4nICsgZXNjKGwucGhvbmUpICsgJzwvdGQ+PHRkPicgKyBlc2MobC5zdGF0dXMpICsgJzwvdGQ+PC90cj4nOwogIH0pLmpvaW4oJycpOwogIGJveC5pbm5lckhUTUwgPSAnPHRhYmxlIGNsYXNzPSJ5YXJkLWxlYWRzIj48dHI+PHRoPkRhdGU8L3RoPjx0aD5TdG9jazwvdGg+PHRoPkN1c3RvbWVyPC90aD48dGg+UGFydCB3YW50ZWQ8L3RoPjx0aD5QaG9uZTwvdGg+PHRoPlN0YXR1czwvdGg+PC90cj4nICsgcm93cyArICc8L3RhYmxlPic7Cn0KZnVuY3Rpb24gc2hvd0Rhc2goY29kZSl7CiAgdmFyIHkgPSBZQVJEU1tjb2RlXTsKICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgneWFyZExvZ2luJykuc3R5bGUuZGlzcGxheSA9ICdub25lJzsKICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgneWFyZERhc2gnKS5zdHlsZS5kaXNwbGF5ID0gJyc7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3lhcmROYW1lJykudGV4dENvbnRlbnQgPSB5Lm5hbWU7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3lhcmRDb2RlTGFiZWwnKS50ZXh0Q29udGVudCA9IGNvZGUgKyAnIOKAlCAnICsgeS5jaXR5OwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd5YXJkTmV4dCcpLnRleHRDb250ZW50ID0geS5uZXh0OwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd5YXJkRXhhbXBsZVN0b2NrJykudGV4dENvbnRlbnQgPSB5Lm5leHQ7CiAgcmVuZGVyQ2Fycyhjb2RlKTsKICByZW5kZXJMZWFkcyhjb2RlKTsKfQpmdW5jdGlvbiBzaG93TG9naW4oKXsKICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgneWFyZExvZ2luJykuc3R5bGUuZGlzcGxheSA9ICcnOwogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd5YXJkRGFzaCcpLnN0eWxlLmRpc3BsYXkgPSAnbm9uZSc7Cn0KZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3lhcmRMb2dpbkZvcm0nKS5hZGRFdmVudExpc3RlbmVyKCdzdWJtaXQnLCBmdW5jdGlvbihlKXsKICBlLnByZXZlbnREZWZhdWx0KCk7CiAgdmFyIGNvZGUgPSAoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3lhcmRDb2RlJykudmFsdWUgfHwgJycpLnRyaW0oKS50b1VwcGVyQ2FzZSgpOwogIHZhciBwaW4gPSAoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3lhcmRQaW4nKS52YWx1ZSB8fCAnJykudHJpbSgpOwogIHZhciBtc2cgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgneWFyZExvZ2luTXNnJyk7CiAgaWYgKCFZQVJEU1tjb2RlXSB8fCBZQVJEU1tjb2RlXS5waW4gIT09IHBpbil7CiAgICBtc2cudGV4dENvbnRlbnQgPSAnV3JvbmcgeWFyZCBjb2RlIG9yIFBJTiDigJQgcGxlYXNlIHRyeSBhZ2Fpbi4nOwogICAgbXNnLnN0eWxlLmNvbG9yID0gJyNjMjQxMGMnOwogICAgcmV0dXJuOwogIH0KICBtc2cudGV4dENvbnRlbnQgPSAnJzsKICB0cnkgeyBsb2NhbFN0b3JhZ2Uuc2V0SXRlbShTRVNTSU9OX0tFWSwgY29kZSk7IH0gY2F0Y2goZSl7fQogIHNob3dEYXNoKGNvZGUpOwp9KTsKZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3lhcmRMb2dvdXQnKS5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGZ1bmN0aW9uKCl7CiAgdHJ5IHsgbG9jYWxTdG9yYWdlLnJlbW92ZUl0ZW0oU0VTU0lPTl9LRVkpOyB9IGNhdGNoKGUpe30KICBzaG93TG9naW4oKTsKfSk7CihmdW5jdGlvbigpewogIHZhciBzYXZlZCA9IG51bGw7CiAgdHJ5IHsgc2F2ZWQgPSBsb2NhbFN0b3JhZ2UuZ2V0SXRlbShTRVNTSU9OX0tFWSk7IH0gY2F0Y2goZSl7fQogIGlmIChzYXZlZCAmJiBZQVJEU1tzYXZlZF0pIHsgc2hvd0Rhc2goc2F2ZWQpOyB9Cn0pKCk7Cjwvc2NyaXB0Pgo8L2JvZHk+CjwvaHRtbD4K
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yard Login — MOPULL</title>
+<meta name="description" content="Yard login for MoPull Auto partner yards. Enter your yard code and PIN to see only your cars, pictures and leads.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.mopull.com/yard.html">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#eef4fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MoPull Yard">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.yard-code{font-family:'Archivo Black',sans-serif;letter-spacing:2px;text-transform:uppercase}
+.status-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status-btns button{border:2px solid #00b8d9;background:#fff;color:#007a99;font-weight:700;font-size:14px;padding:8px 12px;border-radius:20px;cursor:pointer}
+.status-btns button.on{background:#00b8d9;color:#fff}
+.status-btns button.done{background:#16a34a;border-color:#16a34a;color:#fff}
+.yard-leads{width:100%;border-collapse:collapse;margin:10px 0}
+.yard-leads th,.yard-leads td{border:1px solid #d7e3ee;padding:8px;text-align:left;font-size:14px}
+.yard-leads th{background:#e8f4f8;color:#007a99}
+.yard-thumbs img{width:32%;border-radius:8px;margin:2px}
+.logout-btn{border:2px solid #e11d2e;background:#fff;color:#e11d2e;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer}
+.yard-actions{display:grid;gap:12px;margin:16px 0}
+.yard-action-btn{display:block;width:100%;text-align:left;background:#e11d2e;color:#fff;border:none;border-radius:14px;padding:18px;font-size:18px;font-weight:900;font-family:'Archivo Black',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(225,29,46,.35)}
+.yard-action-btn small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:14px;margin-top:4px;opacity:.95}
+.yard-action-btn.alt{background:#007a99;box-shadow:0 4px 14px rgba(0,122,153,.35)}
+.yard-action-btn.alt2{background:#0f2a44;box-shadow:0 4px 14px rgba(15,42,68,.35)}
+.back-btn{border:2px solid #007a99;background:#fff;color:#007a99;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer;margin-bottom:10px}
+.note-box{width:100%;min-height:64px;border:2px solid #d7e3ee;border-radius:10px;padding:10px;font-family:'Inter',sans-serif;font-size:14px;margin:8px 0}
+.note-save{border:2px solid #16a34a;background:#16a34a;color:#fff;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer}
+.gone-btn{border:2px solid #e11d2e;background:#fff;color:#e11d2e;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer;margin-top:8px}
+.gone-btn.on{background:#e11d2e;color:#fff}
+.lead-status{width:100%;padding:8px;border:2px solid #d7e3ee;border-radius:10px;font-family:'Inter',sans-serif;font-size:14px}
+.lead-note{width:100%;min-height:48px;border:2px solid #d7e3ee;border-radius:10px;padding:8px;font-family:'Inter',sans-serif;font-size:14px;margin-top:6px}
+.lead-note.need-note{border-color:#e11d2e;background:#fff5f5}
+.lead-warn{color:#c2410c;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="index.html">MOPULL<span>.COM</span></a>
+  <a class="call-head" href="tel:+17328743443">&#128222; CALL NOW</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <nav class="main" id="mainNav"><a href="index.html">Home</a><a href="buy.html">We Buy Cars</a><a href="parts.html">Auto Parts</a><a href="body.html">Collision Repair</a><a href="cars.html">Cars For Sale</a><a href="towing.html">Auto Transport</a><a href="scrap.html">We Buy Scrap</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="yard.html" class="active">Yard Login</a></nav>
+</header>
+<main>
+
+<section class="page-hero"><h1>Yard Login</h1><p>For MoPull partner yards — see only your cars, pictures and leads.</p><p><a class="callbtn" href="tel:+17328743443">Call or text 732-874-3443</a></p></section>
+
+<!-- ============ LOGIN ============ -->
+<div id="yardLogin">
+  <form class="lead" id="yardLoginForm">
+    <h3 style="margin-top:0">Log in to your yard</h3>
+    <p>Enter the <strong>3-letter yard code</strong> and the <strong>4-number PIN</strong> MoPull sent you.</p>
+    <label for="yardCode">Yard Code (3 letters)</label>
+    <input id="yardCode" name="code" type="text" maxlength="3" autocomplete="off" placeholder="INT" style="text-transform:uppercase" required>
+    <label for="yardPin">Yard PIN (4 numbers)</label>
+    <input id="yardPin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" required>
+    <button class="submit" type="submit">Log In &rarr;</button>
+    <p class="form-msg" id="yardLoginMsg"></p>
+    <p style="font-size:14px">Tip: add this page to your phone's home screen (browser menu &rarr; Add to Home screen) for one-tap login. You stay logged in on this phone until you log out.</p>
+  </form>
+</div>
+
+<!-- ============ DASHBOARD (hidden until login) ============ -->
+<div id="yardDash" style="display:none">
+  <div class="card">
+    <h3 style="margin-top:0">Welcome <span id="yardName"></span></h3>
+    <p style="font-size:18px;font-weight:700;color:#007a99;margin:4px 0 12px">Let's make today a great one!</p>
+    <p>Yard code: <strong class="yard-code" id="yardCodeLabel"></strong> &nbsp;•&nbsp; Next stock number: <strong id="yardNext"></strong></p>
+    <p style="font-size:14px">You see only your yard's cars, pictures and leads. Anything you need changed, call or text MoPull at 732-874-3443.</p>
+    <button class="logout-btn" type="button" id="yardLogout">Log Out</button>
+  </div>
+
+  <!-- Landing view: three action buttons only — no car list here. -->
+  <div id="yardHome">
+    <div class="yard-actions">
+      <button type="button" class="yard-action-btn" id="btnInventory">Manage Yard Inventory<small>See all your cars and pictures — mark a car gone, update its status, add notes.</small></button>
+      <button type="button" class="yard-action-btn alt" id="btnAddCar">Add Cars for Sale<small>Add a car from your yard — photos, year, make and model.</small></button>
+      <button type="button" class="yard-action-btn alt2" id="btnLeads">Sales Leads<small>See the leads for your cars and update each one.</small></button>
+    </div>
+  </div>
+
+  <!-- ============ VIEW 1: INVENTORY ============ -->
+  <div id="viewInventory" style="display:none">
+    <button type="button" class="back-btn" data-back>&larr; Back</button>
+    <h2>Manage Yard Inventory</h2>
+    <p>Your cars, with pictures. If a car is no longer there, check it off — it comes off your inventory and MoPull will mark it sold on Marketplace.</p>
+    <div id="yardCars"></div>
+    <div id="yardRemoved"></div>
+  </div>
+
+  <!-- ============ VIEW 2: ADD A CAR ============ -->
+  <div id="viewAddCar" style="display:none">
+    <button type="button" class="back-btn" data-back>&larr; Back</button>
+    <h2>Add Cars for Sale</h2>
+    <p>Add a car from your yard. It gets your yard's next stock number and shows up in your inventory. MoPull lists it for sale after that.</p>
+    <form class="lead" id="yardAddCarForm">
+      <label for="addYear">Year</label>
+      <input id="addYear" type="number" min="1950" max="2027" placeholder="2015" required>
+      <label for="addMake">Make</label>
+      <input id="addMake" type="text" placeholder="Toyota" required>
+      <label for="addModel">Model</label>
+      <input id="addModel" type="text" placeholder="Camry" required>
+      <label for="addVin">VIN (optional — take a photo of the VIN sticker if you can)</label>
+      <input id="addVin" type="text" maxlength="17" placeholder="17-character VIN" style="text-transform:uppercase">
+      <label for="addPrice">Price (optional)</label>
+      <input id="addPrice" type="text" placeholder="$1,234">
+      <label for="addNotes">Notes / damage (optional)</label>
+      <textarea id="addNotes" class="note-box" placeholder="e.g. Front bumper damaged, engine runs"></textarea>
+      <label for="addPhotos">Photos — front, side, back, engine bay, then the VIN sticker last</label>
+      <input id="addPhotos" type="file" accept="image/*" multiple>
+      <button class="submit" type="submit">Add This Car &rarr;</button>
+      <p class="form-msg" id="addCarMsg"></p>
+    </form>
+  </div>
+
+  <!-- ============ VIEW 3: SALES LEADS ============ -->
+  <div id="viewLeads" style="display:none">
+    <button type="button" class="back-btn" data-back>&larr; Back</button>
+    <h2>Sales Leads</h2>
+    <p>Leads that come in for your cars, from MoPull. Only your yard's leads are shown here — nothing from any other yard. Pick a status for each lead and add a note if you need to.</p>
+    <div id="yardLeads"></div>
+    <p style="font-size:14px">New leads from mopull.com are added to your sheet by MoPull and will show up here. If a customer calls about one of your cars, tell MoPull the stock number (for example <span id="yardExampleStock"></span>) so the lead goes to your sheet.</p>
+  </div>
+</div>
+
+</main>
+<footer class="site">
+  <div class="footgrid">
+    <div><strong style="color:#00e5ff">MOPULL.COM</strong><br>NJ auto parts, repairs, cash for cars, scrap metal &amp; exports.<br>Newark, NJ area</div>
+    <div><strong>Contact MoPull</strong><br>Call or text <a href="tel:+17328743443">732-874-3443</a><br>Open 24/7 online<br>Pickup: 24/7</div>
+  </div>
+  <p style="margin-top:18px">Free towing included &bull; We accept any condition &bull; Same-day delivery on most parts &bull; Licensed &amp; insured<br>&copy; 2026 MoPull Auto — MOPULL.COM</p>
+</footer>
+
+<nav class="bottomnav"><a href="index.html">&#8962; Home</a><a href="index.html#services">Explore</a><a href="contact.html">Contact</a></nav>
+<script src="main.js"></script>
+<script>
+/* ================================================================
+   YARD LOGIN CONFIG — DEFAULT PINs.
+   Car has NOT chosen these PINs — they are defaults for him to
+   send to the yards and change any time. Change a PIN here and
+   redeploy; the yard's old PIN stops working.
+   Yard code (3 letters) + 4-number PIN = how each yard logs in.
+   ================================================================ */
+var YARDS = {
+  INT: { pin: '1357', name: 'International Used Auto Parts', city: 'Newark, NJ', next: 'INT-008' },
+  TNE: { pin: '3579', name: 'T&E Auto Wreckers',              city: 'Avenel, NJ', next: 'TNE-001' },
+  NKM: { pin: '8642', name: 'Newark Motors',                 city: 'Newark, NJ', next: 'NKM-001' }
+};
+
+/* Cars seeded from the live Cars For Sale page (cars.html).
+   INT cars are the real listings already on the site; TNE and NKM
+   have no cars on the site yet, so their dashboards start empty
+   at TNE-001 / NKM-001. No other yard's cars are ever shown. */
+var YARD_CARS = {
+  INT: [
+    { stock: 'INT-001', title: '2001 Toyota 4Runner SR5 4WD', spec: 'Silver • 3.4L V6 automatic • 4WD • Gray cloth interior • Built 06/01, Japan', price: '$1,234', notes: 'Front left headlight area damaged, hood paint wear, rear bumper dent.', photos: ['int-001-1.jpg','int-001-2.jpg','int-001-3.jpg','int-001-4.jpg','int-001-5.jpg','int-001-6.jpg','int-001-7.jpg','int-001-8.jpg','int-001-9.jpg','int-001-10.jpg'] },
+    { stock: 'INT-002', title: '2011 Honda CR-Z Hybrid', spec: 'Black • 1.5L IMA hybrid, manual transmission • Gray cloth interior • Built 10/10, Japan', price: '$1,234', notes: 'Front right headlight missing, front right fender crushed, hood rust at edge.', photos: ['int-002-1.jpg','int-002-2.jpg','int-002-3.jpg','int-002-4.jpg','int-002-5.jpg','int-002-6.jpg','int-002-7.jpg','int-002-8.jpg','int-002-9.jpg','int-002-10.jpg'] },
+    { stock: 'INT-003', title: '2010 Honda Civic Sedan', spec: 'Gray • 1.8L • Black leather interior • Built 06/10, Canada', price: '$1,234', notes: 'Front left hood, fender and bumper crushed, driver airbag deployed.', photos: ['int-003-1.jpg','int-003-2.jpg','int-003-3.jpg','int-003-4.jpg','int-003-5.jpg','int-003-6.jpg'] },
+    { stock: 'INT-004', title: '2014 Nissan Sentra SV', spec: 'Dark gray • 1.8L', price: '$1,234', notes: 'Front bumper scuffed, hood paint peeling.', photos: ['int-004-1.jpg','int-004-2.jpg','int-004-3.jpg','int-004-4.jpg'] },
+    { stock: 'INT-006', title: '2015 Volkswagen Passat', spec: 'Gray • 1.8T • Built 10/2014', price: '$1,234', notes: 'Front bumper detached, driver door missing, rear trunk damaged, right rear taillight missing.', photos: ['int-006-1.jpg','int-006-2.jpg','int-006-3.jpg','int-006-4.jpg','int-006-5.jpg','int-006-6.jpg','int-006-7.jpg'] },
+    { stock: 'INT-007', title: '2015 Jeep Grand Cherokee 4x4', spec: 'White • 3.6L V6 • 4x4', price: '$1,234', notes: 'Front end smashed, driver door off, windshield cracked.', photos: ['int-007-1.jpg','int-007-2.jpg','int-007-3.jpg'] }
+  ],
+  TNE: [],
+  NKM: []
+};
+
+/* Leads per yard — this is YOUR yard's sheet view, filtered to your
+   yard only. No leads have been recorded in the portal for any yard
+   yet, so every yard starts with an empty sheet. New leads that come
+   in for a yard's stock numbers are added to that yard's sheet by
+   MoPull. (Live sync from MoPull's internal lead sheet needs a
+   small backend step — see the build report.) */
+var YARD_LEADS = { INT: [], TNE: [], NKM: [] };
+
+var STATUSES = ['Still have it / Available', 'Out and ready for pickup', 'Out on delivery truck', 'Delivered / Picked up — Completed'];
+/* Lead statuses, in order. A new lead arrives with NO status.
+   "We don't have it" requires a note saying where it's ordered from. */
+var LEAD_STATUSES = [
+  { value: '', label: 'No status yet' },
+  { value: 'Pending', label: 'Pending — working on it' },
+  { value: 'Ordering', label: "We don't have it — we're ordering it from another place" },
+  { value: 'Ready', label: 'Out and ready for pickup' },
+  { value: 'Delivery', label: 'Out for delivery' },
+  { value: 'Completed', label: 'Completed' }
+];
+var SESSION_KEY = 'mopull-yard-session';
+var CURRENT_YARD = null;
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+/* ---- car status (per stock number) ---- */
+function carStatus(stock){ return lsGet('mopull-yard-status-' + stock) || STATUSES[0]; }
+function setCarStatus(stock, status){ lsSet('mopull-yard-status-' + stock, status); }
+
+/* ---- per-car notes (per stock number) ---- */
+function carNote(stock){ return lsGet('mopull-yard-note-' + stock) || ''; }
+function setCarNote(stock, note){ lsSet('mopull-yard-note-' + stock, note); }
+
+/* ---- cars removed as "no longer here" (per yard) ---- */
+function removedStocks(code){
+  try { return JSON.parse(lsGet('mopull-yard-removed-' + code) || '[]'); } catch(e){ return []; }
+}
+function setRemovedStocks(code, list){ lsSet('mopull-yard-removed-' + code, JSON.stringify(list)); }
+function markCarGone(code, stock){
+  var list = removedStocks(code);
+  if (list.indexOf(stock) === -1) { list.push(stock); setRemovedStocks(code, list); }
+}
+function unmarkCarGone(code, stock){
+  setRemovedStocks(code, removedStocks(code).filter(function(s){ return s !== stock; }));
+}
+
+/* ---- cars added by the yard itself (per yard, this phone) ---- */
+function addedCars(code){
+  try { return JSON.parse(lsGet('mopull-yard-added-' + code) || '[]'); } catch(e){ return []; }
+}
+function saveAddedCars(code, list){ lsSet('mopull-yard-added-' + code, JSON.stringify(list)); }
+function allCars(code){ return (YARD_CARS[code] || []).concat(addedCars(code)); }
+function nextStock(code){
+  var saved = lsGet('mopull-yard-next-' + code);
+  if (saved) return saved;
+  return YARDS[code].next;
+}
+function bumpNextStock(code){
+  var n = nextStock(code);
+  var m = n.match(/^(.*?)(\d+)$/);
+  if (!m) return n;
+  var next = m[1] + String(parseInt(m[2], 10) + 1).padStart(m[2].length, '0');
+  lsSet('mopull-yard-next-' + code, next);
+  return next;
+}
+
+/* ---- lead status + notes (per lead id, this yard only) ---- */
+function leadState(id){
+  try { return JSON.parse(lsGet('mopull-yard-lead-' + id) || '{}'); } catch(e){ return {}; }
+}
+function setLeadState(id, st){ lsSet('mopull-yard-lead-' + id, JSON.stringify(st)); }
+function leadId(code, i, l){ return code + '-' + i + '-' + (l.stock || '') + '-' + (l.name || '').replace(/\W+/g,''); }
+
+function showView(name){
+  document.getElementById('yardHome').style.display = (name === 'home') ? '' : 'none';
+  document.getElementById('viewInventory').style.display = (name === 'inventory') ? '' : 'none';
+  document.getElementById('viewAddCar').style.display = (name === 'add') ? '' : 'none';
+  document.getElementById('viewLeads').style.display = (name === 'leads') ? '' : 'none';
+  if (name === 'inventory') renderCars(CURRENT_YARD);
+  if (name === 'leads') renderLeads(CURRENT_YARD);
+}
+
+function renderCars(code){
+  var box = document.getElementById('yardCars');
+  var removedBox = document.getElementById('yardRemoved');
+  var removed = removedStocks(code);
+  var cars = allCars(code).filter(function(c){ return removed.indexOf(c.stock) === -1; });
+  if (!cars.length){
+    box.innerHTML = '<div class="card"><p><strong>No cars yet.</strong></p><p>Your first car will be stock number <strong>' + esc(nextStock(code)) + '</strong>. Cars MoPull lists from your yard will show up here with their pictures — or add one with the "Add Cars for Sale" button.</p></div>';
+  } else {
+    box.innerHTML = cars.map(function(c){
+      var st = carStatus(c.stock);
+      var note = carNote(c.stock);
+      var thumbs = c.photos.map(function(p,i){
+        return '<img src="' + esc(p) + '" alt="' + esc(c.title) + ' — ' + esc(c.stock) + ', photo ' + (i+1) + '" loading="lazy">';
+      }).join('');
+      var btns = STATUSES.map(function(s){
+        var cls = (s === st) ? 'on' + (s.indexOf('Delivered') === 0 ? ' done' : '') : '';
+        return '<button type="button" class="' + cls + '" data-stock="' + esc(c.stock) + '" data-status="' + esc(s) + '">' + esc(s) + '</button>';
+      }).join('');
+      return '<div class="card"><img src="' + esc(c.photos[0] || '') + '" alt="' + esc(c.title) + ' — ' + esc(c.stock) + ', front view" style="width:100%;border-radius:10px;margin-bottom:10px" loading="lazy">'
+        + '<h3>' + esc(c.title) + ' — Parting Out — ' + esc(c.stock) + '</h3>'
+        + '<p class="price">' + esc(c.price || '') + '</p>'
+        + '<p><strong>Stock ' + esc(c.stock) + '</strong> • ' + esc(c.spec || '') + '</p>'
+        + '<p><strong>Parting out only. FOR PARTS ONLY — NO TITLE.</strong> ' + esc(c.notes || '') + '</p>'
+        + (c.photos.length ? '<p class="yard-thumbs">' + thumbs + '</p>' : '')
+        + '<p><strong>Status:</strong> ' + esc(st) + '</p>'
+        + '<div class="status-btns">' + btns + '</div>'
+        + '<label for="note-' + esc(c.stock) + '"><strong>Notes for this car</strong> — e.g. "we sold the hood already"</label>'
+        + '<textarea id="note-' + esc(c.stock) + '" class="note-box" data-note-stock="' + esc(c.stock) + '" placeholder="Add a note for this car — what parts are already sold, what to tell customers…">' + esc(note) + '</textarea>'
+        + '<button type="button" class="note-save" data-save-note="' + esc(c.stock) + '">Save Note</button>'
+        + '<p class="form-msg" id="noteMsg-' + esc(c.stock) + '"></p>'
+        + '<label style="display:block;margin-top:12px"><input type="checkbox" data-gone="' + esc(c.stock) + '"> This car is no longer here</label>'
+        + '<button type="button" class="gone-btn" data-gone-btn="' + esc(c.stock) + '">Remove from inventory</button>'
+        + '<p style="font-size:13px">When you remove a car, it comes off your inventory and MoPull will mark it sold on Marketplace.</p>'
+        + '<span class="tag">Newark, NJ</span> <span class="tag">' + esc(c.stock) + '</span></div>';
+    }).join('');
+  }
+  var gone = allCars(code).filter(function(c){ return removed.indexOf(c.stock) !== -1; });
+  removedBox.innerHTML = gone.length ? '<h3>Cars no longer here</h3>' + gone.map(function(c){
+    return '<div class="card"><p><strong>' + esc(c.title) + ' — ' + esc(c.stock) + '</strong> — marked as no longer here. MoPull will mark it sold on Marketplace.</p><button type="button" class="back-btn" data-undo-gone="' + esc(c.stock) + '">Put it back in inventory</button></div>';
+  }).join('') : '';
+  box.querySelectorAll('.status-btns button').forEach(function(b){
+    b.addEventListener('click', function(){
+      setCarStatus(b.getAttribute('data-stock'), b.getAttribute('data-status'));
+      renderCars(code);
+    });
+  });
+  box.querySelectorAll('[data-save-note]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var stock = b.getAttribute('data-save-note');
+      var ta = document.getElementById('note-' + stock);
+      setCarNote(stock, ta ? ta.value : '');
+      var m = document.getElementById('noteMsg-' + stock);
+      if (m) { m.textContent = 'Note saved.'; m.style.color = '#16a34a'; }
+    });
+  });
+  box.querySelectorAll('[data-gone-btn]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var stock = b.getAttribute('data-gone-btn');
+      var card = b.closest('.card');
+      var cb = card ? card.querySelector('[data-gone="' + stock + '"]') : null;
+      if (cb && !cb.checked){
+        if (!window.confirm('Mark ' + stock + ' as no longer here? It will come off your inventory and MoPull will mark it sold on Marketplace.')) return;
+      }
+      markCarGone(code, stock);
+      renderCars(code);
+    });
+  });
+  removedBox.querySelectorAll('[data-undo-gone]').forEach(function(b){
+    b.addEventListener('click', function(){
+      unmarkCarGone(code, b.getAttribute('data-undo-gone'));
+      renderCars(code);
+    });
+  });
+}
+
+function renderLeads(code){
+  var box = document.getElementById('yardLeads');
+  var leads = YARD_LEADS[code] || [];
+  if (!leads.length){
+    box.innerHTML = '<div class="card"><p><strong>No leads yet for your cars.</strong></p><p>When a customer asks about one of your cars, the lead goes to your sheet here — date, stock number, customer, part wanted, and phone — and MoPull will let you know. Your sheet shows only your yard.</p></div>';
+    return;
+  }
+  box.innerHTML = leads.map(function(l, i){
+    var id = leadId(code, i, l);
+    var st = leadState(id);
+    var opts = LEAD_STATUSES.map(function(o){
+      return '<option value="' + esc(o.value) + '"' + ((st.status || '') === o.value ? ' selected' : '') + '>' + esc(o.label) + '</option>';
+    }).join('');
+    return '<div class="card"><p><strong>' + esc(l.date) + ' — Stock ' + esc(l.stock) + '</strong></p>'
+      + '<p>Customer: <strong>' + esc(l.name) + '</strong> • Part wanted: <strong>' + esc(l.part) + '</strong> • Phone: ' + esc(l.phone) + '</p>'
+      + '<label for="leadStatus-' + esc(id) + '"><strong>Status</strong></label>'
+      + '<select id="leadStatus-' + esc(id) + '" class="lead-status" data-lead="' + esc(id) + '">' + opts + '</select>'
+      + '<label for="leadNote-' + esc(id) + '"><strong>Notes</strong> — if you pick "we don\'t have it", say here where you\'re ordering it from</label>'
+      + '<textarea id="leadNote-' + esc(id) + '" class="lead-note" data-lead-note="' + esc(id) + '" placeholder="Notes for this lead…">' + esc(st.notes || '') + '</textarea>'
+      + '<p class="lead-warn" id="leadWarn-' + esc(id) + '"></p>'
+      + '<button type="button" class="note-save" data-save-lead="' + esc(id) + '">Save Status &amp; Notes</button>'
+      + '<p class="form-msg" id="leadMsg-' + esc(id) + '"></p></div>';
+  }).join('');
+  box.querySelectorAll('[data-save-lead]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-save-lead');
+      var sel = document.getElementById('leadStatus-' + id);
+      var ta = document.getElementById('leadNote-' + id);
+      var warn = document.getElementById('leadWarn-' + id);
+      var msg = document.getElementById('leadMsg-' + id);
+      var status = sel ? sel.value : '';
+      var notes = ta ? ta.value.trim() : '';
+      if (status === 'Ordering' && !notes){
+        if (warn) warn.textContent = 'Please add a note saying where you\'re ordering it from.';
+        if (ta) ta.classList.add('need-note');
+        if (msg) msg.textContent = '';
+        return;
+      }
+      if (warn) warn.textContent = '';
+      if (ta) ta.classList.remove('need-note');
+      setLeadState(id, { status: status, notes: notes });
+      if (msg) { msg.textContent = 'Status saved.'; msg.style.color = '#16a34a'; }
+    });
+  });
+  box.querySelectorAll('.lead-status').forEach(function(sel){
+    sel.addEventListener('change', function(){
+      var id = sel.getAttribute('data-lead');
+      var ta = document.getElementById('leadNote-' + id);
+      var warn = document.getElementById('leadWarn-' + id);
+      if (sel.value === 'Ordering'){
+        if (ta) ta.classList.add('need-note');
+        if (warn) warn.textContent = 'Please add a note saying where you\'re ordering it from.';
+      } else {
+        if (ta) ta.classList.remove('need-note');
+        if (warn) warn.textContent = '';
+      }
+    });
+  });
+}
+
+function showDash(code){
+  CURRENT_YARD = code;
+  var y = YARDS[code];
+  document.getElementById('yardLogin').style.display = 'none';
+  document.getElementById('yardDash').style.display = '';
+  document.getElementById('yardName').textContent = y.name;
+  document.getElementById('yardCodeLabel').textContent = code + ' — ' + y.city;
+  document.getElementById('yardNext').textContent = nextStock(code);
+  document.getElementById('yardExampleStock').textContent = nextStock(code);
+  showView('home');
+}
+function showLogin(){
+  CURRENT_YARD = null;
+  document.getElementById('yardLogin').style.display = '';
+  document.getElementById('yardDash').style.display = 'none';
+}
+document.getElementById('btnInventory').addEventListener('click', function(){ showView('inventory'); });
+document.getElementById('btnAddCar').addEventListener('click', function(){ showView('add'); });
+document.getElementById('btnLeads').addEventListener('click', function(){ showView('leads'); });
+document.querySelectorAll('[data-back]').forEach(function(b){
+  b.addEventListener('click', function(){ showView('home'); });
+});
+document.getElementById('yardAddCarForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var code = CURRENT_YARD;
+  if (!code) return;
+  var year = document.getElementById('addYear').value.trim();
+  var make = document.getElementById('addMake').value.trim();
+  var model = document.getElementById('addModel').value.trim();
+  var vin = (document.getElementById('addVin').value || '').trim().toUpperCase();
+  var price = document.getElementById('addPrice').value.trim() || '$1,234';
+  var notes = document.getElementById('addNotes').value.trim();
+  var files = document.getElementById('addPhotos').files;
+  var msg = document.getElementById('addCarMsg');
+  var stock = nextStock(code);
+  var done = function(photos){
+    var car = {
+      stock: stock,
+      title: year + ' ' + make + ' ' + model,
+      spec: (vin ? 'VIN ' + vin + ' • ' : '') + make + ' ' + model,
+      price: price,
+      notes: notes,
+      photos: photos
+    };
+    var list = addedCars(code);
+    list.push(car);
+    saveAddedCars(code, list);
+    bumpNextStock(code);
+    document.getElementById('yardNext').textContent = nextStock(code);
+    document.getElementById('yardExampleStock').textContent = nextStock(code);
+    msg.textContent = stock + ' added to your inventory. MoPull will list it for sale.';
+    msg.style.color = '#16a34a';
+    document.getElementById('yardAddCarForm').reset();
+  };
+  if (!files || !files.length) { done([]); return; }
+  var readers = [];
+  var photos = [];
+  var remaining = files.length;
+  for (var i = 0; i < files.length; i++){
+    (function(f){
+      var r = new FileReader();
+      r.onload = function(){ photos.push(r.result); if (--remaining === 0) done(photos); };
+      r.onerror = function(){ if (--remaining === 0) done(photos); };
+      r.readAsDataURL(f);
+    })(files[i]);
+  }
+});
+document.getElementById('yardLoginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var code = (document.getElementById('yardCode').value || '').trim().toUpperCase();
+  var pin = (document.getElementById('yardPin').value || '').trim();
+  var msg = document.getElementById('yardLoginMsg');
+  if (!YARDS[code] || YARDS[code].pin !== pin){
+    msg.textContent = 'Wrong yard code or PIN — please try again.';
+    msg.style.color = '#c2410c';
+    return;
+  }
+  msg.textContent = '';
+  try { localStorage.setItem(SESSION_KEY, code); } catch(e){}
+  showDash(code);
+});
+document.getElementById('yardLogout').addEventListener('click', function(){
+  try { localStorage.removeItem(SESSION_KEY); } catch(e){}
+  showLogin();
+});
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem(SESSION_KEY); } catch(e){}
+  if (saved && YARDS[saved]) { showDash(saved); }
+})();
+</script>
+</body>
+</html>

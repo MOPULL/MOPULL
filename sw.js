@@ -1,1 +1,19 @@
-LyogTW9QdWxsIHNlcnZpY2Ugd29ya2VyIOKAlCBjYWNoZXMgdGhlIHNpdGUgc2hlbGwgc28gaXQgb3BlbnMgZmFzdCBhbmQgd29ya3Mgb2ZmbGluZS1pc2ggKi8KY29uc3QgQ0FDSEUgPSAnbW9wdWxsLXYxMCc7CmNvbnN0IENPUkUgPSBbJ2luZGV4Lmh0bWwnLCdidXkuaHRtbCcsJ3BhcnRzLmh0bWwnLCdjYXJzLmh0bWwnLCd0b3dpbmcuaHRtbCcsJ2JvZHkuaHRtbCcsJ3NjcmFwLmh0bWwnLCdjb250YWN0Lmh0bWwnLCdhYm91dC5odG1sJywneWFyZC5odG1sJywnc3R5bGVzLmNzcycsJ21haW4uanMnLCdtYW5pZmVzdC53ZWJtYW5pZmVzdCcsJ2ljb24tMTkyLmpwZycsJ2ljb24tNTEyLmpwZycsJ2hlcm8uanBnJywnaW50LTAwMS0xLmpwZycsJ2ludC0wMDItMS5qcGcnLCdpbnQtMDAzLTEuanBnJywnaW50LTAwNC0xLmpwZycsJ2ludC0wMDYtMS5qcGcnLCdpbnQtMDA3LTEuanBnJ107CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIChlKSA9PiB7CiAgZS53YWl0VW50aWwoY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oKGMpID0+IGMuYWRkQWxsKENPUkUpKS50aGVuKCgpID0+IHNlbGYuc2tpcFdhaXRpbmcoKSkpOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIChlKSA9PiB7CiAgZS53YWl0VW50aWwoY2FjaGVzLmtleXMoKS50aGVuKChrZXlzKSA9PiBQcm9taXNlLmFsbChrZXlzLmZpbHRlcigoaykgPT4gayAhPT0gQ0FDSEUpLm1hcCgoaykgPT4gY2FjaGVzLmRlbGV0ZShrKSkpKS50aGVuKCgpID0+IHNlbGYuY2xpZW50cy5jbGFpbSgpKSk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgKGUpID0+IHsKICBpZiAoZS5yZXF1ZXN0Lm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCkudGhlbigoaGl0KSA9PiBoaXQgfHwgZmV0Y2goZS5yZXF1ZXN0KS50aGVuKChyZXMpID0+IHsKICAgICAgY29uc3QgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbigoYykgPT4gYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KSk7CiAgICAgIHJldHVybiByZXM7CiAgICB9KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJ2luZGV4Lmh0bWwnKSkpCiAgKTsKfSk7Cg==
+/* MoPull service worker — caches the site shell so it opens fast and works offline-ish */
+const CACHE = 'mopull-v11';
+const CORE = ['index.html','buy.html','parts.html','cars.html','towing.html','body.html','scrap.html','contact.html','about.html','yard.html','styles.css','main.js','manifest.webmanifest','icon-192.jpg','icon-512.jpg','hero.jpg','int-001-1.jpg','int-002-1.jpg','int-003-1.jpg','int-004-1.jpg','int-006-1.jpg','int-007-1.jpg'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(e.request, copy));
+      return res;
+    }).catch(() => caches.match('index.html')))
+  );
+});
