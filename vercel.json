@@ -1,0 +1,64 @@
+{
+  "rewrites": [
+    {
+      "destination": "/privacy-policy.html",
+      "source": "/privacy-policy"
+    },
+    {
+      "destination": "/buy.html",
+      "source": "/buy"
+    },
+    {
+      "destination": "/parts.html",
+      "source": "/parts"
+    },
+    {
+      "destination": "/body.html",
+      "source": "/body"
+    },
+    {
+      "destination": "/cars.html",
+      "source": "/cars"
+    },
+    {
+      "destination": "/towing.html",
+      "source": "/towing"
+    },
+    {
+      "destination": "/scrap.html",
+      "source": "/scrap"
+    },
+    {
+      "destination": "/about.html",
+      "source": "/about"
+    },
+    {
+      "destination": "/contact.html",
+      "source": "/contact"
+    },
+    {
+      "destination": "/yard.html",
+      "source": "/yard"
+    },
+    {
+      "destination": "/auction.html",
+      "source": "/auction"
+    },
+    {
+      "destination": "/auction-car.html",
+      "source": "/auction-car"
+    },
+    {
+      "destination": "/cars-clean.html",
+      "source": "/cars-clean"
+    },
+    {
+      "destination": "/cars-salvage.html",
+      "source": "/cars-salvage"
+    },
+    {
+      "destination": "/signup.html",
+      "source": "/signup"
+    }
+  ]
+}

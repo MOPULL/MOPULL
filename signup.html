@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create New Account — MOPULL</title>
+<meta name="description" content="Create a MoPull Auto account. Yards, dealers, repair shops and private individuals — sign up and MoPull will send your yard code and PIN after verifying it.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.mopull.com/signup.html">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#eef4fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MoPull Yard">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Signup form (Dec 9 2026, Car): same card look as the yard login. */
+.su-row{display:flex;gap:10px;flex-wrap:wrap}
+.su-row>div{flex:1;min-width:140px}
+.su-radio{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
+.su-radio .check-label{margin:4px 0}
+.su-radio .check-label small{display:block;font-weight:400;color:#5b7285}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="index.html"><img src="mopull-logo-header.png" alt="MoPull Auto" width="260" height="26"></a>
+  <a class="call-head" href="tel:+17328743443">&#128222; CALL NOW</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <nav class="main" id="mainNav"><a href="index.html">Home</a><a href="buy.html">We Buy Cars</a><a href="parts.html">Auto Parts</a><a href="body.html">Collision Repair</a><a href="cars.html">Cars For Sale</a><a href="towing.html">Auto Transport</a><a href="scrap.html">We Buy Scrap</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="yard.html">Login</a></nav>
+</header>
+<main>
+
+<section class="page-hero compact"><h1>Create New Account</h1><p><a class="callbtn" href="tel:+17328743443">Call or text 732-874-3443</a></p></section>
+
+<!-- ============ SIGNUP (Dec 9 2026, Car) ============
+     No password is ever asked for or stored here. MoPull verifies
+     the signup, then emails the applicant their yard code (3 letters)
+     and PIN so they can log in through the Login page. -->
+<form class="lead" id="signupForm" data-success-msg="Thanks! We got your signup request. After we verify it, MoPull will email your yard code and PIN to the email you gave us.">
+  <h3 style="margin-top:0">Sign up for a MoPull login</h3>
+  <p>Yards, dealers, repair shops and private individuals — fill this in and we will verify it. After we verify, MoPull emails you your <strong>yard code (3 letters)</strong> and <strong>PIN</strong> so you can log in.</p>
+
+  <label for="suName">Your name</label>
+  <input id="suName" type="text" placeholder="Your full name" autocomplete="name" required>
+
+  <label for="suEmail">Email — we send your yard code and PIN here</label>
+  <input id="suEmail" type="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
+
+  <label for="suPhone">Phone</label>
+  <input id="suPhone" type="tel" placeholder="732-555-0100" autocomplete="tel" required>
+
+  <label>Are you signing up as a business or an individual? — pick one</label>
+  <p style="font-size:14px;margin:0 0 6px">Businesses: pick your type below. Individuals: pick "Private individual" — you sign up with a picture of your ID and get auction access: bid in the weekly auction and post your own car for sale.</p>
+  <div class="su-radio" id="suTypeGroup">
+    <label class="check-label"><input type="radio" name="bizType" value="junkyard" required> Junkyard</label>
+    <label class="check-label"><input type="radio" name="bizType" value="new-dealer"> New car dealer</label>
+    <label class="check-label"><input type="radio" name="bizType" value="used-dealer"> Used car dealer</label>
+    <label class="check-label"><input type="radio" name="bizType" value="repair-shop"> Auto repair shop</label>
+    <label class="check-label"><input type="radio" name="bizType" value="individual"> Private individual — sign up as an individual</label>
+  </div>
+
+  <label>Access — pick one</label>
+  <div class="su-radio" id="suAccessGroup">
+    <label class="check-label"><input type="radio" name="access" value="full" checked> Full portal access<small>Sales leads, junk car pickups, inventory, cars for sale and invoices — everything in the yard portal.</small></label>
+    <label class="check-label"><input type="radio" name="access" value="auction"> Auction access<small>Bid in the weekly auction and post your own car for sale. No sales leads, junk car pickups, inventory or invoicing.</small></label>
+  </div>
+
+  <label for="suBizName" id="suBizNameLabel">Business name</label>
+  <input id="suBizName" type="text" placeholder="Your business name" autocomplete="organization" required>
+
+  <label for="suAddress">Business address</label>
+  <input id="suAddress" type="text" placeholder="Street address" autocomplete="street-address" required>
+  <div class="su-row">
+    <div>
+      <label for="suCity">City</label>
+      <input id="suCity" type="text" placeholder="Newark" autocomplete="address-level2" required>
+    </div>
+    <div>
+      <label for="suState">State</label>
+      <input id="suState" type="text" placeholder="NJ" maxlength="2" style="text-transform:uppercase" autocomplete="address-level1" required>
+    </div>
+    <div>
+      <label for="suZip">ZIP</label>
+      <input id="suZip" type="text" placeholder="07102" inputmode="numeric" autocomplete="postal-code" required>
+    </div>
+  </div>
+
+  <div id="suTaxIdWrap">
+    <label for="suTaxId">Tax ID (EIN)</label>
+    <input id="suTaxId" type="text" placeholder="12-3456789" autocomplete="off">
+    <p class="form-hint">Yards and businesses sign up with their tax ID.</p>
+  </div>
+
+  <div id="suLicenseWrap" class="hidden">
+    <label for="suLicense">Picture of your ID — photo or scan</label>
+    <input id="suLicense" type="file" accept="image/*">
+    <p class="form-hint">Private individuals sign up with a picture of your ID (driver's license or other photo ID). Take a clear photo of the front.</p>
+  </div>
+
+  <div id="suDocsWrap">
+    <label for="suDocs">Business documents (optional)</label>
+    <input id="suDocs" type="file" accept="image/*,.pdf" multiple>
+    <p class="form-hint">Business license, tax certificate or similar — photos or PDF, up to 2 files.</p>
+  </div>
+
+  <button class="submit" type="submit">Send Signup Request &rarr;</button>
+  <p class="form-msg" id="signupMsg"></p>
+  <p style="font-size:14px">No password needed — after we verify your signup, MoPull emails you your yard code and PIN. Questions? Call or text 732-874-3443.</p>
+  <p style="font-size:14px">Already have a code and PIN? <a href="yard.html" style="color:#007a99;font-weight:700">Log in &rarr;</a></p>
+</form>
+
+</main>
+<footer class="site">
+  <div class="footgrid">
+    <div><strong style="color:#00e5ff">MOPULL.COM</strong><br>NJ auto parts, repairs, cash for cars, scrap metal &amp; exports.<br>Newark, NJ area</div>
+    <div><strong>Contact MoPull</strong><br>Call or text <a href="tel:+17328743443">732-874-3443</a><br>Open 24/7 online<br>Pickup: 24/7</div>
+  </div>
+  <p style="margin-top:18px">Free towing included &bull; We accept any condition &bull; Same-day delivery on most parts &bull; Licensed &amp; insured<br><a href="privacy-policy.html">Privacy Policy</a><br>&copy; 2026 MoPull Auto — MOPULL.COM</p>
+</footer>
+
+<nav class="bottomnav"><a href="index.html">&#8962; Home</a><a href="index.html#services">Explore</a><a href="contact.html">Contact</a></nav>
+<script src="main.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>

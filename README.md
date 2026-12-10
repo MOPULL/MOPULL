@@ -227,3 +227,12 @@ arrived — just ask.
 ## Theme
 
 Futuristic junkyard: `hero.jpg` (drones over cars and parts, neon glow) is the background of the homepage hero and every page hero banner, referenced relatively so it works on GitHub/Vercel. Neon glow (cyan/red/yellow) on headings, buttons, cards and forms is in `styles.css`.
+
+## Minified portal code (Dec 9 2026)
+- `yard.js` and `yard-junk.js` are deployed MINIFIED (hard to read casually).
+  Readable masters live in `~/workspace/mopull-website-src/` — edit THOSE,
+  then re-minify into this folder before deploying:
+  `npx terser yard.js --compress --mangle --comments false -o yard.js`
+  (same for yard-junk.js). Keep the one-line banner at the top.
+- No yard PINs anywhere in this folder's text files. PINs live ONLY in the
+  Apps Script project (server-side) and are verified via ?action=verifyPin.
